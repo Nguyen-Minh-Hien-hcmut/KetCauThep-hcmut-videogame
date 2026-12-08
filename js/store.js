@@ -210,7 +210,7 @@
       });
 
       this.state.unlockedBadges = Array.from(current);
-      if (fresh.length && window.showToast) {
+      if (fresh.length && window.showToast && !this._silentBadges) {
         const names = fresh.map((b) => b.title).join(', ');
         const gained = fresh.reduce((s, b) => s + (b.xp || 10), 0);
         window.showToast(`🏆 Mở khóa thành tựu: ${names} (+${gained} XP)`);
@@ -229,6 +229,22 @@
         if (!k.startsWith('mod-')) kept[k] = this.state.completedTasks[k];
       });
       this.update({ completedTasks: kept, pace: null, startLevel: 'mid', dailyMinsOverride: null }, 'pace');
+    }
+
+    /* Start achievements over: clear unlocked list + activity counters (Pomodoro, soi dữ kiện,
+       Checkpoint, cụng mũ, nhấc Mod, số bài thi) and the streak. Achievements still justified by
+       kept progress (bài đã giải, % lộ trình, Phao A4, điểm thi) re-unlock silently. */
+    resetAchievements() {
+      const def = buildDefaultState();
+      this.state = {
+        ...this.state,
+        unlockedBadges: [],
+        counters: { ...def.counters },
+        streak: { count: 1, lastDate: todayStr() }
+      };
+      this._silentBadges = true;
+      try { this.evaluateBadges(); } finally { this._silentBadges = false; }
+      this.notify('pace');
     }
 
     /* Wipe everything saved by this site in this browser, then reload as a new user */

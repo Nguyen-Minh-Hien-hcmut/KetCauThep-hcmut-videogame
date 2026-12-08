@@ -265,6 +265,9 @@
           </div>
         </div>
         ${cats}
+        <div class="pace-reset">
+          <button type="button" class="btn btn-sm" data-reset-ach>↺ Đặt lại thành tựu</button>
+        </div>
       </div>`;
   }
 
@@ -293,6 +296,16 @@
       if (!ok) return;
       store.resetRoadmap();
       window.showToast && window.showToast('↺ Đã làm lại lộ trình. Chọn tốc độ học mới để bắt đầu!');
+    });
+    root.querySelector('[data-reset-ach]')?.addEventListener('click', () => {
+      const ok = window.confirm(
+        'Đặt lại thành tựu & XP về 0?\n\n' +
+        '• Xóa: các thành tựu đã mở, cấp XP, chuỗi ngày học, số phiên Pomodoro, số lần soi dữ kiện, Checkpoint, cụng mũ, nhấc Mod, số bài thi đã nộp.\n' +
+        '• GIỮ NGUYÊN: lộ trình, bài tự luận đã giải, Phao A4, điểm thi — thành tựu nào vẫn đạt điều kiện từ những tiến độ này sẽ tự mở lại ngay.'
+      );
+      if (!ok) return;
+      store.resetAchievements();
+      window.showToast && window.showToast('↺ Đã đặt lại thành tựu. Cùng săn huy hiệu lại từ đầu nhé!');
     });
     root.querySelector('[data-reset-all]')?.addEventListener('click', () => {
       const ok = window.confirm(

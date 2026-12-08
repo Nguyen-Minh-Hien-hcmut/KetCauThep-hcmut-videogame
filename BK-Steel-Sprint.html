@@ -2277,6 +2277,44 @@ body.focus-mode .bk-chat {
 .pace-reset { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-subtle); }
 .btn-danger-ghost { color: var(--eng-danger, #ef4444); border-color: var(--eng-danger, #ef4444); background: transparent; }
 .btn-danger-ghost:hover { background: rgba(239,68,68,.1); }
+/* ==========================================================================
+   WELCOME TITLE — chữ in hoa, gradient theo từng theme
+   ========================================================================== */
+.welcome-hero {
+  --wa: var(--accent-primary); --wb: var(--eng-weld);
+  text-align: center; padding: 18px 16px 14px; zoom: var(--ui-zoom, 1);
+  text-transform: uppercase;
+}
+[data-mode="dark"][data-theme="cyber-pixel"]   .welcome-hero { --wa: #38BDF8; --wb: #E879F9; }
+[data-mode="dark"][data-theme="autocad"]       .welcome-hero { --wa: #22D3EE; --wb: #FACC15; }
+[data-mode="dark"][data-theme="blueprint"]     .welcome-hero { --wa: #FDE047; --wb: #E0F2FE; }
+[data-mode="dark"][data-theme="steel-mill"]    .welcome-hero { --wa: #F97316; --wb: #FDE68A; }
+[data-mode="dark"][data-theme="vintage-paper"] .welcome-hero { --wa: #F59E0B; --wb: #FDE68A; }
+[data-mode="light"][data-theme="cyber-pixel"]   .welcome-hero { --wa: #032B91; --wb: #7C3AED; }
+[data-mode="light"][data-theme="autocad"]       .welcome-hero { --wa: #0284C7; --wb: #0F766E; }
+[data-mode="light"][data-theme="blueprint"]     .welcome-hero { --wa: #032B91; --wb: #0369A1; }
+[data-mode="light"][data-theme="steel-mill"]    .welcome-hero { --wa: #EA580C; --wb: #9A3412; }
+[data-mode="light"][data-theme="vintage-paper"] .welcome-hero { --wa: #C2410C; --wb: #7C2D12; }
+.welcome-kicker {
+  font-size: 14px; font-weight: 700; letter-spacing: 0.16em; color: var(--text-secondary);
+}
+.welcome-title {
+  margin: 4px 0 6px; font-size: clamp(26px, 4.4vw, 46px); font-weight: 900; line-height: 1.12; letter-spacing: 0.04em;
+  background: linear-gradient(90deg, var(--wa), var(--wb), var(--wa));
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px color-mix(in srgb, var(--wa) 35%, transparent));
+  animation: welcome-sheen 7s ease-in-out infinite;
+}
+.welcome-tag { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--wa); opacity: 0.9; }
+@keyframes welcome-sheen { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@media (prefers-reduced-motion: reduce) { .welcome-title { animation: none; } }
+@media (max-width: 767px) {
+  .welcome-hero { padding: 12px 10px 8px; }
+  .welcome-kicker { font-size: 11.5px; letter-spacing: 0.1em; }
+  .welcome-tag { font-size: 11px; letter-spacing: 0.04em; }
+}
+body.focus-mode .welcome-hero, body.exam-locked .welcome-hero { display: none; }
 </style>
   <style>/* === css/print.css === */
 /* ==========================================================================
@@ -2434,6 +2472,13 @@ body.focus-mode .bk-chat {
     <div class="copyright-bar copyright-bar--top no-print no-vibrate">
       <div class="copyright-name">© Nguyễn Minh Hiển · Gemini · Claude</div>
       <div class="copyright-note">⚠️ Website do sinh viên tự xây dựng, có AI hỗ trợ từ khâu phân tích đến soạn tài liệu — nội dung vẫn có thể còn sai sót. Hãy xem đây là tài liệu ôn thi tham khảo và đối chiếu lại với giảng viên hoặc người có chuyên môn nhé.</div>
+    </div>
+
+    <!-- Welcome title (per-theme gradient colours: css/components.css .welcome-hero) -->
+    <div class="welcome-hero no-print" role="banner" aria-label="Lời chào">
+      <div class="welcome-kicker">CHÀO MỪNG BẠN ĐẾN VỚI THẾ GIỚI ẢO HCMUT</div>
+      <h2 class="welcome-title">⚙ TRẠM KẾT CẤU THÉP ⚙</h2>
+      <div class="welcome-tag">NẠP KIẾN THỨC · HẠ GỤC BÀI TỰ LUẬN · ĐỨNG VỮNG NHƯ CỘT THÉP NGÀY 23/12!</div>
     </div>
 
     <!-- Sticky Engineering Header -->
@@ -4751,6 +4796,9 @@ window.BK_DATA = {
           </div>
         </div>
         ${cats}
+        <div class="pace-reset">
+          <button type="button" class="btn btn-sm" data-reset-ach>↺ Đặt lại thành tựu</button>
+        </div>
       </div>`;
   }
 
@@ -4779,6 +4827,16 @@ window.BK_DATA = {
       if (!ok) return;
       store.resetRoadmap();
       window.showToast && window.showToast('↺ Đã làm lại lộ trình. Chọn tốc độ học mới để bắt đầu!');
+    });
+    root.querySelector('[data-reset-ach]')?.addEventListener('click', () => {
+      const ok = window.confirm(
+        'Đặt lại thành tựu & XP về 0?\n\n' +
+        '• Xóa: các thành tựu đã mở, cấp XP, chuỗi ngày học, số phiên Pomodoro, số lần soi dữ kiện, Checkpoint, cụng mũ, nhấc Mod, số bài thi đã nộp.\n' +
+        '• GIỮ NGUYÊN: lộ trình, bài tự luận đã giải, Phao A4, điểm thi — thành tựu nào vẫn đạt điều kiện từ những tiến độ này sẽ tự mở lại ngay.'
+      );
+      if (!ok) return;
+      store.resetAchievements();
+      window.showToast && window.showToast('↺ Đã đặt lại thành tựu. Cùng săn huy hiệu lại từ đầu nhé!');
     });
     root.querySelector('[data-reset-all]')?.addEventListener('click', () => {
       const ok = window.confirm(
@@ -5011,7 +5069,7 @@ window.BK_DATA = {
       });
 
       this.state.unlockedBadges = Array.from(current);
-      if (fresh.length && window.showToast) {
+      if (fresh.length && window.showToast && !this._silentBadges) {
         const names = fresh.map((b) => b.title).join(', ');
         const gained = fresh.reduce((s, b) => s + (b.xp || 10), 0);
         window.showToast(`🏆 Mở khóa thành tựu: ${names} (+${gained} XP)`);
@@ -5030,6 +5088,22 @@ window.BK_DATA = {
         if (!k.startsWith('mod-')) kept[k] = this.state.completedTasks[k];
       });
       this.update({ completedTasks: kept, pace: null, startLevel: 'mid', dailyMinsOverride: null }, 'pace');
+    }
+
+    /* Start achievements over: clear unlocked list + activity counters (Pomodoro, soi dữ kiện,
+       Checkpoint, cụng mũ, nhấc Mod, số bài thi) and the streak. Achievements still justified by
+       kept progress (bài đã giải, % lộ trình, Phao A4, điểm thi) re-unlock silently. */
+    resetAchievements() {
+      const def = buildDefaultState();
+      this.state = {
+        ...this.state,
+        unlockedBadges: [],
+        counters: { ...def.counters },
+        streak: { count: 1, lastDate: todayStr() }
+      };
+      this._silentBadges = true;
+      try { this.evaluateBadges(); } finally { this._silentBadges = false; }
+      this.notify('pace');
     }
 
     /* Wipe everything saved by this site in this browser, then reload as a new user */
