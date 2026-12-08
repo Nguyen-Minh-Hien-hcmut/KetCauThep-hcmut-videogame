@@ -221,6 +221,24 @@
       }
     }
 
+    /* Start the roadmap over: un-tick every module, forget pace/start level/hours.
+       Solved problems, achievements, cheat sheet and exam history are kept. */
+    resetRoadmap() {
+      const kept = {};
+      Object.keys(this.state.completedTasks || {}).forEach((k) => {
+        if (!k.startsWith('mod-')) kept[k] = this.state.completedTasks[k];
+      });
+      this.update({ completedTasks: kept, pace: null, startLevel: 'mid', dailyMinsOverride: null }, 'pace');
+    }
+
+    /* Wipe everything saved by this site in this browser, then reload as a new user */
+    resetAll() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      this.listeners.clear();
+      this.save = () => {};   // block any late save from re-creating the old state before reload
+      location.reload();
+    }
+
     togglePinPreset(id) {
       const set = new Set(this.state.pinnedIds || []);
       if (set.has(id)) set.delete(id);

@@ -1455,3 +1455,8 @@ body.focus-mode .bk-chat {
   .task-side { justify-content: flex-start; }
   .copyright-note { font-size: 11px; }
 }
+
+/* Roadmap reset buttons */
+.pace-reset { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-subtle); }
+.btn-danger-ghost { color: var(--eng-danger, #ef4444); border-color: var(--eng-danger, #ef4444); background: transparent; }
+.btn-danger-ghost:hover { background: rgba(239,68,68,.1); }

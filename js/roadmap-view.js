@@ -202,6 +202,10 @@
           Đổi tốc độ không mất tiến độ: các mục đã xong được giữ nguyên. Mục bài tập tự đánh dấu khi bạn giải trọn bài đó.
         </p>
         ${days}
+        <div class="pace-reset">
+          <button type="button" class="btn btn-sm" data-reset-roadmap>↺ Làm lại lộ trình</button>
+          <button type="button" class="btn btn-sm btn-danger-ghost" data-reset-all>🗑 Xóa toàn bộ dữ liệu</button>
+        </div>
       </div>`;
   }
 
@@ -280,6 +284,24 @@
       range.addEventListener('change', () => store.update({ dailyMinsOverride: +range.value }, 'pace'));
     }
     root.querySelector('[data-reset-hours]')?.addEventListener('click', () => store.update({ dailyMinsOverride: null }, 'pace'));
+    root.querySelector('[data-reset-roadmap]')?.addEventListener('click', () => {
+      const ok = window.confirm(
+        'Làm lại lộ trình từ đầu?\n\n' +
+        '• Bỏ tick mọi mục học, quay về tốc độ gợi ý, điểm xuất phát "Nắm sơ bộ" và số giờ mặc định.\n' +
+        '• GIỮ NGUYÊN: bài tự luận đã giải (các mục bài tập tương ứng vẫn tự tính là xong), thành tựu, Phao A4, lịch sử thi.'
+      );
+      if (!ok) return;
+      store.resetRoadmap();
+      window.showToast && window.showToast('↺ Đã làm lại lộ trình. Chọn tốc độ học mới để bắt đầu!');
+    });
+    root.querySelector('[data-reset-all]')?.addEventListener('click', () => {
+      const ok = window.confirm(
+        'XÓA TOÀN BỘ dữ liệu của bạn trên trình duyệt này?\n\n' +
+        'Tiến độ lộ trình, bài đã giải, Checkpoint, thành tựu & XP, Phao A4, lịch sử thi, giao diện đã chọn sẽ mất hết và KHÔNG khôi phục được.'
+      );
+      if (!ok) return;
+      store.resetAll();
+    });
     root.querySelectorAll('[data-mod-id]').forEach((cb) => cb.addEventListener('change', () => {
       const map = { ...store.get().completedTasks, ['mod-' + cb.getAttribute('data-mod-id')]: cb.checked };
       store.update({ completedTasks: map }, 'task');
