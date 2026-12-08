@@ -1,0 +1,405 @@
+/* ==========================================================================
+   BK-STEEL SPRINT — BASE RESET & 3-TIER RESPONSIVE LAYOUT
+   Priority #1: Laptop/PC (>=1024px) · #2: Tablet (768–1023px) · #3: Mobile (<768px)
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--body-font);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Base Pixel Grid + 7-Color Soft LED Seam Glow Layer */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+#pixel-led-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    #FF1E56,
+    #FF7A00,
+    #FFE600,
+    #00FF87,
+    #00E5FF,
+    #5E60CE,
+    #D946EF,
+    #FF1E56
+  );
+  background-size: 320% 320%;
+  animation: ledSeamFlow 14s ease-in-out infinite;
+  opacity: 0.26;
+  /* Mask exclusively to the 1px seams between 24x24px pixel squares */
+  -webkit-mask-image:
+    repeating-linear-gradient(to right, #000 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(to bottom, #000 0 1px, transparent 1px 24px);
+  mask-image:
+    repeating-linear-gradient(to right, #000 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(to bottom, #000 0 1px, transparent 1px 24px);
+  transition: opacity 0.3s ease;
+}
+
+[data-mode="light"] #pixel-led-grid {
+  opacity: 0.28;
+}
+
+body.fx-off #pixel-led-grid,
+body.exam-locked #pixel-led-grid {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+/* Background dent canvas: part of the page background (above grid seams, below .app-shell z:2).
+   Normal blending so the dent can cast a real shadow into the background. */
+#pixel-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Single Fixed Pixel Canvas OVERLAYING page content (under Popover z:80 & Toast z:95) */
+#pixel-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 55;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+[data-mode="light"] #pixel-canvas {
+  mix-blend-mode: multiply;
+}
+
+/* App Shell above Canvas */
+.app-shell {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Sticky Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  min-height: var(--header-h);
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-surface);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--bk-navy), var(--bk-cyan));
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 136, 232, 0.32);
+}
+
+.brand-meta h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.brand-meta .brand-sub {
+  font-size: 11px;
+  color: var(--text-secondary);
+  display: block;
+  white-space: nowrap;
+}
+
+/* Desktop Main Nav Pills */
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-elevated);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+}
+
+.nav-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.nav-btn:hover {
+  color: var(--text-primary);
+  background: var(--accent-soft);
+}
+
+.nav-btn.active {
+  background: var(--accent-primary);
+  color: var(--accent-primary-ink);
+  box-shadow: 0 2px 10px rgba(0, 136, 232, 0.24);
+}
+
+/* Header Controls Cluster */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+/* Main Content Container */
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px 24px 96px;
+}
+
+/* Section visibility */
+.view-section {
+  display: none;
+}
+
+.view-section.active {
+  display: block;
+}
+
+/* Grid Systems */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Split Workbench for Step-by-Step Self-Checker (Laptop #1) */
+.practice-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.workbench-left {
+  position: sticky;
+  top: calc(var(--header-h) + 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.workbench-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Bottom Mobile Nav (Hidden on Desktop/Tablet Landscape) */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--bg-surface-solid);
+  border-top: 1px solid var(--border-subtle);
+  justify-content: space-around;
+  align-items: center;
+}
+
+/* Focus Mode hides non-essential chrome */
+body.focus-mode .app-header .brand-sub,
+body.focus-mode .co-study-pill,
+body.focus-mode .shortcut-bar {
+  display: none !important;
+}
+
+/* ================= TABLET (<= 1024px) ================= */
+@media (max-width: 1120px) {
+  .app-header {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+  }
+  .main-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  /* Portrait Tablet: Pin compact SVG on top, steps scroll below */
+  .practice-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workbench-left {
+    position: relative;
+    top: 0;
+  }
+  .svg-stage-sticky-tablet {
+    position: sticky;
+    top: calc(var(--header-h) + 8px);
+    z-index: 20;
+  }
+}
+
+/* ================= MOBILE (<= 767px) ================= */
+@media (max-width: 767px) {
+  body {
+    font-size: 14px;
+  }
+  .app-header {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .main-nav {
+    display: none;
+  }
+  .brand-meta .brand-sub {
+    display: none;
+  }
+  .header-controls {
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 5px;
+  }
+  .header-controls .select-ctrl {
+    max-width: 148px;
+    font-size: 11px;
+    padding: 5px 6px;
+  }
+  .header-controls .btn-sm {
+    font-size: 11px;
+    padding: 5px 7px;
+  }
+  .header-controls .hide-mobile {
+    display: none;
+  }
+  .app-main {
+    padding: 14px 12px calc(var(--bottom-nav-h) + 28px);
+  }
+  .grid-2, .grid-3, .grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mobile-bottom-nav {
+    display: flex;
+  }
+  .mob-nav-btn {
+    font-size: 10px;
+    padding: 2px;
+    min-width: 0;
+  }
+  .svg-stage-sticky-tablet {
+    position: relative;
+    top: 0;
+  }
+}
+
+/* ==========================================================================
+   READABILITY SCALE — phóng toàn bộ chữ & khoảng cách nội dung (giữ tỉ lệ)
+   Dùng CSS zoom vì nhiều cỡ chữ được đặt bằng px trong JS. Không áp lên
+   canvas, Mod Pixel, popover Smart Highlight (định vị theo toạ độ màn hình).
+   ========================================================================== */
+:root { --ui-zoom: 1.1; }
+@media (max-width: 1100px) { :root { --ui-zoom: 1.07; } }
+@media (max-width: 767px)  { :root { --ui-zoom: 1.05; } }
+.app-main,
+.copyright-bar,
+.bk-chat,
+.toast-box { zoom: var(--ui-zoom); }
+/* Thanh header đã chật 7 tab + điều khiển → chỉ phóng nhẹ trên màn hình rất rộng */
+@media (min-width: 1500px) { .app-header { zoom: 1.08; } }
+/* Header không bao giờ ép mất logo: thiếu chỗ thì các nút điều khiển xuống dòng */
+@media (min-width: 768px) {
+  .app-header { flex-wrap: wrap; row-gap: 6px; }
+  .brand-group { flex-shrink: 0; }
+}
+@media print {
+  .app-main, .copyright-bar, .bk-chat, .toast-box { zoom: 1; }
+}

@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "standardNew": "TCVN 5575:2012 (Đề thi HCMUT CI2133 hiện hành)",
+    "standardOld": "TCVN 5575-91 / Sách BT Trần Thị Thôn (2007)",
+    "unitNote": "1 kN = 100 daN | 1 kN·m = 100 kN·cm = 10⁴ daN·cm | 1 kN/cm² = 10 MPa = 100 daN/cm²"
+  },
+  "unitConversions": [
+    {
+      "quantity": "Lực tập trung (N, V, P)",
+      "newUnit": "kN",
+      "oldUnit": "daN (≈ kG)",
+      "factor": "1 kN = 100 daN",
+      "example": "N = 1400 kN ⇄ 140 000 daN",
+      "trap": "Quên đổi kN ↔ daN gây lệch đúng 100 lần (10²)."
+    },
+    {
+      "quantity": "Mômen uốn (M)",
+      "newUnit": "kN·cm (từ kN·m × 100)",
+      "oldUnit": "daN·cm (từ kN·m × 10⁴)",
+      "factor": "1 kN·m = 100 kN·cm = 10 000 daN·cm",
+      "example": "M = 24 kN·m = 2400 kN·cm = 240 000 daN·cm",
+      "trap": "BẪY SỐ 1 PHÒNG THI: Đề cho M theo kN·m, W theo cm³ mà quên ×100 khi chia M/W!"
+    },
+    {
+      "quantity": "Ứng suất & Cường độ (f, σ, τ)",
+      "newUnit": "kN/cm² hoặc MPa",
+      "oldUnit": "daN/cm²",
+      "factor": "1 kN/cm² = 10 MPa = 100 daN/cm²",
+      "example": "f = 210 MPa = 21.0 kN/cm² = 2100 daN/cm²",
+      "trap": "1 MPa = 0.1 kN/cm² = 10 daN/cm² (dễ nhầm thành 100!)."
+    },
+    {
+      "quantity": "Tải phân bố đều (q)",
+      "newUnit": "kN/m → kN/cm (÷ 100)",
+      "oldUnit": "daN/m → daN/cm (÷ 100)",
+      "factor": "1 kN/m = 0.01 kN/cm = 1 daN/cm",
+      "example": "q_tc = 36 kN/m = 0.36 kN/cm = 36 daN/cm",
+      "trap": "Khi tính độ võng Δ = 5·q_tc·L⁴/(384·E·I), phải đổi đồng bộ q sang kN/cm và L sang cm!"
+    },
+    {
+      "quantity": "Môđun đàn hồi (E)",
+      "newUnit": "2.06×10⁴ kN/cm² (2.06×10⁵ MPa)",
+      "oldUnit": "2.06×10⁶ daN/cm² (hoặc 2.1×10⁶)",
+      "factor": "10⁴ kN/cm² = 10⁶ daN/cm²",
+      "example": "E/f = 20600 / 21 = 980.95 (không thứ nguyên)",
+      "trap": "Luôn dùng cùng đơn vị cho E và f trong √(E/f) và độ mảnh quy ước λ̄."
+    }
+  ],
+  "symbolMappings": [
+    { "category": "Vật liệu", "newSym": "f", "oldSym": "R", "meaning": "Cường độ tính toán chịu kéo, nén, uốn của thép", "valueSampleNew": "21.0 kN/cm² (210 MPa)", "valueSampleOld": "2100 daN/cm²" },
+    { "category": "Vật liệu", "newSym": "f_u", "oldSym": "R_u (σ_b)", "meaning": "Cường độ tiêu chuẩn theo sức bền kéo đứt", "valueSampleNew": "34.0 kN/cm² (340 MPa)", "valueSampleOld": "3400 daN/cm²" },
+    { "category": "Vật liệu", "newSym": "f_v", "oldSym": "R_c", "meaning": "Cường độ tính toán chịu cắt (0.58f)", "valueSampleNew": "12.18 kN/cm²", "valueSampleOld": "1218 daN/cm² (bảng cũ 1250)" },
+    { "category": "Hệ số", "newSym": "\\gamma_c", "oldSym": "m (hoặc \\gamma)", "meaning": "Hệ số điều kiện làm việc của kết cấu", "valueSampleNew": "0.90 hoặc 0.95 (Bảng 3)", "valueSampleOld": "0.90 hoặc 0.95" },
+    { "category": "Hệ số", "newSym": "\\gamma_b", "oldSym": "m_b", "meaning": "Hệ số điều kiện làm việc liên kết bu lông", "valueSampleNew": "0.90 (nhiều bu lông)", "valueSampleOld": "0.90" },
+    { "category": "Hệ số", "newSym": "\\gamma_Q", "oldSym": "n", "meaning": "Hệ số độ tin cậy về tải trọng", "valueSampleNew": "1.1 – 1.3", "valueSampleOld": "1.1 – 1.3" },
+    { "category": "Hình học", "newSym": "A, A_n", "oldSym": "F, F_{th}", "meaning": "Diện tích tiết diện nguyên & diện tích thực", "valueSampleNew": "cm²", "valueSampleOld": "cm²" },
+    { "category": "Hình học", "newSym": "I_x, I_y", "oldSym": "J_x, J_y", "meaning": "Mômen quán tính trục x, trục y", "valueSampleNew": "cm⁴", "valueSampleOld": "cm⁴" },
+    { "category": "Hình học", "newSym": "i_x, i_y", "oldSym": "r_x, r_y", "meaning": "Bán kính quán tính trục x, trục y", "valueSampleNew": "cm", "valueSampleOld": "cm" },
+    { "category": "Hình học", "newSym": "t_w, t_f", "oldSym": "\\delta_b, \\delta_c", "meaning": "Chiều dày bản bụng & bản cánh", "valueSampleNew": "mm / cm", "valueSampleOld": "mm / cm" },
+    { "category": "Nội lực & Võng", "newSym": "V, \\Delta", "oldSym": "Q, f", "meaning": "Lực cắt & Độ võng của dầm", "valueSampleNew": "kN, mm (Δ/L ≤ 1/400)", "valueSampleOld": "daN, mm (f/l ≤ 1/400)" },
+    { "category": "Ổn định", "newSym": "\\varphi, \\varphi_b", "oldSym": "\\varphi, \\varphi_d", "meaning": "Hệ số uốn dọc cột & Ổn định tổng thể dầm", "valueSampleNew": "Bảng D.8 & Phụ lục E", "valueSampleOld": "Bảng 4.4 & phụ lục cũ" },
+    { "category": "Liên kết hàn", "newSym": "f_{wf}, f_{ws}, h_f", "oldSym": "R_g^h, R_{cb}^h, h_h", "meaning": "Cường độ kim loại đường hàn, biên nóng chảy & chiều cao hàn", "valueSampleNew": "18.0 / 15.3 kN/cm², mm", "valueSampleOld": "1800 / 1530 daN/cm², mm" },
+    { "category": "Liên kết bu lông", "newSym": "f_{vb}, f_{cb}, f_{tb}", "oldSym": "R_c^b, R_{em}^b, R_k^b", "meaning": "Cường độ cắt, ép mặt và kéo của bu lông", "valueSampleNew": "32 / 39.5 / 40 kN/cm² (8.8)", "valueSampleOld": "3200 / 3950 / 4000 daN/cm²" }
+  ],
+  "errataAlerts": [
+    {
+      "source": "Chapter 3 - Steel column.pdf (Slide 21, Bảng D.8)",
+      "wrong": "Tại λ = 120, f = 240 MPa in nhầm φ = 719 (0.719)",
+      "correct": "Giá trị đúng theo TCVN 5575:2012 là 419 (φ = 0.419)!"
+    },
+    {
+      "source": "Chapter 5 - Steel truss.ppt (Mục 3.5.b Thanh nén)",
+      "wrong": "Copy-paste nhầm ghi 'N – lực kéo' và 'An – diện tích thực'",
+      "correct": "Thanh nén kiểm tra ổn định tổng thể dùng DIỆN TÍCH NGUYÊN A (không dùng An)."
+    },
+    {
+      "source": "Chapter 4 - Steel beam.pdf (Slides 79–81 Nối dầm)",
+      "wrong": "Viết d ≥ Rmax / [N]min,b (sai thứ nguyên: lực/lực không ra cm!)",
+      "correct": "Phải tính số lượng bu lông n ≥ Rmax / [N]min,b, không phải đường kính d."
+    },
+    {
+      "source": "Chapt VI - Connection Design Practices.pdf (Slide 33)",
+      "wrong": "Quên nhân số bu lông mỗi hàng trong Σhᵢ² và đảo tử số 40/1 vs 53.33/2",
+      "correct": "Luôn tính Σ(mᵢ·hᵢ²) đúng số bu lông từng hàng và chia lực hàng cho số bu lông của chính hàng đó."
+    },
+    {
+      "source": "Chapter 1+2 (Slide 69) & Chapter 6 (Slide 27)",
+      "wrong": "In nhầm SS440 (đúng: SS400), ghi 85 b_f h_f (thiếu βf) & 1.5 t_min",
+      "correct": "Đúng là SS400, l_w,max = 85·βf·hf và khoảng cách hàn đứt quãng 15·t_min (nén) / 30·t_min (kéo)."
+    }
+  ]
+}

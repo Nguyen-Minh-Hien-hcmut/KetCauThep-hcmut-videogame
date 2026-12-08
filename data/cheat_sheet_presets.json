@@ -1,0 +1,117 @@
+{
+  "presets": [
+    {
+      "id": "steel-grades",
+      "chapter": 2,
+      "title": "Bảng Mác Thép Cacbon & Hợp kim thấp (TCVN 5575:2012)",
+      "tag": "Ch.2 · Bảng 5 & 6",
+      "pinnedByDefault": true,
+      "type": "table",
+      "headers": ["Mác thép", "Bề dày t (mm)", "f_u (MPa)", "f_y (MPa)", "f (kN/cm²)", "f_v = 0.58f"],
+      "rows": [
+        ["CCT34", "t ≤ 20", "340", "220", "21.0", "12.18"],
+        ["CCT34", "20 < t ≤ 40", "340", "210", "20.0", "11.60"],
+        ["CCT38", "t ≤ 20", "380", "240", "23.0", "13.34"],
+        ["CCT38", "20 < t ≤ 40", "380", "230", "22.0", "12.76"],
+        ["CCT42", "t ≤ 20", "420", "260", "24.5", "14.21"],
+        ["09Mn2Si", "t ≤ 20", "480", "330", "31.5", "18.27"]
+      ],
+      "note": "E = 2.06×10⁵ MPa = 2.06×10⁴ kN/cm² · f_ws = 0.45·f_u (CCT34: 15.3; CCT38: 17.1 kN/cm²)."
+    },
+    {
+      "id": "gamma-c",
+      "chapter": 2,
+      "title": "Hệ số Điều kiện Làm việc γ_c (Bảng 3) & Độ võng [Δ/L] (Bảng 1)",
+      "tag": "Ch.2 · Bảng 1 & 3",
+      "pinnedByDefault": true,
+      "type": "bullets",
+      "items": [
+        "Cột đặc chịu nén đúng tâm: γ_c = 0.95 (hoặc 0.90 theo đề bài).",
+        "Dầm sàn, dàn mái, liên kết hàn/bu lông: γ_c = 0.90 (một số đề đường hàn lấy 1.0).",
+        "Thanh đơn liên kết 1 bản cánh: γ_c = 0.75 – 0.80.",
+        "Độ võng giới hạn [Δ/L]: Dầm chính = 1/400 · Trần = 1/350 · Dầm phụ = 1/250 · Xà gồ = 1/150–1/200 · Công xôn tính với 2L_cx."
+      ]
+    },
+    {
+      "id": "phi-table",
+      "chapter": 4,
+      "title": "3 Nhánh Công thức φ & Trích Bảng D.8 (ĐÃ SỬA LỖI 719→419)",
+      "tag": "Ch.4 & Ch.6 · Cốt lõi",
+      "pinnedByDefault": true,
+      "type": "formula-list",
+      "formulas": [
+        { "label": "Độ mảnh quy ước", "tex": "\\bar{\\lambda} = \\lambda \\sqrt{\\frac{f}{E}}" },
+        { "label": "Nhánh 1 (λ̄ ≤ 2.5)", "tex": "\\varphi = 1 - \\left(0.073 - 5.53\\frac{f}{E}\\right)\\bar{\\lambda}\\sqrt{\\bar{\\lambda}}" },
+        { "label": "Nhánh 2 (2.5 < λ̄ ≤ 4.5)", "tex": "\\varphi = 1.47 - 13\\frac{f}{E} - \\left(0.371 - 27.3\\frac{f}{E}\\right)\\bar{\\lambda} + \\left(0.0275 - 5.53\\frac{f}{E}\\right)\\bar{\\lambda}^2" },
+        { "label": "Nhánh 3 (λ̄ > 4.5)", "tex": "\\varphi = \\frac{332}{\\bar{\\lambda}^2(51 - \\bar{\\lambda})}" }
+      ],
+      "note": "Trích nhanh f=210 MPa (E=2.06×10⁵ MPa, khớp công thức 3 đoạn & Bảng D.8): λ=40→0.903 | λ=60→0.821 | λ=80→0.723 | λ=100→0.584 | λ=120→0.463 (f=240: 0.419!) | λ=150→0.313 | λ=180→0.222."
+    },
+    {
+      "id": "beam-formulas",
+      "chapter": 5,
+      "title": "Bộ Công thức Kiểm tra Dầm Tổ hợp Hàn (Ch.5)",
+      "tag": "Ch.5 · Dầm thép",
+      "pinnedByDefault": true,
+      "type": "formula-list",
+      "formulas": [
+        { "label": "Bền uốn & cắt", "tex": "\\sigma = \\frac{M}{W_x} \\le \\gamma_c f \\quad ; \\quad \\tau = \\frac{V S_x}{I_x t_w} \\le \\gamma_c f_v" },
+        { "label": "Ứng suất tương đương (giao cánh–bụng)", "tex": "\\sigma_{td} = \\sqrt{\\sigma_1^2 + 3\\tau_1^2} \\le 1.15\\gamma_c f" },
+        { "label": "Độ võng dầm đơn giản tải đều q_tc", "tex": "\\frac{\\Delta}{L} = \\frac{5 q_{tc} L^3}{384 E I_x} \\le \\left[\\frac{\\Delta}{L}\\right]" },
+        { "label": "Ổn định cục bộ cánh & bụng", "tex": "\\frac{b_{of}}{t_f} \\le 0.5\\sqrt{\\frac{E}{f}} \\quad ; \\quad \\bar{\\lambda}_w = \\frac{h_w}{t_w}\\sqrt{\\frac{f}{E}} \\le 3.2" },
+        { "label": "Đường hàn liên kết cánh–bụng", "tex": "h_f \\ge \\frac{V S_f}{2 (\\beta f_w)_{\\min} \\gamma_c I_x}" }
+      ],
+      "note": "Luôn kiểm tra h_f,min (Bảng 43: t=11–16mm → 6mm hàn tay) và h_f,max = 1.2·t_min."
+    },
+    {
+      "id": "truss-rules",
+      "chapter": 6,
+      "title": "Quy tắc Chiều dài tính toán l_ox, l_oy & Bản mã Dàn (Ch.6)",
+      "tag": "Ch.6 · Bảng 5.6 & 5.7",
+      "pinnedByDefault": false,
+      "type": "bullets",
+      "items": [
+        "Trong mặt phẳng (l_ox): Thanh cánh & xiên đầu dàn = 1.0·l · Thanh bụng khác = 0.8·l.",
+        "Ngoài mặt phẳng (l_oy): Khoảng cách giữa 2 điểm giằng ngang liên tiếp (l₁).",
+        "Độ mảnh giới hạn [λ]: Cánh/xiên đầu dàn nén = 120 · Bụng nén = 150 · Thanh kéo = 400.",
+        "Bề dày bản mã t_bm theo N_max thanh bụng (kN): ≤150→6mm | 151–250→8 | 251–400→10 | 401–600→12 | 601–1000→14 | 1001–1400→16 mm."
+      ]
+    },
+    {
+      "id": "weld-bolt-tables",
+      "chapter": 7,
+      "title": "Bảng Tra Que Hàn N42/N46/N50 & Bu lông M16–M30 (Ch.7)",
+      "tag": "Ch.7 · Bảng 8, 10, 11, B.4",
+      "pinnedByDefault": true,
+      "type": "table",
+      "headers": ["Cấp / Loại", "Ký hiệu / Size", "A / A_bn (cm²)", "f_vb / f_wf", "f_tb / β_f", "f_cb (CCT34 thô)"],
+      "rows": [
+        ["Que hàn N42", "Hàn tay", "—", "18.0 kN/cm²", "β_f = 0.7", "f_ws = 15.3 (β_s=1)"],
+        ["Que hàn N46", "Hàn tay", "—", "20.0 kN/cm²", "β_f = 0.7", "f_ws = 15.3 / 17.1"],
+        ["Bu lông 4.6", "M16", "2.01 / 1.57", "15.0 kN/cm²", "17.0 kN/cm²", "39.5 kN/cm²"],
+        ["Bu lông 5.6", "M20", "3.14 / 2.45", "19.0 kN/cm²", "21.0 kN/cm²", "39.5 kN/cm²"],
+        ["Bu lông 8.8", "M20", "3.14 / 2.45", "32.0 kN/cm²", "40.0 kN/cm²", "39.5 kN/cm²"],
+        ["Bu lông 8.8", "M24", "4.52 / 3.52", "32.0 kN/cm²", "40.0 kN/cm²", "39.5 kN/cm²"]
+      ],
+      "note": "Thép góc hàn bản mã k/(1−k): Đều cạnh 0.70/0.30 | Không đều cạnh ngắn 0.75/0.25 | Cạnh dài 0.60/0.40."
+    },
+    {
+      "id": "exam-traps",
+      "chapter": 7,
+      "title": "TOP 8 BẪY KINH ĐIỂN PHÒNG THI TỰ LUẬN CI2133",
+      "tag": "Bắt buộc đọc trước khi nộp",
+      "pinnedByDefault": true,
+      "type": "bullets",
+      "items": [
+        "1. Quên đổi M (kN·m) × 100 → kN·cm trước khi chia W (cm³) hoặc Σrᵢ² (cm²).",
+        "2. Quên đổi q_tc (kN/m) ÷ 100 → kN/cm khi bấm độ võng Δ/L.",
+        "3. Thanh chịu nén kiểm tra ổn định tổng thể dùng A nguyên (KHÔNG dùng A_n).",
+        "4. Dùng S_x thay vì S_f khi tính τ₁ (ứng suất tương đương) hoặc đường hàn cánh–bụng.",
+        "5. Quên so sánh β_f·f_wf và β_s·f_ws (CCT34 + N42 → 12.60 kN/cm²).",
+        "6. Quên cộng 1 cm (10 mm) khi chuyển từ chiều dài tính toán l_w sang chiều dài thực tế L_w.",
+        "7. Bu lông chịu cắt dùng A (thân), chịu kéo dùng A_bn (lõi ren) — hay lộn nhau!",
+        "8. Quên kết luận rõ ràng ĐẠT / KHÔNG ĐẠT (hoặc thiếu giá trị [N]) ở cuối mỗi câu."
+      ]
+    }
+  ]
+}

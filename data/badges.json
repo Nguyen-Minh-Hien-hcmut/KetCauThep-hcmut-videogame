@@ -1,0 +1,64 @@
+{
+  "categories": [
+    { "id": "roadmap", "title": "Tiến độ lộ trình", "emoji": "🏗" },
+    { "id": "habit", "title": "Chuyên cần", "emoji": "🔥" },
+    { "id": "skill", "title": "Trụ cột kiến thức", "emoji": "🧠" },
+    { "id": "exam", "title": "Phòng thi", "emoji": "⏱" },
+    { "id": "tools", "title": "Công cụ & Cộng đồng", "emoji": "🧰" }
+  ],
+  "xpLevels": [
+    { "min": 0, "title": "Thực tập sinh công trường", "emoji": "🦺" },
+    { "min": 80, "title": "Kỹ sư tập sự", "emoji": "👷" },
+    { "min": 220, "title": "Kỹ sư kết cấu", "emoji": "📐" },
+    { "min": 420, "title": "Kỹ sư chính", "emoji": "🏗" },
+    { "min": 650, "title": "Tổng công trình sư", "emoji": "🏆" }
+  ],
+  "badges": [
+    { "id": "rm-first", "category": "roadmap", "emoji": "⛏", "title": "Khởi công", "xp": 10, "color": "#38BDF8", "condition": "Hoàn thành mục đầu tiên trong lộ trình.", "rule": { "type": "roadmapModules", "min": 1 } },
+    { "id": "rm-25", "category": "roadmap", "emoji": "🧱", "title": "Đổ móng xong", "xp": 20, "color": "#38BDF8", "condition": "Đạt 25% lộ trình đang chọn.", "rule": { "type": "roadmapPct", "min": 25 } },
+    { "id": "rm-50", "category": "roadmap", "emoji": "🏗", "title": "Lên khung", "xp": 30, "color": "#0EA5E9", "condition": "Đạt 50% lộ trình đang chọn.", "rule": { "type": "roadmapPct", "min": 50 } },
+    { "id": "rm-100", "category": "roadmap", "emoji": "🎉", "title": "Cất nóc!", "xp": 60, "color": "#0284C7", "condition": "Hoàn thành 100% lộ trình đang chọn.", "rule": { "type": "roadmapPct", "min": 100 } },
+    { "id": "rm-slow", "category": "roadmap", "emoji": "🐢", "title": "Rùa về đích", "xp": 40, "color": "#22C55E", "condition": "Hoàn thành trọn lộ trình Chậm & chắc.", "rule": { "type": "paceComplete", "paceId": "slow" } },
+    { "id": "rm-night", "category": "roadmap", "emoji": "🌙", "title": "Phượng hoàng một đêm", "xp": 30, "color": "#8B5CF6", "secret": true, "condition": "Hoàn thành trọn lộ trình One Night — rồi nhớ đi ngủ!", "rule": { "type": "paceComplete", "paceId": "night" } },
+
+    { "id": "hb-streak3", "category": "habit", "emoji": "🔥", "title": "Bền bỉ 3 ngày", "xp": 15, "color": "#F97316", "condition": "Học 3 ngày liên tiếp.", "rule": { "type": "streak", "min": 3 } },
+    { "id": "hb-streak7", "category": "habit", "emoji": "🛡", "title": "Thép không gỉ", "xp": 40, "color": "#EA580C", "condition": "Học 7 ngày liên tiếp.", "rule": { "type": "streak", "min": 7 } },
+    { "id": "hb-pomo4", "category": "habit", "emoji": "⏲", "title": "Khung thép 4 tầng", "xp": 20, "color": "#F59E0B", "condition": "Hoàn thành 4 phiên Pomodoro.", "rule": { "type": "counter", "key": "pomodorosDone", "min": 4 } },
+    { "id": "hb-pomo12", "category": "habit", "emoji": "🏢", "title": "Tổng thầu Pomodoro", "xp": 40, "color": "#D97706", "condition": "Hoàn thành 12 phiên Pomodoro.", "rule": { "type": "counter", "key": "pomodorosDone", "min": 12 } },
+
+    { "id": "badge-weld-n42", "category": "skill", "emoji": "🔥", "title": "Thợ hàn N42 Bất Bại", "xp": 25, "color": "#F59E0B", "condition": "Giải trọn bài Liên kết Hàn góc (P4) hoặc P6.", "rule": { "type": "problemSolved", "problemIds": ["P4", "P6"] } },
+    { "id": "badge-buckling", "category": "skill", "emoji": "🏛", "title": "Bậc thầy Ổn định Tổng thể", "xp": 35, "color": "#10B981", "condition": "Giải trọn bài Cột đặc (P1) và Thanh dàn (P3).", "rule": { "type": "problemSolvedAll", "problemIds": ["P1", "P3"] } },
+    { "id": "sk-beam", "category": "skill", "emoji": "📏", "title": "Dầm vững như bàn thạch", "xp": 25, "color": "#22C55E", "condition": "Giải trọn bài Dầm tổ hợp hàn (P2).", "rule": { "type": "problemSolved", "problemIds": ["P2"] } },
+    { "id": "sk-bolt", "category": "skill", "emoji": "🔩", "title": "Siết bu lông 8.8", "xp": 25, "color": "#94A3B8", "condition": "Giải trọn bài Liên kết Bu lông (P5).", "rule": { "type": "problemSolved", "problemIds": ["P5"] } },
+    { "id": "sk-all6", "category": "skill", "emoji": "👑", "title": "Tổng công trình sư", "xp": 80, "color": "#EAB308", "condition": "Giải trọn cả 6 bài tự luận.", "rule": { "type": "problemsSolvedCount", "min": 6 } },
+    { "id": "badge-unit-hunter", "category": "skill", "emoji": "🎯", "title": "Kẻ Hủy Diệt Bẫy 10ⁿ", "xp": 30, "color": "#A855F7", "condition": "Chốt đúng 8 Checkpoint liên tiếp hoặc tổng 12 Checkpoint.", "rule": { "type": "streakOrCounter", "streakMin": 8, "key": "checkpointsPassed", "min": 12 } },
+    { "id": "sk-cp20", "category": "skill", "emoji": "🧮", "title": "Máy tính sống", "xp": 40, "color": "#7C3AED", "condition": "Chốt đúng tổng cộng 20 Checkpoint.", "rule": { "type": "counter", "key": "checkpointsPassed", "min": 20 } },
+    { "id": "sk-green", "category": "skill", "emoji": "🟩", "title": "Bản đồ xanh mướt", "xp": 40, "color": "#16A34A", "condition": "Cả 8 ô Bản đồ nhiệt năng lực đều Xanh.", "rule": { "type": "heatmapGreen", "min": 8 } },
+
+    { "id": "badge-sprint-60", "category": "exam", "emoji": "⚡", "title": "Chiến thần 60 Phút", "xp": 30, "color": "#EF4444", "condition": "Nộp 1 bài trong Phòng thi (60' hoặc 90').", "rule": { "type": "counter", "key": "examsCompleted", "min": 1 } },
+    { "id": "ex-3", "category": "exam", "emoji": "🥊", "title": "Lì đòn phòng thi", "xp": 40, "color": "#DC2626", "condition": "Nộp 3 bài thi thử.", "rule": { "type": "counter", "key": "examsCompleted", "min": 3 } },
+    { "id": "ex-8", "category": "exam", "emoji": "🥇", "title": "Điểm 8 vàng", "xp": 60, "color": "#CA8A04", "condition": "Đạt từ 8.0 điểm trở lên trong một lần thi thử.", "rule": { "type": "examBest", "min": 8 } },
+
+    { "id": "badge-gamma-c", "category": "tools", "emoji": "🔎", "title": "Thánh Soi Hệ Số γ_c", "xp": 15, "color": "#38BDF8", "condition": "Dùng Smart Highlight / TCVN Bridge 5 lần để soi dữ kiện.", "rule": { "type": "counter", "key": "inspectCount", "min": 5 } },
+    { "id": "tl-inspect25", "category": "tools", "emoji": "🕵", "title": "Thám tử ký hiệu", "xp": 25, "color": "#0EA5E9", "condition": "Soi dữ kiện 25 lần.", "rule": { "type": "counter", "key": "inspectCount", "min": 25 } },
+    { "id": "badge-cheatsheet", "category": "tools", "emoji": "📄", "title": "Kiến trúc sư Phao A4", "xp": 20, "color": "#0088E8", "condition": "Ghim tối thiểu 5 thẻ vào Phao A4.", "rule": { "type": "pinnedCount", "min": 5 } },
+    { "id": "tl-cheers", "category": "tools", "emoji": "🤝", "title": "Đồng đội tốt", "xp": 15, "color": "#14B8A6", "condition": "Cụng mũ tiếp sức 5 lần trong kênh chat.", "rule": { "type": "counter", "key": "cheersSent", "min": 5 } },
+    { "id": "tl-mob", "category": "tools", "emoji": "👾", "title": "Kẻ bắt cóc Mod", "xp": 10, "color": "#EC4899", "secret": true, "condition": "Nhấc bổng các con Mod Pixel 3 lần (chúng sẽ nhắc bạn học bài đấy!).", "rule": { "type": "counter", "key": "mobsLifted", "min": 3 } }
+  ],
+  "skillTree": [
+    { "id": "sk-mat", "label": "Vật liệu & Đơn vị", "chapter": 2, "x": 50, "y": 14, "requires": [], "heatmapIds": ["ht-units"] },
+    { "id": "sk-ten", "label": "Kéo & Lỗ so le", "chapter": 3, "x": 20, "y": 40, "requires": ["sk-mat"], "heatmapIds": ["ht-tension"] },
+    { "id": "sk-col", "label": "Cột nén & φ", "chapter": 4, "x": 50, "y": 40, "requires": ["sk-mat"], "heatmapIds": ["ht-col"] },
+    { "id": "sk-beam", "label": "Dầm & σ_td", "chapter": 5, "x": 80, "y": 40, "requires": ["sk-mat"], "heatmapIds": ["ht-beam-str", "ht-beam-loc"] },
+    { "id": "sk-truss", "label": "Dàn & Giằng", "chapter": 6, "x": 35, "y": 68, "requires": ["sk-ten", "sk-col"], "heatmapIds": ["ht-truss"] },
+    { "id": "sk-conn", "label": "Hàn & Bu lông", "chapter": 7, "x": 65, "y": 68, "requires": ["sk-col", "sk-beam"], "heatmapIds": ["ht-weld", "ht-bolt"] },
+    { "id": "sk-exam", "label": "Chốt Đề 23/12", "chapter": 7, "x": 50, "y": 90, "requires": ["sk-truss", "sk-conn"], "requiresExam": true }
+  ],
+  "coStudyRooms": [
+    { "topic": "Chương 7 — Liên kết Hàn & Bu lông", "baseCount": 38 },
+    { "topic": "Chương 5 — Dầm tổ hợp hàn & σ_td", "baseCount": 29 },
+    { "topic": "Chương 4 — Cột đặc & Bảng D.8 (φ)", "baseCount": 24 },
+    { "topic": "Chương 6 — Thanh dàn 2L & Điểm giằng", "baseCount": 19 },
+    { "topic": "Phòng thi 60' — Đề CK 211223", "baseCount": 31 }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "categories": [
+    { "id": "all", "label": "Tất cả (20)" },
+    { "id": "syllabus", "label": "Đề cương & Sách" },
+    { "id": "ch12", "label": "Ch.1–2: Vật liệu" },
+    { "id": "ch34", "label": "Ch.3–4: Kéo & Cột" },
+    { "id": "ch5", "label": "Ch.5: Dầm" },
+    { "id": "ch6", "label": "Ch.6: Dàn thép" },
+    { "id": "ch7", "label": "Ch.7: Liên kết" },
+    { "id": "exam", "label": "Đề thi CK" }
+  ],
+  "documents": [
+    {
+      "id": "doc-dcmh",
+      "filename": "DCMH.CI2133_Steel Structures (rút gọn).pdf",
+      "title": "Đề cương Học phần Kết cấu Thép — CI2133 (HCMUT)",
+      "type": "pdf",
+      "sizeLabel": "0.32 MB · 8 tr.",
+      "group": "syllabus",
+      "chapters": [1, 2, 3, 4, 5, 6, 7],
+      "badge": "Khung chuẩn 7 Chương",
+      "summary": "Trục đề cương chính thức áp dụng từ HK 20221: 3 tín chỉ, 15 buổi học, đánh giá BTL 20% + GK 20% (50') + CK 60% (90'), danh mục giáo trình TCVN 5575:2012 & Eurocode 3.",
+      "errataNote": "Lưu ý: Đề cương tách Ch.3 (Kéo đúng tâm) và Ch.4 (Cột đặc), nên lệch +1 chương so với bộ slide cũ CI3231.",
+      "bookmarks": [
+        { "label": "Trang 1: Thông tin & Tỷ lệ điểm", "page": 1 },
+        { "label": "Trang 2: Giáo trình & Mục tiêu", "page": 2 },
+        { "label": "Trang 3–5: Ch.1 → Ch.5", "page": 4 },
+        { "label": "Trang 6–8: Ch.6, Ch.7 & Ôn CK", "page": 6 }
+      ]
+    },
+    {
+      "id": "doc-book-ttt",
+      "filename": "CEAC_KCT1_BT_SachKetCauThep_TranThiThon.pdf",
+      "title": "Sách Giáo trình & Bài tập Kết cấu Thép — ThS. Trần Thị Thôn (517 trang)",
+      "type": "pdf",
+      "sizeLabel": "14.65 MB · 517 tr.",
+      "group": "syllabus",
+      "chapters": [1, 2, 3, 4, 5, 6, 7],
+      "badge": "Sách giáo trình chính",
+      "summary": "Toàn văn sách Kết cấu thép – gỗ (ĐHQG-HCM): lý thuyết sâu, hàng trăm bài tập giải mẫu và bộ Phụ lục 1–6 (bảng tra thép hình, quy đổi ký hiệu TCVN cũ/mới).",
+      "errataNote": "Sách dùng ký hiệu cũ TCVN 5575-91 (R, J, F, δ, daN/cm²) và đảo Liên kết lên Ch.2. Xem Phụ lục 2 (tr. 415) hoặc bật tab TCVN Bridge để đối chiếu.",
+      "bookmarks": [
+        { "label": "Mục lục (tr.3)", "page": 3 },
+        { "label": "Ch.1 Vật liệu & TTGH (tr.16)", "page": 16 },
+        { "label": "Ch.2 Liên kết → ĐC Ch.7 (tr.47)", "page": 47 },
+        { "label": "Ch.3 Dầm → ĐC Ch.5 (tr.178)", "page": 178 },
+        { "label": "Ch.4 Cột → ĐC Ch.4 (tr.280)", "page": 280 },
+        { "label": "Bảng D.8/4.4 φ (tr.310)", "page": 310 },
+        { "label": "Ch.5 Dàn → ĐC Ch.6 (tr.369)", "page": 369 },
+        { "label": "Phụ lục 1–6 & Quy đổi (tr.414)", "page": 414 }
+      ]
+    },
+    {
+      "id": "doc-bt-all",
+      "filename": "CEAC_KCT1_BT.pdf",
+      "title": "Tập Bài tập Tổng hợp KCT1 (VD Ch.2 Liên kết, Ch.3 Dầm, Ch.4 Cột, Ch.5 Dàn)",
+      "type": "pdf",
+      "sizeLabel": "0.73 MB · 31 tr.",
+      "group": "syllabus",
+      "chapters": [4, 5, 6, 7],
+      "badge": "Tập Ví dụ giải tay",
+      "summary": "Tuyển tập bài tập giải mẫu ngắn gọn theo từng dạng bài (VD 2.1–2.10 Liên kết, VD 3.1–3.7 Dầm, VD 4.1–4.4 Cột, VD 5.1–5.2 Dàn).",
+      "errataNote": "Trang 19–31 là Phần Kết cấu gỗ (NGOÀI Đề cương CI2133). File dùng đơn vị daN/cm² và có một số lỗi in số liệu nhỏ — đối chiếu TCVN Bridge khi đọc.",
+      "bookmarks": [
+        { "label": "Liên kết (tr.1)", "page": 1 },
+        { "label": "Dầm thép (tr.8)", "page": 8 },
+        { "label": "Cột thép (tr.15)", "page": 15 },
+        { "label": "Dàn thép (tr.18)", "page": 18 }
+      ]
+    },
+    {
+      "id": "doc-ch12",
+      "filename": "Chapter 1+2 - Construction steel (CI2133).pdf",
+      "title": "Bài giảng Chương 1 & 2: Mở đầu, Vật liệu thép & Phương pháp thiết kế",
+      "type": "pdf",
+      "sizeLabel": "7.74 MB · 73 tr.",
+      "group": "ch12",
+      "chapters": [1, 2],
+      "badge": "Slide CI2133 · Ch.1+2",
+      "summary": "Slide bài giảng chính thức TS. Đinh Thế Hưng: ưu nhược điểm KCT, biểu đồ σ-ε, mác thép CCT34/38/42, Bảng 1 độ võng, Bảng 3 hệ số γc, TTGH 1 & 2.",
+      "errataNote": "Đính chính Slide 69: mác thép JIS đúng là SS400 (slide in nhầm SS440).",
+      "bookmarks": [
+        { "label": "Ch.1 Mở đầu (tr.1)", "page": 1 },
+        { "label": "Ch.2 Vật liệu thép (tr.38)", "page": 38 },
+        { "label": "Bảng 5 & 6 Mác thép (tr.50)", "page": 50 },
+        { "label": "Bảng 1–3 Võng & γc (tr.58)", "page": 58 }
+      ]
+    },
+    {
+      "id": "doc-ch3",
+      "filename": "Chapter 3 - Steel column.pdf",
+      "title": "Bài giảng Cột & Cấu kiện chịu Kéo — Nén đúng tâm (Slide Ch.III → ĐC Ch.3 + Ch.4 + 7.4.2)",
+      "type": "pdf",
+      "sizeLabel": "2.56 MB · 59 tr.",
+      "group": "ch34",
+      "chapters": [3, 4, 7],
+      "badge": "Slide · ĐC Ch.3 & Ch.4",
+      "summary": "Slides 2–4: Thanh kéo & lỗ so le (Ch.3). Slides 5–33: Cột đặc nén đúng tâm, Bảng D.8 hệ số φ, ổn định cục bộ cánh/bụng (Ch.4). Slides 51–59: Chân cột (7.4.2).",
+      "errataNote": "CẢNH BÁO LỖI GỐC: Slide 4 in thiếu dấu chia s²t/(4u); Slide 21 Bảng D.8 tại λ=120, f=240 MPa in nhầm 719 (ĐÚNG LÀ 419!). Slides 34–50 là Cột rỗng (mở rộng).",
+      "bookmarks": [
+        { "label": "Ch.3 Kéo đúng tâm (tr.2)", "page": 2 },
+        { "label": "Ch.4 Cột đặc (tr.5)", "page": 5 },
+        { "label": "Bảng D.8 hệ số φ (tr.21)", "page": 21 },
+        { "label": "7.4.2 Chân cột (tr.51)", "page": 51 }
+      ]
+    },
+    {
+      "id": "doc-prac-3",
+      "filename": "Chapt III - Column Design Practices.pdf",
+      "title": "Thực hành Thiết kế Cột (Chapt III → ĐC Chương 4)",
+      "type": "pdf",
+      "sizeLabel": "1.38 MB · 31 tr.",
+      "group": "ch34",
+      "chapters": [4],
+      "badge": "Design Practice · Ch.4",
+      "summary": "Hướng dẫn từng bước thiết kế và kiểm tra cột đặc chữ I định hình I50 và cột tổ hợp hàn 320×190×8×12 (Slides 2–17) + mở rộng cột rỗng 2[40 (Slides 18–31).",
+      "errataNote": "Lưu ý Slide 11 trừ diện tích lỗ bụng phải nhân đúng t_w = 0.8 cm (slide gốc nhân nhầm 1.0 cm). Xem bài P1 trong web để luyện bản đã chuẩn hóa.",
+      "bookmarks": [
+        { "label": "Phần 1: Cột đặc (tr.2)", "page": 2 },
+        { "label": "Phần 2: Cột rỗng mở rộng (tr.18)", "page": 18 }
+      ]
+    },
+    {
+      "id": "doc-ex02",
+      "filename": "CEAC_KCT1__Ex02.pdf",
+      "title": "Bài tập Ex02 — Cột đặc tổ hợp chữ I & Cột hộp (ĐC Chương 4)",
+      "type": "pdf",
+      "sizeLabel": "0.14 MB · 1 tr.",
+      "group": "ch34",
+      "chapters": [4],
+      "badge": "Bài tập · Ch.4",
+      "summary": "2 bài tập tự luyện chuẩn lớp KCT1: B01 (cột ghép 2 chữ I: I50 + I60) và B02 (cột tiết diện hộp tổ hợp hàn 2 bản bụng + 2 bản cánh).",
+      "errataNote": ""
+    },
+    {
+      "id": "doc-ch4",
+      "filename": "Chapter 4 - Steel beam.pdf",
+      "title": "Bài giảng Dầm thép & Dầm tổ hợp hàn (Slide Ch.IV → ĐC Chương 5 + 7.4.1)",
+      "type": "pdf",
+      "sizeLabel": "3.11 MB · 104 tr.",
+      "group": "ch5",
+      "chapters": [5, 7],
+      "badge": "Slide · ĐC Ch.5",
+      "summary": "Trọn bộ lý thuyết Chương 5: hệ dầm, chọn h_kt/h_min, kiểm tra bền uốn/cắt/σ_td, độ võng, ổn định tổng thể φ_b, ổn định cục bộ cánh/bụng & sườn tăng cường, nối dầm & gối dầm (7.4.1).",
+      "errataNote": "Lưu ý Slides 79–81 công thức nối dầm viết nhầm d ≥ Rmax/[N]min,b (phải là số lượng bu lông n, không phải đường kính d).",
+      "bookmarks": [
+        { "label": "Đại cương & Hệ dầm (tr.1)", "page": 1 },
+        { "label": "Bền, σ_td & Độ võng (tr.24)", "page": 24 },
+        { "label": "Ổn định tổng thể φ_b (tr.40)", "page": 40 },
+        { "label": "ỔĐ Cục bộ & Sườn (tr.51)", "page": 51 },
+        { "label": "7.4.1 Nối dầm & Gối (tr.73)", "page": 73 }
+      ]
+    },
+    {
+      "id": "doc-ex03",
+      "filename": "CEAC_KCT1__Ex03_221.pdf",
+      "title": "Bài tập Ex03 (HK221) — Dầm định hình & Dầm công xôn đổi tiết diện (ĐC Chương 5)",
+      "type": "pdf",
+      "sizeLabel": "0.16 MB · 1 tr.",
+      "group": "ch5",
+      "chapters": [5],
+      "badge": "Bài tập · Ch.5",
+      "summary": "2 bài tập cốt lõi bù thiếu hụt Chapt IV: BT01 (dầm chữ I định hình) và BT02 (dầm công xôn tổ hợp hàn I 600×250×8×10 cắt giảm bề rộng cánh).",
+      "errataNote": ""
+    },
+    {
+      "id": "doc-ch5-pdf",
+      "filename": "Chapter 5 - Steel truss.pdf",
+      "title": "Bài giảng Dàn thép & Hệ giằng mái (Bản PDF — Slide Ch.V → ĐC Chương 6 + 7.4.3)",
+      "type": "pdf",
+      "sizeLabel": "2.49 MB",
+      "group": "ch6",
+      "chapters": [6, 7],
+      "badge": "Slide PDF · ĐC Ch.6",
+      "summary": "Trọn bộ slide Dàn thép đầy đủ hình vẽ & công thức: phân loại, hình dạng, hệ giằng mái (<15m), tải đứng/gió, chiều dài tính toán l_ox/l_oy, chọn tiết diện thanh & cấu tạo 8 mắt dàn (7.4.3).",
+      "errataNote": "Lưu ý: Mục 3.5.b thanh chịu nén copy-paste nhầm chữ 'lực kéo' và 'A_n' (thực tế thanh nén phải dùng diện tích nguyên A). Công thức gió w₀ = 0.0613·v₀² (slide thiếu mũ 2).",
+      "bookmarks": [
+        { "label": "1. Cấu tạo Dàn (tr.1)", "page": 1 },
+        { "label": "2. Hệ giằng mái (tr.12)", "page": 12 },
+        { "label": "3. Tính toán l_0 & Tiết diện (tr.18)", "page": 18 },
+        { "label": "4. Mắt dàn 7.4.3 & Dàn ống (tr.30)", "page": 30 }
+      ]
+    },
+    {
+      "id": "doc-ch5-ppt",
+      "filename": "Chapter 5 - Steel truss.ppt",
+      "title": "Bài giảng Dàn thép — Bản PowerPoint gốc (.ppt, Ch.V → ĐC Chương 6)",
+      "type": "ppt",
+      "sizeLabel": "5.19 MB · .ppt",
+      "group": "ch6",
+      "chapters": [6, 7],
+      "badge": "PowerPoint gốc",
+      "summary": "File slide PowerPoint gốc của TS. Đinh Thế Hưng (CI3231). Để xem nhanh hình vẽ & công thức trực tiếp trên trình duyệt, hãy chọn bản PDF ngay phía trên!",
+      "errataNote": "Trình duyệt không nhúng trực tiếp file .ppt — web hiển thị sẵn bản tóm tắt nội dung trích xuất kèm nút tải/mở bằng PowerPoint."
+    },
+    {
+      "id": "doc-prac-5",
+      "filename": "Chapt V - Steel Truss Design Practices.pdf",
+      "title": "Thực hành Thiết kế Dàn thép (Chapt V → ĐC Chương 6)",
+      "type": "pdf",
+      "sizeLabel": "1.30 MB · 12 tr.",
+      "group": "ch6",
+      "chapters": [6],
+      "badge": "Design Practice · Ch.6",
+      "summary": "Thực hành tính toán chọn tiết diện thanh dàn mái 30m: thanh cánh kéo 2L 125×90×10, thanh cánh nén 2L 200×125×11 và thanh bụng khống chế theo độ mảnh [λ].",
+      "errataNote": "Slide 6 in nhầm '543 ≤ 400' cho phương án sai; Slide 8 in nhầm i_x = 2.26 (Slide 9 dùng đúng 3.58 cm)."
+    },
+    {
+      "id": "doc-ex05-truss",
+      "filename": "CEAC_KCT1__EX05.pdf",
+      "title": "Bài tập EX05 — Dàn thép phẳng & Quy tải nút xà gồ (ĐC Chương 6)",
+      "type": "pdf",
+      "sizeLabel": "0.36 MB · 1 tr.",
+      "group": "ch6",
+      "chapters": [6],
+      "badge": "Bài tập · Ch.6",
+      "summary": "2 câu bài tập Dàn thép: quy tải từ xà gồ vào nút dàn và kiểm tra ổn định thanh dàn 2 thép góc.",
+      "errataNote": "Chú ý phân biệt: EX05.pdf là bài tập Dàn thép (Ch.6), còn Ex05-LKHan.pdf là bài tập Liên kết hàn (Ch.7)."
+    },
+    {
+      "id": "doc-ch6",
+      "filename": "Chapter 6 - Connetion.pdf",
+      "title": "Bài giảng Liên kết Hàn & Liên kết Bu lông (Slide Ch.VI → ĐC Chương 7.1–7.3)",
+      "type": "pdf",
+      "sizeLabel": "2.27 MB · 67 tr.",
+      "group": "ch7",
+      "chapters": [7],
+      "badge": "Slide · ĐC Ch.7",
+      "summary": "Toàn bộ lý thuyết liên kết: hàn đối đầu, hàn góc (Bảng 8, 37, 43, phân lực sống/mép thép góc k/1-k), bu lông thô/tinh/cường độ cao 4.6–10.9 (Bảng B.4, 10, 11, 39), nhóm bu lông chịu M+V.",
+      "errataNote": "Slide 27 ghi thiếu β_f trong 85·β_f·h_f và in nhầm 1.5·t_min (đúng là 15·t_min nén / 30·t_min kéo).",
+      "bookmarks": [
+        { "label": "7.2 Liên kết Hàn (tr.1)", "page": 1 },
+        { "label": "Bảng 8, 37, 43 Hàn góc (tr.12)", "page": 12 },
+        { "label": "7.3 Liên kết Bu lông (tr.40)", "page": 40 },
+        { "label": "Bảng B.4, 10, 11 Bu lông (tr.44)", "page": 44 }
+      ]
+    },
+    {
+      "id": "doc-prac-6",
+      "filename": "Chapt VI - Connection Design Practices.pdf",
+      "title": "Thực hành Thiết kế Liên kết Hàn & Bu lông (Chapt VI → ĐC Chương 7)",
+      "type": "pdf",
+      "sizeLabel": "1.47 MB · 34 tr.",
+      "group": "ch7",
+      "chapters": [7],
+      "badge": "Design Practice · Ch.7",
+      "summary": "4 ví dụ thiết kế và kiểm tra chi tiết liên kết hàn nối dầm, hàn góc chịu V+M và liên kết nhóm bu lông chịu cắt/ép mặt/kéo.",
+      "errataNote": "Cẩn thận Slide 33: quên nhân số bu lông mỗi hàng trong Σh_i² và đảo tử số 40/1 vs 53.33/2. Xem bài P4 & P5 trên web đã sửa chuẩn!"
+    },
+    {
+      "id": "doc-ex05-weld",
+      "filename": "CEAC_KCT1__Ex05-LKHan.pdf",
+      "title": "Bài tập Ex05-LKHan — 4 Bài tập Liên kết Hàn (ĐC Chương 7.2)",
+      "type": "pdf",
+      "sizeLabel": "0.17 MB · 2 tr.",
+      "group": "ch7",
+      "chapters": [7],
+      "badge": "Bài tập · Ch.7.2",
+      "summary": "4 bài tập thực hành tính đường hàn góc, hàn đối đầu và liên kết hàn thép góc vào bản mã.",
+      "errataNote": "Bài 4 chữ ghi 2L 180×8 còn hình ghi 120×8 — cần chú ý đồng nhất kích thước khi làm bài."
+    },
+    {
+      "id": "doc-vd7",
+      "filename": "CEAC_KCT1__VDChuong7_02.pdf",
+      "title": "Bài giải mẫu Chương 7 — VD01, VD03, VD04, VD05 (Khớp đánh số CI2133)",
+      "type": "pdf",
+      "sizeLabel": "0.63 MB · 7 tr.",
+      "group": "ch7",
+      "chapters": [7],
+      "badge": "Bài giải mẫu · Ch.7",
+      "summary": "4 ví dụ có lời giải chi tiết: hàn thép góc bản mã, mặt bích bu lông chịu mômen ngoài mặt phẳng, nối đối đầu bản ghép bu lông và liên kết dầm–cột.",
+      "errataNote": "File thiếu VD02; VD01 chia 2 cho thép góc đơn & VD03 quên nhân 2 ở m·Σl_i² — đối chiếu lại với bài P5 & P6 chuẩn trên web."
+    },
+    {
+      "id": "doc-ck-210808",
+      "filename": "CEAC_KCT1_CK_210808.pdf",
+      "title": "Đề thi Cuối kỳ 08/08/2021 — Mã môn CI3009 (60 phút, Mở tài liệu)",
+      "type": "pdf",
+      "sizeLabel": "0.30 MB · 1 tr.",
+      "group": "exam",
+      "chapters": [4, 6, 7],
+      "badge": "Đề thi CK · 60'",
+      "summary": "3 câu tự luận (4đ – 3đ – 3đ): Cột ghép 2 chữ I (Ch.4), Liên kết hàn & bu lông lệch tâm (Ch.7), Dàn hộp chữ nhật RHS (Ch.6)."
+    },
+    {
+      "id": "doc-ck-211223",
+      "filename": "CEAC_KCT1_CK_211223.pdf",
+      "title": "Đề thi Cuối kỳ 23/12/2021 — Mã môn CI3231 (60 phút, Mở tài liệu)",
+      "type": "pdf",
+      "sizeLabel": "0.46 MB · 2 tr.",
+      "group": "exam",
+      "chapters": [4, 5, 6, 7],
+      "badge": "Đề thi CK · 23/12",
+      "summary": "Đề thi đúng ngày 23/12 gồm 3 câu (4đ – 3đ – 3đ): Dầm tổ hợp + võng + nối bích bu lông (Ch.5+7), Cột ống tròn rỗng (Ch.4), Dàn cánh song song 2L (Ch.6)."
+    },
+    {
+      "id": "doc-ck-hk211",
+      "filename": "CEAC_KCT1_CK_HK211DT.pdf",
+      "title": "Đề thi Cuối kỳ HK211 (Dự phòng) — Mã môn CI3009 (60 phút, Mở tài liệu)",
+      "type": "pdf",
+      "sizeLabel": "0.39 MB · 2 tr.",
+      "group": "exam",
+      "chapters": [5, 6, 7],
+      "badge": "Đề thi CK · 60'",
+      "summary": "3 câu tự luận (3đ – 3đ – 4đ): Dầm công xôn tổ hợp hàn (Ch.5), Dàn mái 2L (Ch.6), Liên kết công xôn cột dùng hàn góc + bu lông (Ch.7).",
+      "errataNote": "Câu 2 đề gốc in nhầm đơn vị I_x = I_y = 72.2 cm² (đúng là cm⁴) và ghi lẫn L80×6 / L80×8."
+    }
+  ],
+  "pptOutlineText": [
+    "KẾT CẤU THÉP — Chương V: KẾT CẤU DÀN THÉP (TS. Đinh Thế Hưng · Ánh xạ Đề cương CI2133: Chương 6 + 7.4.3)",
+    "1. CẤU TẠO DÀN THÉP: Dàn nhẹ (1 thép góc/ống), Dàn thường (2 thép góc ghép), Dàn nặng (dàn cầu, nhịp lớn). Hình dáng: tam giác, hình thang, cánh song song, đa giác, cánh cung. Chiều cao hợp lý H = (1/5 ~ 1/6)L, thường chọn (1/7 ~ 1/9)L; bước nút d = 1.5 ~ 3 m (mái xà gồ).",
+    "2. HỆ GIẰNG MÁI: Hệ giằng cánh trên (giảm l_oy thanh cánh trên chịu nén), hệ giằng cánh dưới, hệ giằng đứng (khoảng cách giữa các giằng đứng ≤ 15 m).",
+    "3. TÍNH TOÁN DÀN PHẲNG: Tải thường xuyên + tạm thời (sửa chữa mái, gió TCVN 2737, cầu trục treo). Chiều dài tính toán trong mặt phẳng l_ox = l (cánh & xiên đầu dàn), 0.8l (thanh bụng khác); ngoài mặt phẳng l_oy = l₁ (khoảng cách giữa 2 điểm giằng ngang). Bề dày bản mã 6–25 mm theo lực lớn nhất thanh bụng (Bảng 5.6).",
+    "4. CẤU TẠO MẮT DÀN (Ánh xạ 7.4.3): Mắt trung gian không nối/có nối thanh cánh, mắt đỉnh dàn, mắt dưới giữa dàn, mắt đầu dàn trên/dưới, dàn gối lên cột bê tông.",
+    "5. DÀN THÉP ỐNG: D/t ≤ 30 (thanh cánh), D/t ≤ 80~90 (thanh bụng), d/D ≥ 0.3, hàn kín khít đầu ống chống ăn mòn mặt trong."
+  ]
+}

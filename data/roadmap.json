@@ -1,0 +1,240 @@
+{
+  "course": {
+    "id": "CI2133",
+    "name": "Kết cấu thép (Steel Structures)",
+    "university": "Trường ĐH Bách Khoa — ĐHQG TP.HCM (HCMUT)",
+    "faculty": "Khoa Kỹ thuật Xây dựng",
+    "credits": 3,
+    "examMonth": 12,
+    "examDay": 23,
+    "evaluation": {
+      "project": 20,
+      "midterm": { "ratio": 20, "minutes": 50, "format": "Tự luận" },
+      "final": { "ratio": 60, "minutes": 90, "sprintMinutes": 60, "format": "Tự luận — Mở tài liệu giấy" }
+    }
+  },
+  "syllabusChapters": [
+    {
+      "chapter": 1,
+      "code": "CH1",
+      "title": "Mở đầu về Kết cấu thép",
+      "pillar": "foundation",
+      "sessions": "Buổi 1-1",
+      "weight": "Nền tảng",
+      "summary": "Ưu nhược điểm kết cấu thép, phạm vi sử dụng, yêu cầu cơ bản.",
+      "sourceMap": "Chapter 1+2 (CI2133) · Sách Trần Thị Thôn (Giới thiệu)"
+    },
+    {
+      "chapter": 2,
+      "code": "CH2",
+      "title": "Vật liệu thép & Phương pháp thiết kế",
+      "pillar": "foundation",
+      "sessions": "Buổi 1-2 → 2-2",
+      "weight": "Bắt buộc nắm bảng tra",
+      "summary": "Mác thép CCT34/38/42, biểu đồ σ-ε, TTGH 1 & 2, độ võng giới hạn Bảng 1, hệ số γc Bảng 3.",
+      "sourceMap": "Chapter 1+2 (CI2133) · TCVN 5575:2012"
+    },
+    {
+      "chapter": 3,
+      "code": "CH3",
+      "title": "Cấu kiện chịu kéo đúng tâm",
+      "pillar": "tension",
+      "sessions": "Buổi 3-1",
+      "weight": "Hay lồng trong câu Dàn/Liên kết",
+      "summary": "Tiết diện thực An với lỗ bu lông thẳng hàng & bố trí so le (s²t/4u), kiểm tra bền kéo.",
+      "sourceMap": "Chapter 3 (Slides 2–4) · Bài mẫu P6"
+    },
+    {
+      "chapter": 4,
+      "code": "CH4",
+      "title": "Cột đặc chịu nén đúng tâm",
+      "pillar": "column",
+      "sessions": "Buổi 3-2 → 5-2 (BTL)",
+      "weight": "Trụ cột #1 (3–4 điểm)",
+      "summary": "Chiều dài tính toán lox/loy, độ mảnh λ, hệ số uốn dọc φ (3 nhánh & Bảng D.8), ổn định tổng thể & cục bộ cánh/bụng.",
+      "sourceMap": "Chapter 3 (Slides 5–33) · Chapt III · Ex02 · CK_210808, CK_211223"
+    },
+    {
+      "chapter": 5,
+      "code": "CH5",
+      "title": "Dầm thép & Dầm tổ hợp hàn",
+      "pillar": "beam",
+      "sessions": "Buổi 6 → 9-2 (GK + BT nhóm)",
+      "weight": "Trụ cột #2 (3–4 điểm)",
+      "summary": "Nội lực M/V, bền uốn σ, cắt τ, ứng suất tương đương σ_td, độ võng Δ/L, ổn định tổng thể φb, ổn định cục bộ cánh/bụng, đường hàn cánh-bụng.",
+      "sourceMap": "Chapter 4 (Slides 2–72) · Ex03_221 · CK_211223, CK_HK211DT"
+    },
+    {
+      "chapter": 6,
+      "code": "CH6",
+      "title": "Dàn thép & Hệ giằng mái",
+      "pillar": "truss",
+      "sessions": "Buổi 10 → 11-2",
+      "weight": "Trụ cột #3 (3 điểm)",
+      "summary": "Cấu tạo dàn, hệ giằng mái, xác định lox/loy theo điểm giằng, chọn & kiểm tra thanh dàn 2L chịu kéo/nén, chiều dày bản mã.",
+      "sourceMap": "Chapter 5 (.ppt) · Chapt V · EX05 · CK_210808, CK_211223, CK_HK211DT"
+    },
+    {
+      "chapter": 7,
+      "code": "CH7",
+      "title": "Liên kết Hàn, Bu lông & Cấu tạo chi tiết",
+      "pillar": "connection",
+      "sessions": "Buổi 12 → 14-2 (BTL) · Buổi 15 Ôn CK",
+      "weight": "Trụ cột #4 (3–4 điểm)",
+      "summary": "Liên kết hàn góc/đối đầu, phân lực thép góc (k/1-k), liên kết bu lông chịu V & M trong/ngoài mặt phẳng, nối dầm, chân cột, mắt dàn.",
+      "sourceMap": "Chapter 6 · Chapt VI · Ex05-LKHan · VDChuong7_02 · 3 Đề CK"
+    }
+  ],
+  "startLevels": [
+    { "id": "weak", "label": "Mất gốc / gần như chưa học", "factor": 1.3, "hint": "Thời gian học các mục kiến thức ×1.3 (cần đọc lại lý thuyết và bảng tra)." },
+    { "id": "mid", "label": "Nắm sơ bộ, hay quên công thức", "factor": 1.0, "hint": "Thời gian chuẩn — phổ biến nhất." },
+    { "id": "good", "label": "Khá vững, cần luyện tốc độ", "factor": 0.8, "hint": "Thời gian học các mục kiến thức ×0.8 (đề thi thử giữ nguyên thời lượng)." }
+  ],
+  "paces": [
+    {
+      "id": "slow",
+      "icon": "🐢",
+      "label": "Chậm & chắc",
+      "tagline": "Khoảng 4 tuần · ~1h15 mỗi ngày",
+      "dailyMins": 75,
+      "unit": "Ngày học",
+      "coverage": 100,
+      "depth": 5,
+      "exams": 2,
+      "fitFor": "Mất gốc, học song song nhiều môn, hoặc muốn hiểu bản chất để làm đồ án/BTL tốt hơn.",
+      "method": "Đọc kỹ slide + sách → giải có gợi ý từng bước → tự giải lại không gợi ý → 2 đề thi thử có chữa lỗi.",
+      "pros": [
+        "Hiểu bản chất, nhớ lâu, ít bị bất ngờ khi đề ra biến thể",
+        "Mỗi ngày nhẹ nhàng ~75 phút, ít áp lực, không phải thức khuya",
+        "Có thời gian giải lại cả 6 bài và làm 2 đề thi thử"
+      ],
+      "cons": [
+        "Phải bắt đầu sớm (cần ~25 ngày trước kỳ thi)",
+        "Tổng thời gian lớn nhất (~30 giờ)",
+        "Dễ mất nhịp hoặc quên phần đầu nếu bỏ nhiều ngày liên tiếp"
+      ]
+    },
+    {
+      "id": "steady",
+      "icon": "🚶",
+      "label": "Vừa phải",
+      "tagline": "Khoảng 2 tuần · ~1h40 mỗi ngày",
+      "dailyMins": 100,
+      "unit": "Ngày học",
+      "coverage": 100,
+      "depth": 4,
+      "exams": 2,
+      "fitFor": "Đa số sinh viên: đã học trên lớp, nắm sơ bộ nhưng hay quên công thức và bẫy đơn vị.",
+      "method": "Lướt lý thuyết trọng tâm → giải 6 bài có gợi ý → giải lại không gợi ý → 2 đề thi thử.",
+      "pros": [
+        "Cân bằng giữa hiểu và luyện: vẫn phủ 100% nội dung thi",
+        "Đủ thời gian cho 2 đề thi thử và chữa lỗi",
+        "Lịch đều đặn, dễ duy trì chuỗi ngày học"
+      ],
+      "cons": [
+        "Cần kỷ luật ~1h40 mỗi ngày trong 2 tuần",
+        "Ít thời gian đào sâu lý thuyết ngoài dạng bài",
+        "Nếu bỏ 2–3 ngày sẽ phải dồn sang tốc độ Nhanh"
+      ]
+    },
+    {
+      "id": "fast",
+      "icon": "🏃",
+      "label": "Nhanh",
+      "tagline": "Khoảng 1 tuần · ~2 giờ mỗi ngày",
+      "dailyMins": 120,
+      "unit": "Ngày học",
+      "coverage": 95,
+      "depth": 3,
+      "exams": 1,
+      "fitFor": "Đã nắm kiến thức cơ bản, còn khoảng 1 tuần và muốn ôn có hệ thống.",
+      "method": "Học theo dạng bài: đọc nhanh công thức → giải có gợi ý → giải lại bấm giờ → 1 đề 60'.",
+      "pros": [
+        "Kiến thức còn \"nóng\" tới ngày thi",
+        "Tập trung vào đúng 4 trụ cột ăn điểm",
+        "Vẫn kịp 1 đề thi thử 60' và in Phao A4"
+      ],
+      "cons": [
+        "Cường độ ~2 giờ/ngày liên tục cả tuần",
+        "Bỏ qua phần đào sâu hình học tiết diện & mô phỏng",
+        "Sai bài nào thì ít thời gian quay lại làm lần hai"
+      ]
+    },
+    {
+      "id": "crash",
+      "icon": "🚀",
+      "label": "Cấp tốc",
+      "tagline": "Khoảng 3 ngày · ~3 giờ mỗi ngày",
+      "dailyMins": 180,
+      "unit": "Ngày học",
+      "coverage": 80,
+      "depth": 2,
+      "exams": 1,
+      "fitFor": "Chỉ còn vài ngày, cần phủ đủ các dạng bài chính và có 1 lần thi thử.",
+      "method": "Học thuộc khung lời giải từng dạng → giải theo gợi ý 1 lần → 1 đề 60' → dồn công thức vào Phao A4.",
+      "pros": [
+        "Phủ đủ 4 trụ cột thi (cột, dầm, dàn, liên kết) trong 3 ngày",
+        "Có 1 đề thi thử 60' để quen áp lực thời gian",
+        "Tận dụng tối đa Phao A4 vì thi mở tài liệu giấy"
+      ],
+      "cons": [
+        "Lý thuyết gần như bỏ qua — dễ hụt nếu đề hỏi biến thể",
+        "~3 giờ/ngày, khá mệt nếu còn môn khác",
+        "Không có thời gian giải lại không gợi ý"
+      ]
+    },
+    {
+      "id": "night",
+      "icon": "🌙",
+      "label": "One Night",
+      "tagline": "1 đêm · ~4–5 giờ chia 3 chặng",
+      "dailyMins": 95,
+      "unit": "Chặng",
+      "night": true,
+      "coverage": 60,
+      "depth": 1,
+      "exams": 0,
+      "fitFor": "Cứu cánh khi chỉ còn 1 buổi tối trước kỳ thi.",
+      "method": "Chỉ học khung lời giải các dạng ăn điểm nhất → chép công thức & bảng tra vào Phao A4 → ĐI NGỦ ≥ 5 tiếng.",
+      "pros": [
+        "Vẫn nắm được khung giải các dạng bài chính",
+        "Có sẵn Phao A4 mang vào phòng thi",
+        "Chừa thời gian ngủ để giữ đầu óc tỉnh táo"
+      ],
+      "cons": [
+        "Chỉ phủ ~60% nội dung, hiểu rất nông, nhớ ngắn hạn",
+        "Không có thi thử — dễ lúng túng về thời gian",
+        "Thức khuya làm giảm phong độ ngày thi; chỉ nên là phương án cuối"
+      ]
+    }
+  ],
+  "modules": [
+    { "id": "m01", "title": "Khởi động: làm quen web app, chọn tốc độ, bật Pomodoro", "chapters": [], "action": null, "targetId": null, "mins": { "slow": 20, "steady": 15, "fast": 10, "crash": 10, "night": 5 } },
+    { "id": "m02", "title": "Ch.1–2: Vật liệu thép CCT34/38/42, TTGH 1 & 2, Bảng 1–3 (γ_c, độ võng)", "chapters": [1, 2], "action": "cheatsheet", "targetId": "steel-grades", "mins": { "slow": 90, "steady": 60, "fast": 35, "crash": 20, "night": 10 } },
+    { "id": "m03", "title": "Đổi đơn vị & cầu nối TCVN 5575:2012 ⇄ sách cũ, top bẫy 10ⁿ", "chapters": [2], "action": "bridge", "targetId": null, "mins": { "slow": 60, "steady": 45, "fast": 25, "crash": 15, "night": 10 } },
+    { "id": "m04", "title": "Hình học tiết diện I, hộp, 2L (A, I, W, S, i)", "chapters": [2], "action": "practice", "targetId": "P1", "mins": { "slow": 90, "steady": 45, "fast": 20, "crash": null, "night": null } },
+    { "id": "m05", "title": "Ch.3: Thanh chịu kéo, lỗ thẳng hàng & so le — bài P6", "chapters": [3], "action": "practice", "targetId": "P6", "problemId": "P6", "mins": { "slow": 120, "steady": 90, "fast": 60, "crash": 40, "night": 25 } },
+    { "id": "m06", "title": "Ch.4: Cột đặc nén đúng tâm (λ, φ, ổn định) — bài P1", "chapters": [4], "action": "practice", "targetId": "P1", "problemId": "P1", "mins": { "slow": 180, "steady": 120, "fast": 80, "crash": 50, "night": 40 } },
+    { "id": "m07", "title": "Ch.5: Dầm tổ hợp hàn (σ, τ, σ_td, độ võng, ổn định cục bộ) — bài P2", "chapters": [5], "action": "practice", "targetId": "P2", "problemId": "P2", "mins": { "slow": 210, "steady": 150, "fast": 90, "crash": 60, "night": 45 } },
+    { "id": "m08", "title": "Ch.6: Dàn & điểm giằng (l_ox, l_oy, thanh 2L) — bài P3", "chapters": [6], "action": "practice", "targetId": "P3", "problemId": "P3", "mins": { "slow": 150, "steady": 100, "fast": 70, "crash": 45, "night": 30 } },
+    { "id": "m09", "title": "Ch.7: Liên kết hàn góc chịu V + M — bài P4", "chapters": [7], "action": "practice", "targetId": "P4", "problemId": "P4", "mins": { "slow": 150, "steady": 100, "fast": 60, "crash": 40, "night": 35 } },
+    { "id": "m10", "title": "Ch.7: Liên kết bu lông chịu V + M — bài P5", "chapters": [7], "action": "practice", "targetId": "P5", "problemId": "P5", "mins": { "slow": 150, "steady": 100, "fast": 60, "crash": 40, "night": 35 } },
+    { "id": "m11", "title": "Trực quan bản chất cơ học bằng 3 widget mô phỏng", "chapters": [4, 5, 6], "action": "widgets", "targetId": null, "mins": { "slow": 60, "steady": 30, "fast": 15, "crash": null, "night": null } },
+    { "id": "m12", "title": "Giải lại 6 bài KHÔNG mở gợi ý, bấm giờ từng bài", "chapters": [3, 4, 5, 6, 7], "action": "practice", "targetId": "P1", "mins": { "slow": 180, "steady": 120, "fast": 60, "crash": null, "night": null } },
+    { "id": "m13", "title": "Thi thử đề chuẩn 90 phút (Phòng thi)", "chapters": [4, 5, 6, 7], "action": "exam", "targetId": "exam-90", "fixed": true, "mins": { "slow": 100, "steady": 100, "fast": null, "crash": null, "night": null } },
+    { "id": "m14", "title": "Chữa lỗi sau thi thử & vá các ô Đỏ/Vàng trên bản đồ nhiệt", "chapters": [], "action": "practice", "targetId": null, "mins": { "slow": 90, "steady": 60, "fast": 30, "crash": 20, "night": null } },
+    { "id": "m15", "title": "Thi thử nước rút 60 phút (Phòng thi)", "chapters": [4, 5, 6, 7], "action": "exam", "targetId": "exam-60", "fixed": true, "mins": { "slow": 70, "steady": 70, "fast": 70, "crash": 70, "night": null } },
+    { "id": "m16", "title": "Hoàn thiện & in Phao A4 (đề mở tài liệu giấy)", "chapters": [], "action": "cheatsheet", "targetId": null, "mins": { "slow": 60, "steady": 45, "fast": 40, "crash": 30, "night": 25 } },
+    { "id": "m17", "title": "Rà 8 bẫy kinh điển, chuẩn bị máy tính & nghỉ ngơi trước giờ thi", "chapters": [], "action": "cheatsheet", "targetId": "exam-traps", "mins": { "slow": 30, "steady": 30, "fast": 20, "crash": 15, "night": 15 } }
+  ],
+  "heatmapTopics": [
+    { "id": "ht-units", "chapter": 2, "title": "Vật liệu CCT & Đổi đơn vị 10ⁿ", "pillar": "Nền tảng", "problemId": "P6", "defaultStatus": "yellow" },
+    { "id": "ht-tension", "chapter": 3, "title": "Thanh kéo & Lỗ so le (s²t/4u)", "pillar": "Ch.3 Kéo", "problemId": "P6", "defaultStatus": "yellow" },
+    { "id": "ht-col", "chapter": 4, "title": "Cột đặc nén đúng tâm & φ (Bảng D.8)", "pillar": "Ch.4 Cột", "problemId": "P1", "defaultStatus": "red" },
+    { "id": "ht-beam-str", "chapter": 5, "title": "Dầm tổ hợp: Bền σ, τ, σ_td & Độ võng", "pillar": "Ch.5 Dầm", "problemId": "P2", "defaultStatus": "red" },
+    { "id": "ht-beam-loc", "chapter": 5, "title": "Ổn định cục bộ cánh/bụng & Hàn cánh-bụng", "pillar": "Ch.5 Dầm", "problemId": "P2", "defaultStatus": "yellow" },
+    { "id": "ht-truss", "chapter": 6, "title": "Thanh dàn 2L & Điểm giằng lox/loy", "pillar": "Ch.6 Dàn", "problemId": "P3", "defaultStatus": "red" },
+    { "id": "ht-weld", "chapter": 7, "title": "Liên kết Hàn góc chịu V & M + Thép góc", "pillar": "Ch.7 Hàn", "problemId": "P4", "defaultStatus": "yellow" },
+    { "id": "ht-bolt", "chapter": 7, "title": "Liên kết Bu lông chịu V & M (Cắt/Ép mặt)", "pillar": "Ch.7 Bu lông", "problemId": "P5", "defaultStatus": "red" }
+  ]
+}

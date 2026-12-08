@@ -1,0 +1,693 @@
+{
+  "problems": [
+    {
+      "id": "P1",
+      "code": "BT-01",
+      "chapter": 4,
+      "pillar": "Cột đặc nén đúng tâm",
+      "heatmapId": "ht-col",
+      "title": "Kiểm tra Cột đặc chữ I tổ hợp hàn có lỗ khoét bản bụng",
+      "difficulty": "Chuẩn đề CK",
+      "estimatedMinutes": 20,
+      "examRef": "Chuẩn hóa từ CK_210808 & Chapt III (đã sửa lỗi A_n & Bảng D.8)",
+      "verdict": "FAIL",
+      "verdictLabel": "KHÔNG ĐẠT — [N] = 985.41 kN < 1400 kN",
+      "remediation": "Tiết diện I 320×200×8×12 không đủ khả năng chịu lực theo ổn định tổng thể quanh trục y (σ_φ = 28.34 > 19.95 kN/cm²). Cách khắc phục: (1) Bổ sung thanh giằng ngang giữa cột giảm l_oy xuống 2.0 m, hoặc (2) Tăng bề rộng/chiều dày bản cánh lên b_f = 280 mm, t_f = 16 mm.",
+      "statementNew": "Kiểm tra khả năng chịu lực của cột đặc chữ I đối xứng tổ hợp hàn I 320x200x8x12 (h = 320 mm, h_w = 296 mm, t_w = 8 mm, b_f = 200 mm, t_f = 12 mm). Cột chế tạo từ thép CCT34 (f = 21 kN/cm², E = 2.06×10⁴ kN/cm²), hệ số điều kiện làm việc γc = 0.95. Chiều dài tính toán l_ox = 6.0 m, l_oy = 4.0 m, chịu lực nén đúng tâm N = 1400 kN. Trên bản bụng có 2 lỗ bu lông M20 (d₀ = 22 mm) trên cùng một mặt cắt ngang. Giới hạn độ mảnh [λ] = 120.",
+      "statementOld": "Kiểm tra khả năng chịu lực của cột đặc chữ I đối xứng tổ hợp hàn I 320x200x8x12 (h = 320 mm, h_b = 296 mm, δ_b = 8 mm, b_c = 200 mm, δ_c = 12 mm). Thép CCT34 (R = 2100 daN/cm², E = 2.06×10⁶ daN/cm²), hệ số m = 0.95. Chiều dài tính toán l_x = 6.0 m, l_y = 4.0 m, lực nén N = 140 000 daN. Bản bụng khoét 2 lỗ M20 (d₀ = 22 mm) trên cùng tiết diện. Giới hạn [λ] = 120.",
+      "highlightableTokens": [
+        { "text": "I 320x200x8x12", "glossaryId": "kw-i320" },
+        { "text": "CCT34", "glossaryId": "kw-cct34" },
+        { "text": "γc = 0.95", "glossaryId": "kw-gammac" },
+        { "text": "m = 0.95", "glossaryId": "kw-gammac" },
+        { "text": "M20", "glossaryId": "kw-bolt-88" },
+        { "text": "l_ox = 6.0 m", "glossaryId": "kw-phi" },
+        { "text": "l_x = 6.0 m", "glossaryId": "kw-phi" }
+      ],
+      "svgDiagramConfig": {
+        "type": "column-i",
+        "hotspots": [
+          { "id": "flange", "label": "Bản cánh 200×12 mm", "detail": "b₀ = (200 − 8)/2 = 96 mm → b₀/t_f = 8.00 ≤ 19.74 (Ổn định cục bộ ĐẠT)" },
+          { "id": "web", "label": "Bản bụng 296×8 mm + 2 lỗ Ø22", "detail": "A_gy = 2×2.2×0.8 = 3.52 cm² → A_n = 68.16 cm² (Chú ý dùng t_w = 0.8 cm!)" },
+          { "id": "load", "label": "Lực nén N = 1400 kN", "detail": "Gây σ_b = 20.54 kN/cm² và σ_φ = 28.34 kN/cm² > γ_c·f = 19.95 kN/cm²" },
+          { "id": "buckling", "label": "Mất ổn định trục yếu y-y", "detail": "l_oy = 400 cm, i_y = 4.73 cm → λ_y = 84.63 > λ_x = 44.35 → φ = 0.689" }
+        ]
+      },
+      "steps": [
+        {
+          "id": "P1-S1",
+          "title": "Bước 1: Tính diện tích nguyên A và diện tích thực A_n",
+          "explanation": "Tính tổng diện tích 2 bản cánh và bản bụng. Khi trừ lỗ bu lông trên bản bụng, phải nhân đúng chiều dày bản bụng t_w = 0.8 cm.",
+          "formulaNew": "A = 2(b_f t_f) + h_w t_w = 2(20 \\times 1.2) + 29.6 \\times 0.8 = 71.68\\text{ cm}^2 \\\\ A_n = A - 2 d_0 t_w = 71.68 - 2 \\times 2.2 \\times 0.8 = 68.16\\text{ cm}^2",
+          "formulaOld": "F = 2(b_c \\delta_c) + h_b \\delta_b = 71.68\\text{ cm}^2 \\\\ F_{th} = F - 2 d_0 \\delta_b = 71.68 - 3.52 = 68.16\\text{ cm}^2",
+          "hint": "Đổi tất cả kích thước sang cm: b_f = 20 cm, t_f = 1.2 cm, h_w = 29.6 cm, t_w = 0.8 cm, d₀ = 2.2 cm.",
+          "checkpoint": {
+            "label": "Nhập diện tích thực A_n (F_th)",
+            "answerNew": 68.16,
+            "answerOld": 68.16,
+            "unitNew": "cm²",
+            "unitOld": "cm²",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Kiểm tra lại xem bạn có quên đổi mm sang cm (1 cm² = 100 mm²) không!"
+          },
+          "cheatSheetCard": {
+            "id": "cs-p1-an",
+            "title": "Diện tích thực A_n cột chữ I có lỗ trên bụng",
+            "tag": "Ch.4 · Cột đặc",
+            "tex": "A_n = A - n_{lỗ} \\cdot d_0 \\cdot t_w"
+          }
+        },
+        {
+          "id": "P1-S2",
+          "title": "Bước 2: Đặc trưng hình học I_x, I_y và bán kính quán tính i_x, i_y",
+          "explanation": "Tính mômen quán tính quanh trục khỏe x-x và trục yếu y-y từ tiết diện nguyên A = 71.68 cm².",
+          "formulaNew": "I_x = \\frac{0.8 \\times 29.6^3}{12} + 2\\left(\\frac{20 \\times 1.2^3}{12} + 24 \\times 15.4^2\\right) = 13118.40\\text{ cm}^4 \\Rightarrow i_x = \\sqrt{\\frac{I_x}{A}} = 13.53\\text{ cm} \\\\ I_y = 2\\frac{1.2 \\times 20^3}{12} + \\frac{29.6 \\times 0.8^3}{12} = 1601.26\\text{ cm}^4 \\Rightarrow i_y = \\sqrt{\\frac{I_y}{A}} = 4.73\\text{ cm}",
+          "formulaOld": "J_x = 13118.40\\text{ cm}^4 \\Rightarrow r_x = 13.53\\text{ cm} \\\\ J_y = 1601.26\\text{ cm}^4 \\Rightarrow r_y = 4.73\\text{ cm}",
+          "hint": "Khoảng cách từ trọng tâm cánh đến trục x là y_c = h_w/2 + t_f/2 = 14.8 + 0.6 = 15.4 cm.",
+          "checkpoint": {
+            "label": "Nhập bán kính quán tính trục yếu i_y (r_y)",
+            "answerNew": 4.73,
+            "answerOld": 4.73,
+            "unitNew": "cm",
+            "unitOld": "cm",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Chú ý đơn vị cm (4.73 cm = 47.3 mm)."
+          }
+        },
+        {
+          "id": "P1-S3",
+          "title": "Bước 3: Độ mảnh λ_max, độ mảnh quy ước λ̄ và hệ số uốn dọc φ",
+          "explanation": "Tính λ_x, λ_y rồi lấy λ_max so với [λ] = 120. Do λ̄ = 2.702 nằm trong khoảng (2.5 ; 4.5], áp dụng công thức nhánh 2 của TCVN 5575:2012.",
+          "formulaNew": "\\lambda_x = \\frac{600}{13.53} = 44.35 \\quad ; \\quad \\lambda_y = \\frac{400}{4.726} = 84.63 \\le [\\lambda]=120 \\\\ \\bar{\\lambda} = 84.63\\sqrt{\\frac{21}{20600}} = 2.702 \\in (2.5; 4.5] \\\\ \\varphi = 1.47 - 13\\frac{f}{E} - \\left(0.371 - 27.3\\frac{f}{E}\\right)\\bar{\\lambda} + \\left(0.0275 - 5.53\\frac{f}{E}\\right)\\bar{\\lambda}^2 = 0.689",
+          "formulaOld": "\\lambda_{\\max} = 84.63 \\le 120 \\quad ; \\quad \\bar{\\lambda} = 2.702 \\Rightarrow \\varphi = 0.689\\text{ (khớp Bảng D.8)}",
+          "hint": "Nhớ đổi l_oy = 4.0 m = 400 cm trước khi chia cho i_y = 4.73 cm!",
+          "checkpoint": {
+            "label": "Nhập hệ số uốn dọc φ (lấy 3 chữ số thập phân)",
+            "answerNew": 0.689,
+            "answerOld": 0.689,
+            "unitNew": "không thứ nguyên",
+            "unitOld": "không thứ nguyên",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Trong Bảng D.8 ghi 689 nghĩa là 0.689 (bạn bị nhân 1000 lần!)."
+          }
+        },
+        {
+          "id": "P1-S4",
+          "title": "Bước 4: Kiểm tra bền (tiết diện thực) & Ổn định tổng thể (tiết diện nguyên)",
+          "explanation": "Kiểm tra bền dùng A_n = 68.16 cm²; kiểm tra ổn định tổng thể bắt buộc dùng diện tích nguyên A = 71.68 cm² và so với γ_c·f = 0.95 × 21 = 19.95 kN/cm².",
+          "formulaNew": "\\sigma_b = \\frac{N}{A_n} = \\frac{1400}{68.16} = 20.54 > 19.95\\text{ kN/cm}^2\\text{ (KHÔNG ĐẠT)} \\\\ \\sigma_\\varphi = \\frac{N}{\\varphi A} = \\frac{1400}{0.6891 \\times 71.68} = 28.34 > 19.95\\text{ kN/cm}^2\\text{ (KHÔNG ĐẠT)}",
+          "formulaOld": "\\sigma_b = \\frac{140000}{68.16} = 2054 > mR = 1995\\text{ daN/cm}^2 \\\\ \\sigma_\\varphi = \\frac{140000}{0.6891 \\times 71.68} = 2834 > 1995\\text{ daN/cm}^2\\text{ (KHÔNG ĐẠT)}",
+          "hint": "Ổn định tổng thể chia cho φ·A nguyên (71.68 cm²), KHÔNG chia cho A_n!",
+          "checkpoint": {
+            "label": "Nhập ứng suất ổn định tổng thể σ_φ",
+            "answerNew": 28.34,
+            "answerOld": 2834,
+            "unitNew": "kN/cm²",
+            "unitOld": "daN/cm²",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Kiểm tra lại chuyển đổi kN/cm² ↔ MPa (×10) hoặc daN/cm² (×100)!"
+          }
+        },
+        {
+          "id": "P1-S5",
+          "title": "Bước 5: Ổn định cục bộ cánh/bụng & Chốt khả năng chịu lực [N]",
+          "explanation": "Cả bản bụng (37.00 ≤ 67.20) và bản cánh (8.00 ≤ 19.74) đều đạt ổn định cục bộ. Khả năng chịu lực của cột bằng min([N]_b, [N]_φ).",
+          "formulaNew": "\\frac{h_w}{t_w} = 37.00 \\le (1.2+0.35\\bar{\\lambda})\\sqrt{\\frac{E}{f}} = 67.20\\text{ (ĐẠT)} \\quad ; \\quad \\frac{b_0}{t_f} = 8.00 \\le 19.74\\text{ (ĐẠT)} \\\\ [N] = \\min([N]_b; [N]_\\varphi) = \\min(1359.79;\\; 985.41) = 985.41\\text{ kN} < 1400\\text{ kN}",
+          "formulaOld": "[N]_\\varphi = \\varphi F m R = 0.6891 \\times 71.68 \\times 1995 = 98541\\text{ daN} < 140000\\text{ daN}",
+          "hint": "[N]_φ = φ × A × γ_c × f = 0.6891 × 71.68 × 19.95.",
+          "checkpoint": {
+            "label": "Nhập khả năng chịu lực cực đại [N] của cột",
+            "answerNew": 985.41,
+            "answerOld": 98541,
+            "unitNew": "kN",
+            "unitOld": "daN",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Kiểm tra đơn vị kN ↔ daN (1 kN = 100 daN)!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "code": "BT-02",
+      "chapter": 5,
+      "pillar": "Dầm thép tổ hợp hàn",
+      "heatmapId": "ht-beam-str",
+      "title": "Kiểm tra toàn diện Dầm tổ hợp hàn I 600×250×8×12 (Bền, σ_td, Võng, ỔĐCB, Hàn)",
+      "difficulty": "Trọng tâm 4 điểm",
+      "estimatedMinutes": 25,
+      "examRef": "Chuẩn hóa từ CK_211223 (Câu 1), CK_HK211DT & Chapter 4",
+      "verdict": "PASS",
+      "verdictLabel": "ĐẠT TOÀN DIỆN — Chọn đường hàn cánh–bụng h_f = 6 mm",
+      "remediation": "Dầm đạt tất cả điều kiện bền uốn, bền cắt, ứng suất tương đương, độ võng (1/555 ≤ 1/400) và ổn định cục bộ (không cần sườn ngang trung gian, chỉ bố trí sườn gối đầu dầm). Đường hàn cánh-bụng chọn h_f = 6 mm theo Bảng 43.",
+      "statementNew": "Dầm thép đơn giản nhịp L = 8.0 m chịu tải phân bố đều tính toán q = 45 kN/m (tải tiêu chuẩn q_tc = 36 kN/m, giới hạn độ võng [Δ/L] = 1/400). Tiết diện chữ I tổ hợp hàn I 600x250x8x12 (h = 600, h_w = 576, t_w = 8, b_f = 250, t_f = 12 mm). Thép CCT34 (f = 21 kN/cm², f_v = 12.18 kN/cm², E = 2.06×10⁴ kN/cm², γc = 0.9). Đường hàn liên kết cánh–bụng dùng que hàn N42 hàn tay. Kiểm tra bền uốn, cắt, ứng suất tương đương tại x = 1.5 m, độ võng, ổn định cục bộ và chọn h_f.",
+      "statementOld": "Dầm thép đơn giản nhịp l = 8.0 m chịu tải tính toán q = 4500 daN/m (tiêu chuẩn q^tc = 3600 daN/m, [f/l] = 1/400). Tiết diện I 600x250x8x12 (h = 600, h_b = 576, δ_b = 8, b_c = 250, δ_c = 12 mm). Thép CCT34 (R = 2100, R_c = 1218 daN/cm², E = 2.06×10⁶ daN/cm², m = 0.9). Que hàn N42 hàn tay. Kiểm tra bền, ứng suất tương đương tại x = 1.5 m, độ võng, ổn định cục bộ và chọn h_h.",
+      "highlightableTokens": [
+        { "text": "I 600x250x8x12", "glossaryId": "kw-i600" },
+        { "text": "CCT34", "glossaryId": "kw-cct34" },
+        { "text": "γc = 0.9", "glossaryId": "kw-gammac" },
+        { "text": "m = 0.9", "glossaryId": "kw-gammac" },
+        { "text": "que hàn N42", "glossaryId": "kw-n42" },
+        { "text": "Que hàn N42", "glossaryId": "kw-n42" },
+        { "text": "ứng suất tương đương", "glossaryId": "kw-sigma-td" }
+      ],
+      "svgDiagramConfig": {
+        "type": "beam-i",
+        "hotspots": [
+          { "id": "midspan", "label": "Giữa nhịp x = 4.0 m", "detail": "M_max = 360 kN·m = 36 000 kN·cm → σ_max = 16.72 ≤ 18.90 kN/cm² (ĐẠT)" },
+          { "id": "support", "label": "Gối tựa x = 0", "detail": "V_max = 180 kN → τ_max = 4.23 ≤ 10.962 kN/cm²; h_f,yc = 1.08 mm → chọn h_f = 6 mm" },
+          { "id": "section-x", "label": "Tiết diện x = 1.5 m", "detail": "M₁ = 219.375 kN·m, V₁ = 112.5 kN → σ₁ = 9.78, τ₁ = 1.92 → σ_td = 10.33 ≤ 21.735 kN/cm²" },
+          { "id": "deflection", "label": "Độ võng giữa nhịp Δ", "detail": "Δ = 14.43 mm → Δ/L = 1/555 ≤ 1/400 (ĐẠT)" }
+        ]
+      },
+      "steps": [
+        {
+          "id": "P2-S1",
+          "title": "Bước 1: Xác định nội lực cực trị (M_max, V_max) & nội lực tại x = 1.5 m",
+          "explanation": "Tính M_max = qL²/8 và V_max = qL/2, sau đó BẮT BUỘC đổi M sang kN·cm (×100) để đồng bộ đơn vị với W_x (cm³).",
+          "formulaNew": "M_{\\max} = \\frac{qL^2}{8} = \\frac{45 \\times 8^2}{8} = 360\\text{ kN}\\cdot\\text{m} = 36000\\text{ kN}\\cdot\\text{cm} \\quad ; \\quad V_{\\max} = \\frac{45 \\times 8}{2} = 180\\text{ kN} \\\\ M_1(1.5) = 180(1.5) - \\frac{45(1.5^2)}{2} = 219.375\\text{ kN}\\cdot\\text{m} \\quad ; \\quad V_1 = 112.5\\text{ kN}",
+          "formulaOld": "M_{\\max} = 3.6 \\times 10^6\\text{ daN}\\cdot\\text{cm} \\quad ; \\quad Q_{\\max} = 18000\\text{ daN}",
+          "hint": "Đừng quên nhân 100 khi đổi kN·m → kN·cm (hoặc ×10⁴ sang daN·cm)!",
+          "checkpoint": {
+            "label": "Nhập mômen lớn nhất M_max (theo đơn vị cm!)",
+            "answerNew": 36000,
+            "answerOld": 3600000,
+            "unitNew": "kN·cm",
+            "unitOld": "daN·cm",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Bẫy kinh điển: 360 kN·m = 36 000 kN·cm (nhân 100) = 3 600 000 daN·cm!"
+          }
+        },
+        {
+          "id": "P2-S2",
+          "title": "Bước 2: Đặc trưng hình học tiết diện I_x, W_x, S_f, S_x",
+          "explanation": "Tính mômen quán tính I_x, mômen kháng uốn W_x = 2I_x/h, mômen tĩnh 1 bản cánh S_f và nửa tiết diện S_x.",
+          "formulaNew": "I_x = \\frac{0.8 \\times 57.6^3}{12} + 2\\left(\\frac{25 \\times 1.2^3}{12} + 30 \\times 29.4^2\\right) = 64609.00\\text{ cm}^4 \\\\ W_x = \\frac{64609}{30} = 2153.63\\text{ cm}^3 \\quad ; \\quad S_f = 25 \\times 1.2 \\times 29.4 = 882\\text{ cm}^3 \\quad ; \\quad S_x = 1213.78\\text{ cm}^3",
+          "formulaOld": "J_x = 64609.00\\text{ cm}^4 \\quad ; \\quad W_x = 2153.63\\text{ cm}^3 \\quad ; \\quad S_f = 882\\text{ cm}^3 \\quad ; \\quad S_x = 1213.78\\text{ cm}^3",
+          "hint": "Khoảng cách trọng tâm bản cánh đến trục x là y_f = 57.6/2 + 1.2/2 = 29.4 cm.",
+          "checkpoint": {
+            "label": "Nhập mômen kháng uốn W_x",
+            "answerNew": 2153.63,
+            "answerOld": 2153.63,
+            "unitNew": "cm³",
+            "unitOld": "cm³",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "W_x = I_x / (h/2) = 64609 / 30 (cm³)."
+          }
+        },
+        {
+          "id": "P2-S3",
+          "title": "Bước 3: Kiểm tra bền uốn σ_max và bền cắt τ_max",
+          "explanation": "So sánh σ_max với γ_c·f = 0.9×21 = 18.90 kN/cm² và τ_max với γ_c·f_v = 0.9×12.18 = 10.962 kN/cm².",
+          "formulaNew": "\\sigma_{\\max} = \\frac{36000}{2153.63} = 16.72 \\le 18.90\\text{ kN/cm}^2\\text{ (ĐẠT)} \\\\ \\tau_{\\max} = \\frac{180 \\times 1213.78}{64609 \\times 0.8} = 4.23 \\le 10.962\\text{ kN/cm}^2\\text{ (ĐẠT)}",
+          "formulaOld": "\\sigma_{\\max} = 1672 \\le mR = 1890\\text{ daN/cm}^2 \\quad ; \\quad \\tau_{\\max} = 423 \\le mR_c = 1096.2\\text{ daN/cm}^2",
+          "hint": "Chia M_max (36000 kN·cm) cho W_x (2153.63 cm³).",
+          "checkpoint": {
+            "label": "Nhập ứng suất pháp lớn nhất σ_max",
+            "answerNew": 16.72,
+            "answerOld": 1672,
+            "unitNew": "kN/cm²",
+            "unitOld": "daN/cm²",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Kiểm tra đổi đơn vị M (kN·cm) và ứng suất (kN/cm² ↔ MPa ↔ daN/cm²)!"
+          }
+        },
+        {
+          "id": "P2-S4",
+          "title": "Bước 4: Kiểm tra ứng suất tương đương σ_td tại x = 1.5 m (giao cánh–bụng)",
+          "explanation": "Tại chỗ tiếp giáp cánh–bụng: tính σ₁ = (M₁/W_x)·(h_w/h) và τ₁ = (V₁·S_f)/(I_x·t_w), rồi ghép theo tiêu chuẩn Von Mises.",
+          "formulaNew": "\\sigma_1 = \\frac{21937.5}{2153.63}\\frac{57.6}{60} = 9.78\\text{ kN/cm}^2 \\quad ; \\quad \\tau_1 = \\frac{112.5 \\times 882}{64609 \\times 0.8} = 1.92\\text{ kN/cm}^2 \\\\ \\sigma_{td} = \\sqrt{9.78^2 + 3(1.92)^2} = 10.33 \\le 1.15\\gamma_c f = 21.735\\text{ kN/cm}^2\\text{ (ĐẠT)}",
+          "formulaOld": "\\sigma_{td} = \\sqrt{978^2 + 3(192)^2} = 1033 \\le 1.15mR = 2173.5\\text{ daN/cm}^2\\text{ (ĐẠT)}",
+          "hint": "Chú ý dùng S_f = 882 cm³ (của 1 bản cánh), KHÔNG dùng S_x = 1213.78 cm³!",
+          "checkpoint": {
+            "label": "Nhập ứng suất tương đương σ_td tại x = 1.5 m",
+            "answerNew": 10.33,
+            "answerOld": 1033,
+            "unitNew": "kN/cm²",
+            "unitOld": "daN/cm²",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Chú ý đổi M₁ = 219.375 kN·m = 21 937.5 kN·cm!"
+          },
+          "cheatSheetCard": {
+            "id": "cs-p2-sigmatd",
+            "title": "Ứng suất tương đương σ_td tại giao cánh–bụng",
+            "tag": "Ch.5 · Bẫy S_f",
+            "tex": "\\sigma_{td} = \\sqrt{\\sigma_1^2 + 3\\tau_1^2} \\le 1.15\\gamma_c f"
+          }
+        },
+        {
+          "id": "P2-S5",
+          "title": "Bước 5: Kiểm tra độ võng Δ/L, Ổn định cục bộ & Đường hàn cánh–bụng",
+          "explanation": "Đổi tải tiêu chuẩn q_tc = 36 kN/m = 0.36 kN/cm. Sau khi kiểm tra võng và ỔĐCB cánh/bụng, tính chiều cao đường hàn cánh-bụng h_f.",
+          "formulaNew": "\\Delta = \\frac{5 \\times 0.36 \\times 800^4}{384 \\times 20600 \\times 64609} = 1.443\\text{ cm} = 14.43\\text{ mm} \\Rightarrow \\frac{\\Delta}{L} = \\frac{1}{555} \\le \\frac{1}{400}\\text{ (ĐẠT)} \\\\ \\frac{b_{of}}{t_f} = 10.08 \\le 15.66\\text{ (ĐẠT)} \\quad ; \\quad \\bar{\\lambda}_w = \\frac{576}{8}\\sqrt{\\frac{21}{20600}} = 2.30 \\le 3.2\\text{ (ĐẠT)} \\\\ h_{f,yc} = \\frac{180 \\times 882}{2 \\times 12.6 \\times 0.9 \\times 64609} = 0.108\\text{ cm} = 1.08\\text{ mm} \\Rightarrow \\text{Chọn } h_f = 6\\text{ mm (Bảng 43)}",
+          "formulaOld": "f = 14.43\\text{ mm} \\Rightarrow \\frac{f}{l} = \\frac{1}{555} \\le \\frac{1}{400}\\text{ (ĐẠT)} \\quad ; \\quad \\text{Chọn } h_h = 6\\text{ mm}",
+          "hint": "L = 800 cm, q_tc = 0.36 kN/cm, E = 20 600 kN/cm², I_x = 64 609 cm⁴ → kết quả ra cm rồi ×10 sang mm.",
+          "checkpoint": {
+            "label": "Nhập độ võng lớn nhất Δ giữa nhịp (theo mm)",
+            "answerNew": 14.43,
+            "answerOld": 14.43,
+            "unitNew": "mm",
+            "unitOld": "mm",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Kiểm tra lại xem bạn đã đổi q_tc = 36 kN/m → 0.36 kN/cm và cm → mm chưa!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "code": "BT-03",
+      "chapter": 6,
+      "pillar": "Thanh dàn thép & Điểm giằng",
+      "heatmapId": "ht-truss",
+      "title": "Kiểm tra Thanh cánh trên dàn thép 2L 125×80×10 ghép cạnh dài & Bẫy điểm giằng",
+      "difficulty": "Hay gài bẫy l_oy",
+      "estimatedMinutes": 18,
+      "examRef": "Chuẩn hóa từ CK_211223 (Câu 3), CK_HK211DT (Câu 2) & Chapt V",
+      "verdict": "FAIL",
+      "verdictLabel": "KHÔNG ĐẠT — λ_y = 181.27 > 120 và [N] = 163.25 kN < 520 kN",
+      "remediation": "Do điểm giằng ngoài mặt phẳng chỉ đặt tại a, c, e (l_oy = 6 m = 2·l_ox) mà lại ghép cạnh dài (i_y = 3.31 < i_x = 3.98 cm) nên thanh bị mất ổn định rất sớm ngoài mặt phẳng! Khắc phục: (1) Xoay sang ghép cạnh ngắn (i_y tăng lên 6.11 cm → λ_y giảm còn 98.18), và (2) Bổ sung giằng tại b, d hoặc tăng tiết diện lên 2L 140×90×10.",
+      "statementNew": "Thanh cánh trên dàn thép chịu nén N = -520 kN, tiết diện ghép 2L 125x80x10 ghép cạnh dài qua bản mã dày t_bm = 10 mm. Thép CCT34 (f = 21 kN/cm², E = 2.06×10⁴ kN/cm², γc = 0.9). Khoảng cách nút trong mặt phẳng l = 3.0 m, các điểm giằng ngoài mặt phẳng bố trí tại mắt a, c, e cách nhau l₁ = 6.0 m. Tra bảng 1 thanh L 125x80x10: A₁ = 19.70 cm², I_x1 = 311.61 cm⁴, I_y1 = 100.47 cm⁴, z₀ = 4.14 cm, y₀ = 1.92 cm. Kiểm tra ổn định và tính [N] (với [λ] = 120).",
+      "statementOld": "Thanh cánh trên dàn chịu nén N = -52 000 daN, tiết diện 2L 125x80x10 ghép cạnh dài qua bản mã δ_bm = 10 mm. Thép CCT34 (R = 2100 daN/cm², E = 2.06×10⁶ daN/cm², m = 0.9). Khoảng cách nút l = 3.0 m, điểm giằng ngoài mặt phẳng tại mắt a, c, e cách nhau l₁ = 6.0 m. Tra bảng 1 thanh: F₁ = 19.70 cm², J_x1 = 311.61, J_y1 = 100.47 cm⁴, z₀ = 4.14, y₀ = 1.92 cm. Kiểm tra ổn định và tính [N].",
+      "highlightableTokens": [
+        { "text": "2L 125x80x10", "glossaryId": "kw-2l125" },
+        { "text": "ghép cạnh dài", "glossaryId": "kw-2l125" },
+        { "text": "điểm giằng", "glossaryId": "kw-bracing" },
+        { "text": "mắt a, c, e", "glossaryId": "kw-bracing" },
+        { "text": "CCT34", "glossaryId": "kw-cct34" }
+      ],
+      "svgDiagramConfig": {
+        "type": "truss-member",
+        "hotspots": [
+          { "id": "nodes", "label": "Nút a – b – c (l = 3.0 m)", "detail": "Chiều dài tính toán trong mặt phẳng dàn: l_ox = 1.0 × l = 300 cm" },
+          { "id": "brace", "label": "Điểm giằng tại a, c, e", "detail": "Mắt b KHÔNG được giằng ngoài mặt phẳng → l_oy = 2l = 600 cm!" },
+          { "id": "angle", "label": "Mặt cắt 2L 125×80×10 ghép cạnh dài", "detail": "d_y = y₀ + t_bm/2 = 1.92 + 0.5 = 2.42 cm → i_y = 3.31 cm < i_x = 3.98 cm" }
+        ]
+      },
+      "steps": [
+        {
+          "id": "P3-S1",
+          "title": "Bước 1: Đặc trưng hình học tiết diện ghép 2L 125×80×10 (ghép cạnh dài)",
+          "explanation": "Trục x-x không dịch chuyển nên I_x = 2I_x1. Trục y-y cách trọng tâm mỗi thanh một đoạn d_y = y₀ + t_bm/2 = 1.92 + 0.50 = 2.42 cm.",
+          "formulaNew": "A = 2A_1 = 39.40\\text{ cm}^2 \\quad ; \\quad I_x = 2(311.61) = 623.22\\text{ cm}^4 \\Rightarrow i_x = 3.98\\text{ cm} \\\\ I_y = 2\\left(100.47 + 19.70 \\times 2.42^2\\right) = 431.68\\text{ cm}^4 \\Rightarrow i_y = \\sqrt{\\frac{431.68}{39.40}} = 3.31\\text{ cm}",
+          "formulaOld": "F = 39.40\\text{ cm}^2 \\quad ; \\quad J_x = 623.22\\text{ cm}^4 \\Rightarrow r_x = 3.98\\text{ cm} \\\\ J_y = 431.68\\text{ cm}^4 \\Rightarrow r_y = 3.31\\text{ cm}",
+          "hint": "Áp dụng định lý dời trục song song: I_y = 2·[I_y1 + A₁·(y₀ + t_bm/2)²].",
+          "checkpoint": {
+            "label": "Nhập bán kính quán tính ngoài mặt phẳng i_y (r_y)",
+            "answerNew": 3.31,
+            "answerOld": 3.31,
+            "unitNew": "cm",
+            "unitOld": "cm",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Kiểm tra lại đơn vị t_bm = 10 mm = 1.0 cm → t_bm/2 = 0.5 cm!"
+          }
+        },
+        {
+          "id": "P3-S2",
+          "title": "Bước 2: Xác định chiều dài tính toán l_ox, l_oy và độ mảnh λ_x, λ_y",
+          "explanation": "Thanh cánh chịu nén lấy l_ox = 1.0·l = 300 cm và l_oy = 1.0·l₁ = 600 cm (vì giằng đặt tại a, c, e).",
+          "formulaNew": "\\lambda_x = \\frac{l_{ox}}{i_x} = \\frac{300}{3.977} = 75.43 \\le 120 \\\\ \\lambda_y = \\frac{l_{oy}}{i_y} = \\frac{600}{3.310} = 181.27 > [\\lambda] = 120\\text{ (KHÔNG ĐẠT)}",
+          "formulaOld": "\\lambda_x = 75.43 \\quad ; \\quad \\lambda_y = \\lambda_{\\max} = 181.27 > [\\lambda] = 120\\text{ (KHÔNG ĐẠT)}",
+          "hint": "l_oy = 6.0 m = 600 cm chia cho i_y = 3.31 cm.",
+          "checkpoint": {
+            "label": "Nhập độ mảnh lớn nhất λ_max (= λ_y)",
+            "answerNew": 181.27,
+            "answerOld": 181.27,
+            "unitNew": "không thứ nguyên",
+            "unitOld": "không thứ nguyên",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Chú ý đổi l_oy = 6.0 m = 600 cm trước khi chia!"
+          }
+        },
+        {
+          "id": "P3-S3",
+          "title": "Bước 3: Độ mảnh quy ước λ̄ và hệ số uốn dọc φ (nhánh 3: λ̄ > 4.5)",
+          "explanation": "Tính λ̄ = 181.27 × √(21/20600) = 5.788 > 4.5 nên áp dụng công thức nhánh 3: φ = 332 / [λ̄²(51 − λ̄)].",
+          "formulaNew": "\\bar{\\lambda} = 181.27\\sqrt{\\frac{21}{20600}} = 5.788 > 4.5 \\\\ \\varphi = \\frac{332}{5.788^2 (51 - 5.788)} = \\frac{332}{1514.41} = 0.219",
+          "formulaOld": "\\bar{\\lambda} = 5.788 \\Rightarrow \\varphi = 0.219",
+          "hint": "Cẩn thận chọn đúng nhánh 3 vì λ̄ = 5.788 > 4.5!",
+          "checkpoint": {
+            "label": "Nhập hệ số uốn dọc φ",
+            "answerNew": 0.219,
+            "answerOld": 0.219,
+            "unitNew": "không thứ nguyên",
+            "unitOld": "không thứ nguyên",
+            "tolerancePct": 2.0,
+            "unitTrapHint": "Nếu ra 219 thì bạn quên chia 1000 từ Bảng D.8!"
+          }
+        },
+        {
+          "id": "P3-S4",
+          "title": "Bước 4: Kiểm tra ổn định tổng thể (dùng A nguyên!) và tính [N]",
+          "explanation": "LƯU Ý: Slide gốc Chapter 5 .ppt có lỗi copy-paste ghi A_n; thực tế thanh nén bắt buộc dùng diện tích nguyên A = 39.40 cm²!",
+          "formulaNew": "\\sigma = \\frac{|N|}{\\varphi A} = \\frac{520}{0.2192 \\times 39.40} = 60.20 > \\gamma_c f = 18.90\\text{ kN/cm}^2\\text{ (KHÔNG ĐẠT)} \\\\ [N] = \\varphi A \\gamma_c f = 0.2192 \\times 39.40 \\times 18.90 = 163.25\\text{ kN} < 520\\text{ kN}",
+          "formulaOld": "\\sigma = 6020 > mR = 1890\\text{ daN/cm}^2 \\quad ; \\quad [N] = 16325\\text{ daN} < 52000\\text{ daN}",
+          "hint": "[N] = 0.2192 × 39.40 × (0.9 × 21).",
+          "checkpoint": {
+            "label": "Nhập khả năng chịu nén [N] của thanh dàn",
+            "answerNew": 163.25,
+            "answerOld": 16325,
+            "unitNew": "kN",
+            "unitOld": "daN",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Chú ý quy đổi 1 kN = 100 daN!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "code": "BT-04",
+      "chapter": 7,
+      "pillar": "Liên kết Hàn góc (V + M)",
+      "heatmapId": "ht-weld",
+      "title": "Kiểm tra Liên kết Hàn góc 2 đường đứng chịu đồng thời lực cắt V và mômen M",
+      "difficulty": "Kinh điển Ch.7.2",
+      "estimatedMinutes": 15,
+      "examRef": "Chuẩn hóa từ Chapt VI, Ex05-LKHan & CK_HK211DT (Câu 3)",
+      "verdict": "PASS",
+      "verdictLabel": "ĐẠT — τ_td = 10.68 ≤ 11.34 kN/cm² (tỷ lệ 94.2%)",
+      "remediation": "Liên kết đạt điều kiện bền với hệ số sử dụng 94.18%. Lưu ý chiều dài thực tế thi công mỗi đường hàn phải cộng thêm 1 cm: L_w = l_w + 1 = 31 cm.",
+      "statementNew": "Kiểm tra liên kết hàn góc gồm 2 đường hàn đứng đối xứng 2 bên liên kết bản mã công xôn vào cánh cột. Chiều dài tính toán mỗi đường hàn l_w = 30 cm, chiều cao đường hàn h_f = 8 mm. Dùng que hàn N42 hàn tay (f_wf = 18 kN/cm², β_f = 0.7), thép bản mã CCT34 (f_u = 34 kN/cm², f_ws = 0.45f_u = 15.3 kN/cm², β_s = 1.0), hệ số γc = 0.9. Liên kết chịu đồng thời V = 180 kN và M = 24 kNm.",
+      "statementOld": "Kiểm tra liên kết hàn góc 2 đường đứng đối xứng, chiều dài tính toán l_w = 30 cm, chiều cao h_h = 8 mm. Que hàn N42 (R_g^h = 1800 daN/cm², β_f = 0.7), thép CCT34 (R_cb^h = 1530 daN/cm², β_s = 1.0), m = 0.9. Chịu đồng thời Q = 18 000 daN và M = 240 000 daN·cm (24 kN·m).",
+      "highlightableTokens": [
+        { "text": "que hàn N42", "glossaryId": "kw-n42" },
+        { "text": "Que hàn N42", "glossaryId": "kw-n42" },
+        { "text": "CCT34", "glossaryId": "kw-cct34" },
+        { "text": "γc = 0.9", "glossaryId": "kw-gammac" },
+        { "text": "m = 0.9", "glossaryId": "kw-gammac" },
+        { "text": "V = 180 kN và M = 24 kNm", "glossaryId": "kw-vm" },
+        { "text": "24 kN·m", "glossaryId": "kw-vm" }
+      ],
+      "svgDiagramConfig": {
+        "type": "weld-vm",
+        "hotspots": [
+          { "id": "weld-lines", "label": "2 đường hàn góc h_f = 8 mm, l_w = 30 cm", "detail": "A_w = 2×0.8×30 = 48 cm² · W_w = 2×(0.8×30²)/6 = 240 cm³" },
+          { "id": "force-v", "label": "Lực cắt V = 180 kN", "detail": "Gây ứng suất cắt đều dọc đường hàn: τ_V = 180/48 = 3.75 kN/cm²" },
+          { "id": "moment-m", "label": "Mômen M = 24 kN·m = 2400 kN·cm", "detail": "Gây ứng suất lớn nhất ở 2 đầu mút đường hàn: τ_M = 2400/240 = 10.00 kN/cm²" },
+          { "id": "critical-pt", "label": "Điểm cực trị trên cùng", "detail": "τ_td = √(3.75² + 10.00²) = 10.68 ≤ (βf_w)_min·γ_c = 11.34 kN/cm² (ĐẠT)" }
+        ]
+      },
+      "steps": [
+        {
+          "id": "P4-S1",
+          "title": "Bước 1: Xác định mặt phẳng phá hoại (βf_w)_min và cường độ giới hạn",
+          "explanation": "So sánh β_f·f_wf (qua kim loại hàn) và β_s·f_ws (qua biên nóng chảy), lấy giá trị nhỏ hơn rồi nhân γ_c.",
+          "formulaNew": "\\beta_f f_{wf} = 0.7 \\times 18 = 12.60\\text{ kN/cm}^2 < \\beta_s f_{ws} = 1.0 \\times 15.3 = 15.30\\text{ kN/cm}^2 \\\\ (\\beta f_w)_{\\min}\\gamma_c = 12.60 \\times 0.9 = 11.34\\text{ kN/cm}^2",
+          "formulaOld": "(\\beta R^h)_{\\min} = 1260\\text{ daN/cm}^2 \\Rightarrow m(\\beta R^h)_{\\min} = 1134\\text{ daN/cm}^2",
+          "hint": "Đừng quên nhân thêm hệ số điều kiện làm việc γ_c = 0.9!",
+          "checkpoint": {
+            "label": "Nhập cường độ tính toán giới hạn (βf_w)_min · γ_c",
+            "answerNew": 11.34,
+            "answerOld": 1134,
+            "unitNew": "kN/cm²",
+            "unitOld": "daN/cm²",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Kiểm tra đơn vị kN/cm² (11.34) ↔ MPa (113.4) ↔ daN/cm² (1134)!"
+          }
+        },
+        {
+          "id": "P4-S2",
+          "title": "Bước 2: Tính đặc trưng hình học quy ước của 2 đường hàn (A_w, W_w)",
+          "explanation": "Nhân đôi (×2) vì có 2 đường hàn đối xứng ở hai mặt bản mã; đổi h_f = 8 mm = 0.8 cm.",
+          "formulaNew": "A_w = 2 h_f l_w = 2 \\times 0.8 \\times 30 = 48.00\\text{ cm}^2 \\\\ W_w = 2 \\frac{h_f l_w^2}{6} = 2 \\times \\frac{0.8 \\times 30^2}{6} = 240.00\\text{ cm}^3",
+          "formulaOld": "F_h = 48.00\\text{ cm}^2 \\quad ; \\quad W_h = 240.00\\text{ cm}^3",
+          "hint": "Công thức mômen kháng uốn hình chữ nhật là b·h²/6, với b = h_f = 0.8 cm và h = l_w = 30 cm.",
+          "checkpoint": {
+            "label": "Nhập mômen kháng uốn W_w của 2 đường hàn",
+            "answerNew": 240,
+            "answerOld": 240,
+            "unitNew": "cm³",
+            "unitOld": "cm³",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Chú ý h_f = 8 mm = 0.8 cm (nếu giữ 8 mm sẽ lệch 10 lần!)."
+          }
+        },
+        {
+          "id": "P4-S3",
+          "title": "Bước 3: Đổi đơn vị mômen M & Tính ứng suất τ_V, τ_M",
+          "explanation": "BẪY QUAN TRỌNG: Đổi M = 24 kN·m = 2400 kN·cm trước khi chia W_w = 240 cm³!",
+          "formulaNew": "\\tau_V = \\frac{V}{A_w} = \\frac{180}{48.00} = 3.75\\text{ kN/cm}^2 \\\\ \\tau_M = \\frac{M}{W_w} = \\frac{24 \\times 100}{240.00} = 10.00\\text{ kN/cm}^2",
+          "formulaOld": "\\tau_Q = \\frac{18000}{48} = 375\\text{ daN/cm}^2 \\quad ; \\quad \\tau_M = \\frac{240000}{240} = 1000\\text{ daN/cm}^2",
+          "hint": "24 kN·m = 2400 kN·cm chia cho 240 cm³ ra số cực đẹp!",
+          "checkpoint": {
+            "label": "Nhập ứng suất do mômen τ_M",
+            "answerNew": 10.0,
+            "answerOld": 1000,
+            "unitNew": "kN/cm²",
+            "unitOld": "daN/cm²",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Nếu bạn ra 0.10 thì chính xác là QUÊN ĐỔI M từ kN·m sang kN·cm (×100)!"
+          }
+        },
+        {
+          "id": "P4-S4",
+          "title": "Bước 4: Tổng hợp ứng suất tương đương τ_td & Kết luận",
+          "explanation": "Hai thành phần τ_V (thẳng đứng) và τ_M (nằm ngang) vuông góc nhau tại điểm đầu mút nên tổng hợp theo Pitago.",
+          "formulaNew": "\\tau_{td} = \\sqrt{\\tau_V^2 + \\tau_M^2} = \\sqrt{3.75^2 + 10.00^2} = 10.68 \\le 11.34\\text{ kN/cm}^2\\text{ (ĐẠT)}",
+          "formulaOld": "\\tau_{td} = \\sqrt{375^2 + 1000^2} = 1068 \\le 1134\\text{ daN/cm}^2\\text{ (ĐẠT)}",
+          "hint": "√(3.75² + 10²) = √114.0625.",
+          "checkpoint": {
+            "label": "Nhập ứng suất tổng hợp τ_td",
+            "answerNew": 10.68,
+            "answerOld": 1068,
+            "unitNew": "kN/cm²",
+            "unitOld": "daN/cm²",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Kiểm tra đơn vị kN/cm² ↔ daN/cm² (×100)!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "code": "BT-05",
+      "chapter": 7,
+      "pillar": "Liên kết Bu lông (V + M)",
+      "heatmapId": "ht-bolt",
+      "title": "Kiểm tra Nhóm 8 Bu lông M20 cấp bền 8.8 chịu đồng thời V & M trong mặt phẳng",
+      "difficulty": "Trụ cột Ch.7.3",
+      "estimatedMinutes": 18,
+      "examRef": "Chuẩn hóa từ CK_210808 (Câu 2), CK_211223 & Chapt VI",
+      "verdict": "PASS",
+      "verdictLabel": "ĐẠT — N_max = 69.29 ≤ [N]_min = 85.32 kN (Ép mặt chi phối)",
+      "remediation": "Nhóm 8 bu lông M20 cấp 8.8 đạt yêu cầu (tỷ lệ làm việc 81.2%). Lưu ý ở bài này ép mặt bản mã ([N]_cb = 85.32 kN) nhỏ hơn chịu cắt thân bu lông ([N]_vb = 90.43 kN) nên ép mặt quyết định.",
+      "statementNew": "Liên kết bản mã vào cánh cột bằng 8 bu lông (2 cột × 4 hàng), bu lông thô cấp bền 8.8, đường kính M20 (d = 20 mm, A = 3.14 cm², f_vb = 32 kN/cm²), thép bản mã CCT34 (f_cb = 39.5 kN/cm²), γ_b = 0.9, n_v = 1 mặt cắt, Σt_min = 12 mm. Khoảng cách ngang giữa 2 cột là 10 cm (x_i = ±5 cm), khoảng cách dọc các hàng là 8 cm (y_i = ±4, ±12 cm). Liên kết chịu đồng thời V = 200 kN và M = 36 kNm trong mặt phẳng.",
+      "statementOld": "Liên kết 8 bu lông thô cấp 8.8, M20 (d = 2.0 cm, F_b = 3.14 cm², R_c^b = 3200 daN/cm²), thép CCT34 (R_em^b = 3950 daN/cm²), m_b = 0.9, n_v = 1, Σδ_min = 1.2 cm. Tọa độ x_i = ±5 cm, y_i = ±4, ±12 cm. Chịu Q = 20 000 daN và M = 360 000 daN·cm (36 kN·m).",
+      "highlightableTokens": [
+        { "text": "cấp bền 8.8", "glossaryId": "kw-bolt-88" },
+        { "text": "cấp 8.8", "glossaryId": "kw-bolt-88" },
+        { "text": "M20", "glossaryId": "kw-bolt-88" },
+        { "text": "CCT34", "glossaryId": "kw-cct34" },
+        { "text": "V = 200 kN và M = 36 kNm", "glossaryId": "kw-vm" },
+        { "text": "36 kN·m", "glossaryId": "kw-vm" }
+      ],
+      "svgDiagramConfig": {
+        "type": "bolt-vm",
+        "hotspots": [
+          { "id": "centroid", "label": "Trọng tâm nhóm O (0, 0)", "detail": "Σr_i² = 8(5²) + 4(4²) + 4(12²) = 840 cm²" },
+          { "id": "corner-bolt", "label": "Bu lông góc nguy hiểm (+5, +12)", "detail": "r_max = √(5²+12²) = 13 cm; N_Mx = 51.43 kN, N_My = 21.43 kN cùng chiều N_V = 25 kN → N_max = 69.29 kN" },
+          { "id": "plate-bear", "label": "Kiểm tra Cắt & Ép mặt", "detail": "[N]_vb = 90.43 kN | [N]_cb = 85.32 kN → Ép mặt chi phối!" }
+        ]
+      },
+      "steps": [
+        {
+          "id": "P5-S1",
+          "title": "Bước 1: Tính tổng bình phương khoảng cách Σr_i² của nhóm 8 bu lông",
+          "explanation": "Lập tọa độ tâm O đối xứng: cả 8 bu lông đều có |x_i| = 5 cm; 4 bu lông hàng trong có |y_i| = 4 cm; 4 bu lông hàng ngoài có |y_i| = 12 cm.",
+          "formulaNew": "\\sum r_i^2 = \\sum (x_i^2 + y_i^2) = 8(5^2) + 4(4^2) + 4(12^2) = 200 + 64 + 576 = 840\\text{ cm}^2 \\\\ r_{\\max} = \\sqrt{5^2 + 12^2} = 13.00\\text{ cm}",
+          "formulaOld": "\\sum r_i^2 = 840\\text{ cm}^2 \\quad ; \\quad r_{\\max} = 13.00\\text{ cm}",
+          "hint": "Cẩn thận đếm đủ 8 bu lông (8×5² + 4×4² + 4×12²), KHÔNG quên nhân số bu lông mỗi hàng!",
+          "checkpoint": {
+            "label": "Nhập tổng bình phương khoảng cách Σr_i²",
+            "answerNew": 840,
+            "answerOld": 840,
+            "unitNew": "cm²",
+            "unitOld": "cm²",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Kiểm tra đơn vị cm² (840 cm² = 84 000 mm²)."
+          }
+        },
+        {
+          "id": "P5-S2",
+          "title": "Bước 2: Phân tích thành phần lực N_V, N_Mx, N_My tại bu lông góc nguy hiểm",
+          "explanation": "Đổi M = 36 kN·m = 3600 kN·cm! Ở bu lông góc bên phải (+5, +12), thành phần đứng N_My cùng chiều đi xuống với lực cắt N_V.",
+          "formulaNew": "N_V = \\frac{V}{n} = \\frac{200}{8} = 25.00\\text{ kN} \\\\ N_{Mx} = \\frac{M \\cdot y_{\\max}}{\\sum r_i^2} = \\frac{3600 \\times 12}{840} = 51.43\\text{ kN} \\quad ; \\quad N_{My} = \\frac{3600 \\times 5}{840} = 21.43\\text{ kN}",
+          "formulaOld": "N_Q = 2500\\text{ daN} \\quad ; \\quad N_{Mx} = 5143\\text{ daN} \\quad ; \\quad N_{My} = 2143\\text{ daN}",
+          "hint": "M = 36 kN·m = 3600 kN·cm; y_max = 12 cm; Σr_i² = 840 cm².",
+          "checkpoint": {
+            "label": "Nhập thành phần lực ngang do mômen N_Mx",
+            "answerNew": 51.43,
+            "answerOld": 5143,
+            "unitNew": "kN",
+            "unitOld": "daN",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Nếu ra 0.514 thì bạn QUÊN đổi M = 36 kN·m × 100 → 3600 kN·cm!"
+          }
+        },
+        {
+          "id": "P5-S3",
+          "title": "Bước 3: Tổng hợp lực lớn nhất tác dụng lên 1 bu lông góc (N_max)",
+          "explanation": "Cộng đại số 2 thành phần thẳng đứng (N_V + N_My) rồi tổng hợp Pitago với thành phần ngang N_Mx.",
+          "formulaNew": "N_{\\max} = \\sqrt{N_{Mx}^2 + (N_V + N_{My})^2} = \\sqrt{51.43^2 + (25 + 21.43)^2} = 69.29\\text{ kN}",
+          "formulaOld": "N_{\\max} = \\sqrt{5143^2 + (2500 + 2143)^2} = 6929\\text{ daN}",
+          "hint": "√(51.4286² + 46.4286²) = 485/7 = 69.29 kN.",
+          "checkpoint": {
+            "label": "Nhập lực tác dụng lớn nhất N_max lên bu lông góc",
+            "answerNew": 69.29,
+            "answerOld": 6929,
+            "unitNew": "kN",
+            "unitOld": "daN",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Kiểm tra đơn vị kN ↔ daN (×100)!"
+          }
+        },
+        {
+          "id": "P5-S4",
+          "title": "Bước 4: Tính khả năng chịu cắt [N]_vb, ép mặt [N]_cb & Kết luận",
+          "explanation": "Tính cả 2 trạng thái phá hoại (chú ý chịu cắt dùng diện tích thân A = 3.14 cm²; ép mặt dùng d = 2.0 cm và Σt_min = 1.2 cm), chọn giá trị nhỏ hơn [N]_min.",
+          "formulaNew": "[N]_{vb} = \\gamma_b A f_{vb} n_v = 0.9 \\times 3.14 \\times 32 \\times 1 = 90.43\\text{ kN} \\\\ [N]_{cb} = \\gamma_b d f_{cb} \\sum t_{\\min} = 0.9 \\times 2.0 \\times 39.5 \\times 1.2 = 85.32\\text{ kN} \\\\ [N]_{\\min} = \\min(90.43;\\; 85.32) = 85.32\\text{ kN} \\ge N_{\\max} = 69.29\\text{ kN}\\text{ (ĐẠT)}",
+          "formulaOld": "[N]_c^b = 9043\\text{ daN} \\quad ; \\quad [N]_{em}^b = 8532\\text{ daN} \\Rightarrow [N]_{\\min} = 8532 \\ge 6929\\text{ daN (ĐẠT)}",
+          "hint": "Đổi d = 20 mm = 2.0 cm và Σt_min = 12 mm = 1.2 cm trước khi nhân với f_cb = 39.5 kN/cm²!",
+          "checkpoint": {
+            "label": "Nhập khả năng chịu lực nhỏ nhất [N]_min của 1 bu lông",
+            "answerNew": 85.32,
+            "answerOld": 8532,
+            "unitNew": "kN",
+            "unitOld": "daN",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Kiểm tra đơn vị d = 2.0 cm, Σt_min = 1.2 cm và đơn vị kN ↔ daN!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P6",
+      "code": "BT-06",
+      "chapter": 3,
+      "pillar": "Thanh kéo lỗ so le + Hàn thép góc",
+      "heatmapId": "ht-tension",
+      "title": "Tính tiết diện thực A_n (lỗ so le) & Thiết kế đường hàn sống/mép thép góc 2L 90×8",
+      "difficulty": "Lấp lỗ hổng Ch.3 + Ch.7.2",
+      "estimatedMinutes": 16,
+      "examRef": "Tổng hợp Ch.3 (Slide 4 đã sửa s²t/4u) + VD01 VDChuong7_02",
+      "verdict": "PASS",
+      "verdictLabel": "ĐẠT — σ = 17.08 ≤ 18.90 kN/cm² · Hàn 2L: L_w1 = 20 cm, L_w2 = 9 cm",
+      "remediation": "Phần (a) phá hoại theo đường zíc-zắc (A_n = 24.59 cm²) nhưng vẫn đạt điều kiện bền. Phần (b) bố trí 2 đường hàn sống dài thực tế L_w1 = 20 cm và 2 đường hàn mép dài thực tế L_w2 = 9 cm (đều thỏa 4 cm ≤ l_w ≤ 35.7 cm).",
+      "statementNew": "Phần a (Ch.3): Bản thép kéo 240×12 mm (thép CCT34, f = 21 kN/cm², γc = 0.9) chịu lực kéo đúng tâm N = 420 kN. Bản thép có 2 hàng lỗ bu lông M20 (d₀ = 22 mm) bố trí so le với bước dọc s = 50 mm, bước ngang u = 70 mm. Tìm diện tích thực nhỏ nhất A_n và kiểm tra bền kéo.\nPhần b (Ch.7.2): Nối thanh dàn kéo 2L 90x8 (đều cạnh, k = 0.70) chịu lực kéo N = 360 kN vào bản mã bằng đường hàn góc que hàn N42, h_f = 6 mm, γc = 0.9. Tính chiều dài tính toán đường hàn sống l_w1 và đường hàn mép l_w2.",
+      "statementOld": "Phần a: Bản thép kéo 240×12 mm (CCT34, R = 2100 daN/cm², m = 0.9), N = 42 000 daN, 2 hàng lỗ M20 (d₀ = 2.2 cm) bố trí so le s = 5.0 cm, u = 7.0 cm. Tìm F_th và kiểm tra bền.\nPhần b: Nối thanh kéo 2L 90x8 (k = 0.70, N = 36 000 daN) vào bản mã, que N42, h_h = 6 mm, m = 0.9. Tính l_w1 (sống) và l_w2 (mép).",
+      "highlightableTokens": [
+        { "text": "lỗ so le", "glossaryId": "kw-staggered" },
+        { "text": "bố trí so le", "glossaryId": "kw-staggered" },
+        { "text": "2L 90x8", "glossaryId": "kw-angle-weld" },
+        { "text": "k = 0.70", "glossaryId": "kw-angle-weld" },
+        { "text": "que hàn N42", "glossaryId": "kw-n42" },
+        { "text": "CCT34", "glossaryId": "kw-cct34" }
+      ],
+      "svgDiagramConfig": {
+        "type": "tension-staggered",
+        "hotspots": [
+          { "id": "straight-path", "label": "Đường phá hoại thẳng (1–1)", "detail": "Đi qua 1 lỗ: A_n1 = (24.0 − 2.2) × 1.2 = 26.16 cm²" },
+          { "id": "zigzag-path", "label": "Đường phá hoại zíc-zắc (1–2)", "detail": "Đi qua 2 lỗ: b_n2 = 24 − 4.4 + 5²/(4×7) = 20.493 cm → A_n2 = 24.59 cm² (NGUY HIỂM HƠN!)" },
+          { "id": "heel-weld", "label": "Đường hàn sống (2 đường, k = 0.70)", "detail": "N₁ = 252 kN → l_w1,yc = 18.52 cm → chọn L_w1 = 20 cm" },
+          { "id": "toe-weld", "label": "Đường hàn mép (2 đường, 1−k = 0.30)", "detail": "N₂ = 108 kN → l_w2,yc = 7.94 cm → chọn L_w2 = 9 cm" }
+        ]
+      },
+      "steps": [
+        {
+          "id": "P6-S1",
+          "title": "Bước 1 (Phần a): So sánh đường phá hoại thẳng & zíc-zắc tìm A_n",
+          "explanation": "Áp dụng công thức chuẩn đã sửa lỗi slide Ch.3: b_n2 = b − 2d₀ + s²/(4u), rồi lấy giá trị nhỏ hơn giữa A_n1 và A_n2.",
+          "formulaNew": "A_{n1} = (24.0 - 2.2) \\times 1.2 = 26.16\\text{ cm}^2 \\\\ A_{n2} = \\left(24.0 - 2 \\times 2.2 + \\frac{5.0^2}{4 \\times 7.0}\\right) \\times 1.2 = 20.493 \\times 1.2 = 24.59\\text{ cm}^2 \\\\ \\Rightarrow A_n = \\min(26.16;\\; 24.59) = 24.59\\text{ cm}^2",
+          "formulaOld": "F_{th,1} = 26.16\\text{ cm}^2 \\quad ; \\quad F_{th,2} = 24.59\\text{ cm}^2 \\Rightarrow F_{th} = 24.59\\text{ cm}^2",
+          "hint": "5² / (4 × 7) = 25 / 28 = 0.8929 cm. Nhớ cộng số hạng này chứ không phải trừ!",
+          "checkpoint": {
+            "label": "Nhập diện tích tiết diện thực nhỏ nhất A_n (F_th)",
+            "answerNew": 24.59,
+            "answerOld": 24.59,
+            "unitNew": "cm²",
+            "unitOld": "cm²",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Kiểm tra lại đơn vị cm (24 cm × 1.2 cm, d₀ = 2.2 cm, s = 5 cm, u = 7 cm)!"
+          }
+        },
+        {
+          "id": "P6-S2",
+          "title": "Bước 2 (Phần a): Kiểm tra bền kéo bản thép",
+          "explanation": "Kiểm tra điều kiện bền σ = N / A_n ≤ γ_c · f = 0.9 × 21 = 18.90 kN/cm².",
+          "formulaNew": "\\sigma = \\frac{N}{A_n} = \\frac{420}{24.591} = 17.08 \\le \\gamma_c f = 18.90\\text{ kN/cm}^2\\text{ (ĐẠT)}",
+          "formulaOld": "\\sigma = \\frac{42000}{24.591} = 1708 \\le mR = 1890\\text{ daN/cm}^2\\text{ (ĐẠT)}",
+          "hint": "420 / 24.5914 = 17.08 kN/cm².",
+          "checkpoint": {
+            "label": "Nhập ứng suất kéo thực tế σ",
+            "answerNew": 17.08,
+            "answerOld": 1708,
+            "unitNew": "kN/cm²",
+            "unitOld": "daN/cm²",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Kiểm tra đơn vị kN/cm² ↔ MPa (×10) ↔ daN/cm² (×100)!"
+          }
+        },
+        {
+          "id": "P6-S3",
+          "title": "Bước 3 (Phần b): Phân phối lực & Tính chiều dài đường hàn sống l_w1,yc",
+          "explanation": "Thanh 2L 90×8 đều cạnh (k = 0.70) có 2 đường hàn sống chịu N₁ = 0.70 × 360 = 252 kN. Mẫu số có hệ số 2 vì ghép 2 thép góc!",
+          "formulaNew": "N_1 = 0.70 \\times 360 = 252\\text{ kN} \\quad ; \\quad (\\beta f_w)_{\\min}\\gamma_c = 12.6 \\times 0.9 = 11.34\\text{ kN/cm}^2 \\\\ l_{w1,yc} = \\frac{N_1}{2 \\cdot h_f \\cdot (\\beta f_w)_{\\min} \\gamma_c} = \\frac{252}{2 \\times 0.6 \\times 11.34} = 18.52\\text{ cm} \\Rightarrow L_{w1} = 20\\text{ cm}",
+          "formulaOld": "l_{w1,yc} = \\frac{25200}{2 \\times 0.6 \\times 1134} = 18.52\\text{ cm} \\Rightarrow L_{w1} = 20\\text{ cm}",
+          "hint": "h_f = 6 mm = 0.6 cm; mẫu số = 2 × 0.6 × 11.34 = 13.608 kN/cm.",
+          "checkpoint": {
+            "label": "Nhập chiều dài tính toán yêu cầu đường hàn sống l_w1,yc",
+            "answerNew": 18.52,
+            "answerOld": 18.52,
+            "unitNew": "cm",
+            "unitOld": "cm",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Chú ý h_f = 6 mm = 0.6 cm (nếu giữ 6 mm sẽ lệch 10 lần!)."
+          }
+        },
+        {
+          "id": "P6-S4",
+          "title": "Bước 4 (Phần b): Tính chiều dài đường hàn mép l_w2,yc & Kiểm tra cấu tạo",
+          "explanation": "2 đường hàn mép chịu N₂ = 0.30 × 360 = 108 kN. Kiểm tra điều kiện cấu tạo: 4 cm ≤ l_w ≤ 85·β_f·h_f = 35.7 cm.",
+          "formulaNew": "N_2 = 0.30 \\times 360 = 108\\text{ kN} \\\\ l_{w2,yc} = \\frac{108}{2 \\times 0.6 \\times 11.34} = 7.94\\text{ cm} \\Rightarrow L_{w2} = 9\\text{ cm}\\; (l_{w2}=8\\text{ cm} \\in [4;\\; 35.7]\\text{ cm, ĐẠT})",
+          "formulaOld": "l_{w2,yc} = 7.94\\text{ cm} \\Rightarrow L_{w2} = 9\\text{ cm (ĐẠT)}",
+          "hint": "108 / 13.608 = 7.94 cm → cộng 1 cm đầu mút và làm tròn thành L_w2 = 9 cm.",
+          "checkpoint": {
+            "label": "Nhập chiều dài tính toán yêu cầu đường hàn mép l_w2,yc",
+            "answerNew": 7.94,
+            "answerOld": 7.94,
+            "unitNew": "cm",
+            "unitOld": "cm",
+            "tolerancePct": 1.5,
+            "unitTrapHint": "Chú ý h_f = 0.6 cm và kết quả tính theo cm!"
+          }
+        }
+      ]
+    }
+  ],
+  "examPresets": [
+    {
+      "id": "exam-60",
+      "title": "Đề Thực Chiến Nước Rút 60 Phút (Format CK 211223 / 210808)",
+      "durationMinutes": 60,
+      "subtitle": "3 câu tự luận · 10 điểm · Được mở tài liệu giấy (khóa gợi ý & Smart Highlight)",
+      "questions": [
+        { "problemId": "P1", "points": 3.5, "checkpointStepId": "P1-S5", "prompt": "Câu 1 (3.5 điểm — Ch.4 Cột đặc): Kiểm tra ổn định tổng thể & tìm khả năng chịu lực [N] của cột I 320×200×8×12 (CCT34, γc = 0.95, l_ox = 6 m, l_oy = 4 m, 2 lỗ Ø22 trên bụng)." },
+        { "problemId": "P3", "points": 3.0, "checkpointStepId": "P3-S4", "prompt": "Câu 2 (3.0 điểm — Ch.6 Thanh dàn): Thanh cánh trên 2L 125×80×10 ghép cạnh dài, l = 3 m, điểm giằng a, c, e (l₁ = 6 m). Tính λ_max, φ và khả năng chịu nén [N]." },
+        { "problemId": "P5", "points": 3.5, "checkpointStepId": "P5-S3", "prompt": "Câu 3 (3.5 điểm — Ch.7 Bu lông): Nhóm 8 bu lông M20 cấp 8.8 (x=±5, y=±4,±12 cm) chịu V = 200 kN, M = 36 kN·m. Tìm lực lớn nhất N_max tác dụng lên 1 bu lông góc." }
+      ]
+    },
+    {
+      "id": "exam-90",
+      "title": "Đề Chuẩn Đề Cương CI2133 — 90 Phút (Phủ đủ 4 Trụ cột)",
+      "durationMinutes": 90,
+      "subtitle": "4 câu tự luận · 10 điểm · Chuẩn thời lượng Đề cương HCMUT CI2133",
+      "questions": [
+        { "problemId": "P1", "points": 2.5, "checkpointStepId": "P1-S5", "prompt": "Câu 1 (2.5 điểm — Ch.4 Cột đặc): Xác định khả năng chịu lực [N] của cột tổ hợp I 320×200×8×12 (CCT34, γc = 0.95)." },
+        { "problemId": "P2", "points": 3.0, "checkpointStepId": "P2-S4", "prompt": "Câu 2 (3.0 điểm — Ch.5 Dầm tổ hợp hàn): Kiểm tra dầm I 600×250×8×12 (L = 8 m, q = 45 kN/m) — chốt ứng suất tương đương σ_td tại x = 1.5 m." },
+        { "problemId": "P4", "points": 2.0, "checkpointStepId": "P4-S4", "prompt": "Câu 3 (2.0 điểm — Ch.7.2 Hàn góc): 2 đường hàn đứng l_w = 30 cm, h_f = 8 mm (que N42, CCT34, γc = 0.9) chịu V = 180 kN, M = 24 kN·m. Tính ứng suất tổng hợp τ_td." },
+        { "problemId": "P6", "points": 2.5, "checkpointStepId": "P6-S1", "prompt": "Câu 4 (2.5 điểm — Ch.3 Kéo lỗ so le): Bản thép 240×12 mm có 2 hàng lỗ M20 so le (s = 50, u = 70 mm). Xác định diện tích tiết diện thực nhỏ nhất A_n." }
+      ]
+    }
+  ]
+}

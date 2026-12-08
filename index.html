@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi" data-mode="dark" data-theme="cyber-pixel">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BK-Steel Sprint — Ôn thi Tự luận Kết cấu thép CI2133 (HCMUT)</title>
+  <meta name="description" content="Web App ôn thi cuối kỳ môn Kết cấu thép CI2133 Đại học Bách Khoa TP.HCM: lộ trình linh hoạt 5 tốc độ (từ chậm & chắc đến One Night) + đếm ngược 23/12, TCVN 5575:2012 Bridge, Smart Highlight, Step-by-Step Self-Checker, 3 Widget mô phỏng & Phao A4 Open-Book." />
+
+  <!-- Fonts: Times New Roman is a system font (no web-font download needed) -->
+
+  <!-- KaTeX CDN (with automatic offline Unicode fallback in js/math-renderer.js) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/print.css" />
+</head>
+<body>
+  <!-- 7-Color Soft LED Pixel-Grid Seam Background Layer -->
+  <div id="pixel-led-grid" aria-hidden="true"></div>
+
+  <!-- Background canvas: click "dent" drawn INTO the page background (behind content, real shadow) -->
+  <canvas id="pixel-bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Single Fixed HTML5 Canvas for Tech-Neon 7-Color Pixel Trail (Overlays Content) -->
+  <canvas id="pixel-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Copyright Bar -->
+    <div class="copyright-bar copyright-bar--top no-print no-vibrate">
+      <div class="copyright-name">© Nguyễn Minh Hiển · Gemini · Claude</div>
+      <div class="copyright-note">⚠️ Website do sinh viên tự xây dựng, có AI hỗ trợ từ khâu phân tích đến soạn tài liệu — nội dung vẫn có thể còn sai sót. Hãy xem đây là tài liệu ôn thi tham khảo và đối chiếu lại với giảng viên hoặc người có chuyên môn nhé.</div>
+    </div>
+
+    <!-- Sticky Engineering Header -->
+    <header class="app-header no-print no-vibrate">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">BK</div>
+        <div class="brand-meta">
+          <h1>BK-Steel Sprint</h1>
+          <span class="brand-sub">CI2133 · Kết cấu thép HCMUT · 23/12</span>
+        </div>
+      </div>
+
+      <!-- Desktop / Tablet Main Navigation -->
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button class="nav-btn active" data-tab="roadmap">🗺 Lộ trình</button>
+        <button class="nav-btn" data-tab="practice">✍️ Tự luận 6 Bài</button>
+        <button class="nav-btn" data-tab="widgets">🎛 3 Mô phỏng</button>
+        <button class="nav-btn" data-tab="docs">📚 Tài liệu</button>
+        <button class="nav-btn" data-tab="bridge">📐 TCVN Bridge</button>
+        <button class="nav-btn" data-tab="exam">⏱ Phòng thi 60'/90'</button>
+        <button class="nav-btn" data-tab="cheatsheet">🖨 Phao A4</button>
+      </nav>
+
+      <!-- Dual Light/Dark, 5 Themes, TCVN, Mobs & FX Controls -->
+      <div class="header-controls">
+        <button class="btn btn-sm btn-primary" id="btn-tcvn-toggle" title="Chuyển hệ tiêu chuẩn TCVN 5575:2012 ⇄ Sách cũ (Phím T)">
+          📐 TCVN 5575:2012 (T)
+        </button>
+        <select id="theme-select" class="select-ctrl" aria-label="Chọn giao diện theme"></select>
+        <button class="btn btn-sm" id="btn-mode-toggle" title="Chuyển Sáng / Tối (Phím L)">☀️ Sáng (L)</button>
+        <button class="btn btn-sm btn-icon btn-primary" id="btn-mobs-toggle" title="Ẩn/Hiện Mod Pixel tí hon phía dưới" aria-label="Bật/Tắt Mod Pixel">👾</button>
+        <button class="btn btn-sm btn-icon btn-primary" id="btn-fx-toggle" title="Bật/Tắt hiệu ứng Pixel 7 sắc" aria-label="Bật/Tắt Pixel FX">✨</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="app-main">
+      <!-- View 1: Roadmap 16 Days, Countdown 23/12, Syllabus, Heatmap, Pomodoro, Badges -->
+      <section id="view-roadmap" class="view-section active">
+        <div id="roadmap-root"></div>
+      </section>
+
+      <!-- View 2: Step-by-Step Self-Checker + Interactive SVG + Smart Highlight -->
+      <section id="view-practice" class="view-section">
+        <div class="shortcut-bar no-print">
+          <span><strong>Phím tắt Laptop:</strong></span>
+          <span><kbd>Space</kbd> Mở bước tiếp</span>
+          <span><kbd>H</kbd> Xem gợi ý</span>
+          <span><kbd>T</kbd> Đổi TCVN 2012/91</span>
+          <span><kbd>L</kbd> Sáng/Tối</span>
+          <span><kbd>F</kbd> Focus Mode</span>
+          <button class="btn btn-sm" id="btn-compare-tcvn" style="margin-left:auto;">⚖ Soi song song 2 hệ TCVN</button>
+        </div>
+
+        <div class="problem-pills" id="problem-pills"></div>
+
+        <div class="practice-workbench">
+          <div class="workbench-left">
+            <div class="card no-vibrate" id="problem-statement-card"></div>
+            <div class="card svg-stage-sticky-tablet">
+              <div class="svg-stage" id="problem-svg-stage"></div>
+            </div>
+          </div>
+          <div class="workbench-right" id="problem-steps-wrap"></div>
+        </div>
+      </section>
+
+      <!-- View 3: 3 Interactive Mechanical Simulation Widgets -->
+      <section id="view-widgets" class="view-section">
+        <div style="margin-bottom:14px;">
+          <h2 style="margin:0 0 4px; font-size:19px;">🎛 Phòng Thí nghiệm Mô phỏng Cơ học Trực quan</h2>
+          <p style="margin:0; font-size:13.5px; color:var(--text-secondary);">
+            Kéo thanh trượt và bấm điểm giằng để cảm nhận bản chất vật lý trước khi bấm máy tính tay trong phòng thi.
+          </p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="card" id="sim-widget-1"></div>
+          <div class="grid-2">
+            <div class="card" id="sim-widget-2"></div>
+            <div class="card" id="sim-widget-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 3b: Reference Document Library & Direct In-Web PDF Viewer -->
+      <section id="view-docs" class="view-section">
+        <div id="docs-root"></div>
+      </section>
+
+      <!-- View 4: TCVN Bridge & Source Errata Audit -->
+      <section id="view-bridge" class="view-section">
+        <div id="bridge-root"></div>
+      </section>
+
+      <!-- View 5: Exam Mode 60' / 90' -->
+      <section id="view-exam" class="view-section">
+        <div id="exam-root"></div>
+      </section>
+
+      <!-- View 6: Open-Book A4 Cheat Sheet Builder -->
+      <section id="view-cheatsheet" class="view-section">
+        <div id="cheatsheet-root"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Copyright Bar -->
+    <footer class="copyright-bar copyright-bar--bottom no-print no-vibrate">
+      <div class="copyright-name">© Nguyễn Minh Hiển · Gemini · Claude</div>
+      <div class="copyright-note">⚠️ Website do sinh viên tự xây dựng, có AI hỗ trợ từ khâu phân tích đến soạn tài liệu — nội dung vẫn có thể còn sai sót. Hãy xem đây là tài liệu ôn thi tham khảo và đối chiếu lại với giảng viên hoặc người có chuyên môn nhé.</div>
+    </footer>
+
+    <!-- Silent Co-Study Pill (Desktop / Tablet, zero distracting chat) -->
+    <div class="co-study-pill no-print" id="co-study-pill" data-chat-toggle role="button" tabindex="0" aria-expanded="false" aria-controls="bk-chat" title="Mở kênh chat phòng tự học (giả lập)">
+      <span class="live-dot"></span>
+      <span id="co-study-text">38 chiến hữu đang cày Chương 7 Liên kết</span>
+      <span class="co-study-open">💬 Chat<span class="bk-chat-unread"></span></span>
+    </div>
+
+    <!-- Mobile: compact chat button (the pill is hidden < 768px) -->
+    <button type="button" class="bk-chat-fab no-print" data-chat-toggle aria-expanded="false" aria-controls="bk-chat" aria-label="Mở kênh chat phòng tự học">💬<span class="bk-chat-unread"></span></button>
+
+    <!-- Simulated co-study chat (opens only on click; fictional players, canned messages) -->
+    <section id="bk-chat" class="bk-chat no-print" role="dialog" aria-label="Kênh chat phòng tự học CI2133 (giả lập)" hidden></section>
+
+    <!-- Tiny Playful Pixel Engineering Mobs running along bottom edge -->
+    <div id="pixel-mobs-track" class="pixel-mobs-track no-print" aria-label="Nhân vật Pixel kỹ thuật vui nhộn"></div>
+
+    <!-- Mobile Bottom Thumb-Zone Navigation (All 7 Views) -->
+    <nav class="mobile-bottom-nav no-print" aria-label="Điều hướng di động">
+      <button class="mob-nav-btn active" data-tab="roadmap"><span>🗺</span><span>Lộ trình</span></button>
+      <button class="mob-nav-btn" data-tab="practice"><span>✍️</span><span>Tự luận</span></button>
+      <button class="mob-nav-btn" data-tab="widgets"><span>🎛</span><span>Mô phỏng</span></button>
+      <button class="mob-nav-btn" data-tab="docs"><span>📚</span><span>Tài liệu</span></button>
+      <button class="mob-nav-btn" data-tab="bridge"><span>📐</span><span>TCVN</span></button>
+      <button class="mob-nav-btn" data-tab="exam"><span>⏱</span><span>Thi</span></button>
+      <button class="mob-nav-btn" data-tab="cheatsheet"><span>🖨</span><span>A4</span></button>
+    </nav>
+  </div>
+
+  <!-- Smart Highlight Popover & Toast -->
+  <div id="hl-popover" class="hl-popover no-vibrate" role="dialog" aria-label="Thông số kỹ thuật"></div>
+  <div id="toast-box" class="toast-box" role="status" aria-live="polite"></div>
+
+  <!-- Data Mirror & Modular ES6+ Scripts (Zero-Build: works on both file:// and HTTP) -->
+  <script src="data/data-bundle.js"></script>
+  <script src="js/roadmap-pace.js"></script>
+  <script src="js/roadmap-view.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/math-renderer.js"></script>
+  <script src="js/pixel-engine.js"></script>
+  <script src="js/svg-diagrams.js"></script>
+  <script src="js/smart-highlight.js"></script>
+  <script src="js/glass-shatter.js"></script>
+  <script src="js/step-checker.js"></script>
+  <script src="js/sim-widgets.js"></script>
+  <script src="js/pomodoro.js"></script>
+  <script src="js/exam-mode.js"></script>
+  <script src="js/cheat-sheet.js"></script>
+  <script src="js/docs-library.js"></script>
+  <script src="js/pixel-mobs.js"></script>
+  <script src="js/co-study-chat.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/math-typeset.js"></script>
+</body>
+</html>

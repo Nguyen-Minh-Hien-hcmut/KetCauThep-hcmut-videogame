@@ -1,0 +1,202 @@
+{
+  "entries": [
+    {
+      "id": "kw-cct34",
+      "terms": ["CCT34", "thép CCT34", "CT34"],
+      "category": "Vật liệu thép",
+      "title": "Thép Cacbon CCT34 (TCVN 5709 / 5575:2012)",
+      "badge": "t ≤ 20 mm",
+      "specs": [
+        { "k": "f (R cũ)", "v": "210 MPa = 21.0 kN/cm² (2100 daN/cm²)" },
+        { "k": "f_y (σ_c)", "v": "220 MPa = 22.0 kN/cm²" },
+        { "k": "f_u (σ_b)", "v": "340 MPa = 34.0 kN/cm²" },
+        { "k": "f_v (R_c)", "v": "0.58f = 121.8 MPa = 12.18 kN/cm²" },
+        { "k": "f_ws (hàn)", "v": "0.45f_u = 153 MPa = 15.3 kN/cm²" },
+        { "k": "E", "v": "2.06×10⁵ MPa = 2.06×10⁴ kN/cm²" }
+      ],
+      "unitWarning": "Nếu chiều dày bản thép 20 < t ≤ 40 mm thì f giảm xuống 200 MPa (20 kN/cm²)!",
+      "svgType": "steel-badge"
+    },
+    {
+      "id": "kw-n42",
+      "terms": ["que hàn N42", "N42", "hàn tay N42"],
+      "category": "Vật liệu hàn",
+      "title": "Que hàn N42 — Hàn tay hồ quang (Bảng 8 & 37)",
+      "badge": "βf = 0.7 · βs = 1.0",
+      "specs": [
+        { "k": "f_wf (R_g^h)", "v": "180 MPa = 18.0 kN/cm² (1800 daN/cm²)" },
+        { "k": "β_f (hàn tay)", "v": "0.70 (kim loại đường hàn)" },
+        { "k": "β_s (hàn tay)", "v": "1.00 (biên nóng chảy)" },
+        { "k": "β_f · f_wf", "v": "0.7 × 18 = 12.60 kN/cm²" },
+        { "k": "So với CCT34", "v": "β_s·f_ws = 15.30 > 12.60 → (βf_w)_min = 12.60 kN/cm²" }
+      ],
+      "unitWarning": "CẤM quên so sánh β_f·f_wf và β_s·f_ws! Với thép CCT34 + que N42 luôn lấy 12.60 kN/cm².",
+      "svgType": "weld-throat"
+    },
+    {
+      "id": "kw-bolt-88",
+      "terms": ["bu lông 8.8", "bulong 8.8", "cấp bền 8.8", "M20"],
+      "category": "Bu lông kết cấu",
+      "title": "Bu lông cấp bền 8.8 — Đường kính M20 (Bảng B.4 & 10–11)",
+      "badge": "M20 · Cấp 8.8",
+      "specs": [
+        { "k": "d / d_0", "v": "d = 20 mm (2.0 cm) · Lỗ d_0 = 22 mm (2.2 cm)" },
+        { "k": "A / A_bn", "v": "A = 3.14 cm² (thân) · A_bn = 2.45 cm² (ren)" },
+        { "k": "f_vb (cắt)", "v": "320 MPa = 32.0 kN/cm²" },
+        { "k": "f_tb (kéo)", "v": "400 MPa = 40.0 kN/cm²" },
+        { "k": "f_cb (CCT34)", "v": "395 MPa = 39.5 kN/cm² (thô) · 435 MPa (tinh)" },
+        { "k": "γ_b (m_b)", "v": "0.90 (liên kết nhiều bu lông, nhóm chịu cắt/ép mặt)" }
+      ],
+      "unitWarning": "Chịu cắt dùng diện tích nguyên A = πd²/4 = 3.14 cm²; chịu kéo dùng diện tích thực A_bn = 2.45 cm²!",
+      "svgType": "bolt-section"
+    },
+    {
+      "id": "kw-i320",
+      "terms": ["I 320x200x8x12", "320x200x8x12"],
+      "category": "Tiết diện cột tổ hợp",
+      "title": "Tiết diện chữ I tổ hợp hàn I 320×200×8×12",
+      "badge": "h=320 · hw=296 mm",
+      "specs": [
+        { "k": "Chiều cao bụng h_w", "v": "h − 2t_f = 320 − 2×12 = 296 mm (29.6 cm)" },
+        { "k": "Diện tích nguyên A", "v": "2(20×1.2) + 29.6×0.8 = 71.68 cm²" },
+        { "k": "I_x / I_y", "v": "13 118.40 cm⁴ / 1 601.26 cm⁴" },
+        { "k": "i_x / i_y", "v": "13.53 cm / 4.73 cm" },
+        { "k": "Phần nhô cánh b_0", "v": "(200 − 8)/2 = 96 mm → b_0/t_f = 8.00" }
+      ],
+      "unitWarning": "Khi tính A_n lỗ khoét trên bản bụng, phải nhân bề dày bản bụng t_w = 0.8 cm (KHÔNG lấy 1.0 cm như lỗi slide gốc!).",
+      "svgType": "i-section"
+    },
+    {
+      "id": "kw-i600",
+      "terms": ["I 600x250x8x12", "600x250x8x12"],
+      "category": "Tiết diện dầm tổ hợp",
+      "title": "Dầm tổ hợp hàn I 600×250×8×12",
+      "badge": "h=600 · hw=576 mm",
+      "specs": [
+        { "k": "Chiều cao bụng h_w", "v": "600 − 2×12 = 576 mm (57.6 cm)" },
+        { "k": "I_x / W_x", "v": "64 609.00 cm⁴ / 2 153.63 cm³" },
+        { "k": "S_f / S_x", "v": "882.00 cm³ / 1 213.78 cm³" },
+        { "k": "Phần nhô cánh b_of", "v": "(250 − 8)/2 = 121 mm → b_of/t_f = 10.08" },
+        { "k": "Độ mảnh bụng h_w/t_w", "v": "576/8 = 72.0 → λ̄_w = 2.30 ≤ 3.2" }
+      ],
+      "unitWarning": "Khi tính ứng suất tương đương σ_td tại chỗ tiếp giáp cánh–bụng, lấy σ₁ = σ_max·(h_w/h) và τ₁ dùng S_f (KHÔNG dùng S_x)!",
+      "svgType": "i-section"
+    },
+    {
+      "id": "kw-2l125",
+      "terms": ["2L 125x80x10", "ghép cạnh dài", "L 125x80x10"],
+      "category": "Tiết diện thanh dàn",
+      "title": "Thép góc đôi 2L 125×80×10 (ghép cạnh dài qua bản mã 10 mm)",
+      "badge": "TCVN 1657 / GOST 8510",
+      "specs": [
+        { "k": "1 thanh L125×80×10", "v": "A₁ = 19.70 cm² · I_x1 = 311.61 · I_y1 = 100.47 cm⁴" },
+        { "k": "Trọng tâm 1 thanh", "v": "z₀ = 4.14 cm (cách cạnh 80) · y₀ = 1.92 cm (cách cạnh 125)" },
+        { "k": "2 thanh ghép cạnh dài", "v": "A = 39.40 cm² · i_x = 3.98 cm · i_y = 3.31 cm" },
+        { "k": "Chú ý trục quán tính", "v": "d_y = y₀ + t_bm/2 = 1.92 + 0.5 = 2.42 cm" }
+      ],
+      "unitWarning": "Bẫy kinh điển: Khi l_oy = 2·l_ox, ghép cạnh dài cho i_y nhỏ hơn i_x khiến λ_y tăng vọt! Nên so sánh phương án ghép cạnh ngắn (i_y = 6.11 cm).",
+      "svgType": "double-angle"
+    },
+    {
+      "id": "kw-bracing",
+      "terms": ["điểm giằng", "mắt a, c, e", "l_ox", "l_oy", "chiều dài tính toán"],
+      "category": "Quy tắc Dàn thép (Ch.6)",
+      "title": "Xác định Chiều dài tính toán l_ox, l_oy theo Điểm giằng",
+      "badge": "Bảng 5.7 TCVN 5575",
+      "specs": [
+        { "k": "Trong mặt phẳng (l_ox)", "v": "Thanh cánh & thanh xiên đầu dàn: l_ox = 1.0·l · Thanh bụng khác: 0.8·l" },
+        { "k": "Ngoài mặt phẳng (l_oy)", "v": "Bằng khoảng cách l₁ giữa 2 điểm giằng mái liên tiếp không cho chuyển vị ngang!" },
+        { "k": "Độ mảnh giới hạn [λ]", "v": "Thanh cánh & xiên đầu dàn nén: [λ] = 120 · Thanh bụng nén: 150 · Thanh kéo: 400" }
+      ],
+      "unitWarning": "Đọc cực kỹ đề bài xem giằng đặt ở mắt nào (a, c, e → l_oy = 2l = 6 m)! Sai l_oy là sai sạch φ và [N].",
+      "svgType": "truss-bracing"
+    },
+    {
+      "id": "kw-staggered",
+      "terms": ["lỗ so le", "bố trí so le", "s²/(4u)", "tiết diện thực"],
+      "category": "Cấu kiện chịu kéo (Ch.3)",
+      "title": "Diện tích thực A_n khi lỗ bu lông bố trí so le",
+      "badge": "Đường phá hoại zíc-zắc",
+      "specs": [
+        { "k": "Đường thẳng (1 lỗ)", "v": "A_n1 = (b − n₁·d₀)·t" },
+        { "k": "Đường zíc-zắc (2 lỗ)", "v": "A_n2 = [b − n₂·d₀ + Σ(s² / 4u)]·t" },
+        { "k": "Ký hiệu bắt buộc", "v": "s = bước dọc theo phương lực kéo · u = bước ngang vuông góc lực kéo" },
+        { "k": "Đường kính lỗ d₀", "v": "Bu lông thường M20 → d₀ = d + 2 = 22 mm (hoặc +3 mm nếu đề quy định)" }
+      ],
+      "unitWarning": "Slide gốc Ch.3 tr.4 in thiếu dấu chia ('s²tl(4u)')! Công thức đúng bắt buộc là s²·t/(4u) và chọn A_n = min(A_n1, A_n2).",
+      "svgType": "staggered-holes"
+    },
+    {
+      "id": "kw-sigma-td",
+      "terms": ["ứng suất tương đương", "σ_td", "1.15γcf", "Von Mises"],
+      "category": "Dầm thép (Ch.5)",
+      "title": "Kiểm tra Ứng suất tương đương (Tiêu chuẩn bền Von Mises)",
+      "badge": "Tại chỗ tiếp giáp cánh–bụng",
+      "specs": [
+        { "k": "Công thức (không σ_c)", "v": "σ_td = √(σ₁² + 3τ₁²) ≤ 1.15·γ_c·f" },
+        { "k": "Ứng suất pháp σ₁", "v": "σ₁ = (M₁ / I_x) · (h_w / 2) = σ_max · (h_w / h)" },
+        { "k": "Ứng suất tiếp τ₁", "v": "τ₁ = (V₁ · S_f) / (I_x · t_w) — chú ý dùng S_f của 1 bản cánh!" }
+      ],
+      "unitWarning": "Không được lấy σ_max ở mép ngoài bản cánh và τ_max ở trục trung hòa ghép chung! Phải tính σ₁, τ₁ tại CÙNG điểm giao cánh–bụng.",
+      "svgType": "beam-stress"
+    },
+    {
+      "id": "kw-phi",
+      "terms": ["hệ số uốn dọc", "φ", "Bảng D.8", "độ mảnh quy ước"],
+      "category": "Ổn định tổng thể (Ch.4 & Ch.6)",
+      "title": "Hệ số uốn dọc φ theo 3 nhánh TCVN 5575:2012",
+      "badge": "λ̄ = λ·√(f/E)",
+      "specs": [
+        { "k": "Nhánh 1 (λ̄ ≤ 2.5)", "v": "φ = 1 − (0.073 − 5.53 f/E)·λ̄·√λ̄" },
+        { "k": "Nhánh 2 (2.5 < λ̄ ≤ 4.5)", "v": "φ = 1.47 − 13 f/E − (0.371 − 27.3 f/E)λ̄ + (0.0275 − 5.53 f/E)λ̄²" },
+        { "k": "Nhánh 3 (λ̄ > 4.5)", "v": "φ = 332 / [λ̄² · (51 − λ̄)]" },
+        { "k": "Cảnh báo Bảng D.8", "v": "Tại λ=120, f=240 MPa: slide gốc in nhầm 719 → đúng là 419 (0.419)!" }
+      ],
+      "unitWarning": "Kiểm tra đúng khoảng của λ̄ trước khi thay công thức! Không dùng diện tích thực A_n khi kiểm tra ổn định tổng thể N/(φA).",
+      "svgType": "buckling-curve"
+    },
+    {
+      "id": "kw-gammac",
+      "terms": ["γc", "γ_c", "hệ số điều kiện làm việc"],
+      "category": "Hệ số TCVN 5575:2012",
+      "title": "Hệ số điều kiện làm việc γ_c (Bảng 3 TCVN 5575:2012)",
+      "badge": "Bẫy hay quên nhân!",
+      "specs": [
+        { "k": "Cột đặc & công trình quan trọng", "v": "γ_c = 0.95 (hoặc theo đề bài cho 0.90)" },
+        { "k": "Dầm sàn, dàn mái, liên kết", "v": "γ_c = 0.90 (một số đề lấy 1.0 cho đường hàn)" },
+        { "k": "Thanh đơn liên kết 1 cánh", "v": "γ_c = 0.75 – 0.80" }
+      ],
+      "unitWarning": "Đọc kỹ dòng cuối đề thi HCMUT! Đề luôn ghi rõ γ_c cho từng câu (0.90 / 0.95 / 1.0); quên nhân γ_c sẽ trừ ngay điểm kết luận.",
+      "svgType": "steel-badge"
+    },
+    {
+      "id": "kw-vm",
+      "terms": ["chịu đồng thời V và M", "M = 24 kNm", "M = 36 kNm", "Σr_i²"],
+      "category": "Liên kết chịu lệch tâm (Ch.7)",
+      "title": "Phân tích Liên kết Hàn / Bu lông chịu đồng thời V & M",
+      "badge": "Bẫy đổi kN·m → kN·cm",
+      "specs": [
+        { "k": "Hàn góc (2 đường đứng)", "v": "τ_V = V/A_w · τ_M = M/W_w · τ_td = √(τ_V² + τ_M²) ≤ (βf_w)_min·γ_c" },
+        { "k": "Nhóm bu lông trong MP", "v": "Σr_i² = Σ(x_i² + y_i²) · N_V = V/n · N_Mx = M·y_max/Σr_i² · N_My = M·x_max/Σr_i²" },
+        { "k": "Hợp lực bu lông góc nguy hiểm", "v": "N_max = √[N_Mx² + (N_V + N_My)²] ≤ min([N]_vb, [N]_cb)" }
+      ],
+      "unitWarning": "Luôn đổi M (kN·m) × 100 → kN·cm trước khi chia W_w (cm³) hoặc Σr_i² (cm²)!",
+      "svgType": "bolt-group"
+    },
+    {
+      "id": "kw-angle-weld",
+      "terms": ["2L 90x8", "đường hàn sống", "đường hàn mép", "k = 0.70"],
+      "category": "Hàn thép góc vào bản mã (Ch.7.2)",
+      "title": "Phân phối lực Đường hàn Sống & Mép cho Thép góc",
+      "badge": "k / (1 − k)",
+      "specs": [
+        { "k": "Thép góc đều cạnh", "v": "Sống k = 0.70 · Mép (1 − k) = 0.30" },
+        { "k": "Không đều — ghép cạnh ngắn", "v": "Sống k = 0.75 · Mép = 0.25" },
+        { "k": "Không đều — ghép cạnh dài", "v": "Sống k = 0.60 · Mép = 0.40" },
+        { "k": "Chiều dài thực tế L_w", "v": "L_w = l_w + 1 cm (cộng 10 mm đầu mút không ngấu), làm tròn lên cm chẵn" }
+      ],
+      "unitWarning": "Thanh ghép 2 thép góc (2L) có 2 đường hàn sống và 2 đường hàn mép → mẫu số NHÂN 2! Nếu chỉ có 1 thép góc đơn thì KHÔNG nhân 2.",
+      "svgType": "weld-throat"
+    }
+  ]
+}

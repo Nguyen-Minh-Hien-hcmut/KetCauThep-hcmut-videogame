@@ -1,0 +1,137 @@
+/* ==========================================================================
+   BK-STEEL SPRINT — A4 OPEN-BOOK CHEAT SHEET PRINT STYLESHEET
+   Forces pure white background & crisp black ink regardless of Dark Mode.
+   Zero split formulas/tables across page breaks.
+   ========================================================================== */
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 10pt !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body::before,
+  #pixel-led-grid,
+  #pixel-canvas,
+  #pixel-bg-canvas,
+  #pixel-mobs-track,
+  .app-header,
+  .mobile-bottom-nav,
+  .co-study-pill,
+  .hl-popover,
+  .toast-box,
+  .no-print,
+  .view-section:not(#view-cheatsheet) {
+    display: none !important;
+  }
+
+  .app-main {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #view-cheatsheet {
+    display: block !important;
+  }
+
+  .print-header-only {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1.5pt solid #000000;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    color: #000000 !important;
+  }
+
+  .cheatsheet-a4-preview {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: none !important;
+    padding: 0 !important;
+    columns: 2 !important;
+    column-gap: 10pt !important;
+  }
+
+  .cs-sheet-card {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    border: 0.8pt solid #000000 !important;
+    border-radius: 3pt !important;
+    padding: 6pt 8pt !important;
+    margin-bottom: 8pt !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .cs-sheet-card * {
+    color: #000000 !important;
+    background: transparent !important;
+    border-color: #000000 !important;
+  }
+
+  .cs-sheet-card h4 {
+    color: #000000 !important;
+    border-bottom: 0.5pt solid #555555 !important;
+    padding-bottom: 2pt;
+    margin-bottom: 4pt;
+    font-size: 9.5pt !important;
+  }
+
+  .cs-sheet-card .table-wrap,
+  .cs-sheet-card .cs-formula-wrap {
+    overflow: visible !important;
+    border: none !important;
+  }
+
+  .cs-sheet-card .eng-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    font-size: 7.5pt !important;
+  }
+
+  .cs-sheet-card .eng-table th,
+  .cs-sheet-card .eng-table td {
+    border: 0.5pt solid #444444 !important;
+    color: #000000 !important;
+    background: #FFFFFF !important;
+    padding: 2pt 2.5pt !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    position: static !important;
+  }
+
+  .cs-sheet-card .katex {
+    color: #000000 !important;
+    font-size: 8.8pt !important;
+  }
+
+  .cs-sheet-card .katex-display {
+    overflow-x: visible !important;
+    white-space: normal !important;
+    margin: 2pt 0 !important;
+  }
+}
+
+.print-header-only {
+  display: none;
+}

@@ -1,0 +1,390 @@
+/* ==========================================================================
+   BK-STEEL SPRINT — DUAL LIGHT/DARK DESIGN TOKENS & 5 ENGINEERING THEMES
+   WCAG AA Contrast Verified · Synchronized UI + SVG Semantic Tokens
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  /* Whole site uses Times New Roman (user request). Its digits are fixed-width, so
+     tabular-nums countdowns/timers stay steady. Fallbacks are metric-compatible clones. */
+  --font-sans: 'Times New Roman', Times, 'Liberation Serif', 'Tinos', 'Noto Serif', serif;
+  --font-mono: 'Times New Roman', Times, 'Liberation Serif', 'Tinos', 'Noto Serif', serif;
+  --font-serif: 'Times New Roman', Times, 'Liberation Serif', 'Tinos', 'Noto Serif', serif;
+
+  /* BK Identity */
+  --bk-navy: #032B91;
+  --bk-cyan: #0088E8;
+
+  /* Layout Metrics */
+  --header-h: 64px;
+  --bottom-nav-h: 64px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --blur-glass: 12px;
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Default Dark Cyber-Steel Pixel Palette */
+  --bg-canvas: #0B0F19;
+  --bg-grid: rgba(255, 255, 255, 0.04);
+  --bg-surface: rgba(17, 24, 39, 0.78);
+  --bg-surface-solid: #111827;
+  --bg-elevated: rgba(30, 41, 59, 0.85);
+  --bg-input: rgba(15, 23, 42, 0.92);
+  --border-subtle: rgba(56, 189, 248, 0.22);
+  --border-strong: rgba(56, 189, 248, 0.45);
+  --shadow-card: 0 12px 32px rgba(2, 6, 23, 0.55);
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+
+  --accent-primary: #38BDF8;
+  --accent-primary-ink: #0B0F19;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+
+  /* Semantic Engineering Colors (Dark) */
+  --eng-danger: #EF4444;
+  --eng-danger-ink: #FCA5A5;
+  --eng-danger-bg: rgba(239, 68, 68, 0.14);
+
+  --eng-tension: #3B82F6;
+  --eng-tension-ink: #93C5FD;
+  --eng-tension-bg: rgba(59, 130, 246, 0.14);
+
+  --eng-weld: #F59E0B;
+  --eng-weld-ink: #FCD34D;
+  --eng-weld-bg: rgba(245, 158, 11, 0.15);
+
+  --eng-pass: #10B981;
+  --eng-pass-ink: #6EE7B7;
+  --eng-pass-bg: rgba(16, 185, 129, 0.15);
+
+  /* SVG-specific Tokens */
+  --svg-bg: rgba(9, 14, 26, 0.82);
+  --svg-stroke: #CBD5E1;
+  --svg-axis: #EF4444;
+  --svg-dim: #38BDF8;
+  --svg-fill-steel: rgba(56, 189, 248, 0.16);
+  --svg-fill-plate: rgba(148, 163, 184, 0.22);
+  --svg-text: #F1F5F9;
+  --svg-grid: rgba(56, 189, 248, 0.09);
+
+  /* Card style markers */
+  --card-clip: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  --body-font: var(--font-sans);
+}
+
+/* ================= DARK SUB-THEMES ================= */
+[data-mode="dark"][data-theme="cyber-pixel"] {
+  --bg-canvas: #0B0F19;
+  --bg-grid: rgba(255, 255, 255, 0.04);
+  --bg-surface: rgba(17, 24, 39, 0.78);
+  --bg-surface-solid: #111827;
+  --bg-elevated: rgba(30, 41, 59, 0.86);
+  --border-subtle: rgba(56, 189, 248, 0.22);
+  --border-strong: rgba(56, 189, 248, 0.5);
+  --accent-primary: #38BDF8;
+  --accent-primary-ink: #07111F;
+  --card-clip: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+[data-mode="dark"][data-theme="autocad"] {
+  --bg-canvas: #14171A;
+  --bg-grid: rgba(56, 189, 248, 0.055);
+  --bg-surface: rgba(30, 35, 40, 0.88);
+  --bg-surface-solid: #1E2328;
+  --bg-elevated: rgba(40, 47, 54, 0.92);
+  --bg-input: #14171A;
+  --border-subtle: rgba(56, 189, 248, 0.30);
+  --border-strong: #38BDF8;
+  --accent-primary: #38BDF8;
+  --accent-primary-ink: #0B1218;
+  --svg-bg: #111417;
+  --svg-stroke: #38BDF8;
+  --svg-axis: #F87171;
+  --svg-dim: #4ADE80;
+  --svg-fill-steel: rgba(56, 189, 248, 0.14);
+  --card-clip: none;
+}
+
+[data-mode="dark"][data-theme="blueprint"] {
+  --bg-canvas: #0A2540;
+  --bg-grid: rgba(255, 255, 255, 0.08);
+  --bg-surface: rgba(16, 51, 86, 0.84);
+  --bg-surface-solid: #103356;
+  --bg-elevated: rgba(20, 65, 110, 0.9);
+  --bg-input: rgba(8, 30, 54, 0.92);
+  --border-subtle: rgba(253, 224, 71, 0.28);
+  --border-strong: rgba(253, 224, 71, 0.65);
+  --text-primary: #FFFFFF;
+  --text-secondary: #CBE0F7;
+  --text-muted: #93B8E0;
+  --accent-primary: #FDE047;
+  --accent-primary-ink: #0A2540;
+  --accent-soft: rgba(253, 224, 71, 0.14);
+  --svg-bg: #082038;
+  --svg-stroke: #FFFFFF;
+  --svg-axis: #FDE047;
+  --svg-dim: #7DD3FC;
+  --svg-fill-steel: rgba(255, 255, 255, 0.12);
+  --card-clip: none;
+}
+
+[data-mode="dark"][data-theme="steel-mill"] {
+  --bg-canvas: #18181B;
+  --bg-grid: rgba(249, 115, 22, 0.05);
+  --bg-surface: rgba(39, 39, 42, 0.88);
+  --bg-surface-solid: #27272A;
+  --bg-elevated: rgba(54, 54, 60, 0.92);
+  --bg-input: #18181B;
+  --border-subtle: rgba(249, 115, 22, 0.34);
+  --border-strong: #F97316;
+  --text-primary: #FAFAFA;
+  --text-secondary: #D4D4D8;
+  --text-muted: #A1A1AA;
+  --accent-primary: #F97316;
+  --accent-primary-ink: #18181B;
+  --accent-soft: rgba(249, 115, 22, 0.16);
+  --svg-bg: #141417;
+  --svg-stroke: #E4E4E7;
+  --svg-dim: #FB923C;
+  --svg-fill-steel: rgba(249, 115, 22, 0.16);
+  --card-clip: none;
+}
+
+/* ================= LIGHT MODE PALETTES ================= */
+[data-mode="light"] {
+  --bg-canvas: #F4F7FB;
+  --bg-grid: rgba(3, 43, 145, 0.06);
+  --bg-surface: rgba(255, 255, 255, 0.86);
+  --bg-surface-solid: #FFFFFF;
+  --bg-elevated: rgba(241, 245, 249, 0.94);
+  --bg-input: #FFFFFF;
+  --border-subtle: rgba(3, 43, 145, 0.16);
+  --border-strong: rgba(3, 43, 145, 0.42);
+  --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  --accent-primary: #032B91;
+  --accent-primary-ink: #FFFFFF;
+  --accent-soft: rgba(3, 43, 145, 0.09);
+
+  /* Semantic Engineering Colors (Light — WCAG AA >= 4.5:1) */
+  --eng-danger: #DC2626;
+  --eng-danger-ink: #B91C1C;
+  --eng-danger-bg: rgba(220, 38, 38, 0.10);
+
+  --eng-tension: #2563EB;
+  --eng-tension-ink: #1D4ED8;
+  --eng-tension-bg: rgba(37, 99, 235, 0.10);
+
+  --eng-weld: #D97706;
+  --eng-weld-ink: #9A3412;
+  --eng-weld-bg: rgba(217, 119, 6, 0.12);
+
+  --eng-pass: #059669;
+  --eng-pass-ink: #047857;
+  --eng-pass-bg: rgba(5, 150, 105, 0.11);
+
+  /* SVG-specific Tokens (Light) */
+  --svg-bg: #F8FAFC;
+  --svg-stroke: #1E293B;
+  --svg-axis: #DC2626;
+  --svg-dim: #032B91;
+  --svg-fill-steel: rgba(3, 43, 145, 0.12);
+  --svg-fill-plate: rgba(100, 116, 139, 0.16);
+  --svg-text: #0F172A;
+  --svg-grid: rgba(3, 43, 145, 0.08);
+  --card-clip: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+[data-mode="light"][data-theme="cyber-pixel"] {
+  --bg-canvas: #F4F7FB;
+  --bg-grid: rgba(3, 43, 145, 0.06);
+  --bg-surface: rgba(255, 255, 255, 0.86);
+  --bg-surface-solid: #FFFFFF;
+  --accent-primary: #032B91;
+  --card-clip: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+[data-mode="light"][data-theme="autocad"] {
+  --bg-canvas: #EEF3F7;
+  --bg-grid: rgba(2, 132, 199, 0.08);
+  --bg-surface: rgba(255, 255, 255, 0.90);
+  --bg-surface-solid: #FFFFFF;
+  --bg-elevated: #E2ECF3;
+  --border-subtle: rgba(2, 132, 199, 0.28);
+  --border-strong: #0284C7;
+  --accent-primary: #0284C7;
+  --accent-primary-ink: #FFFFFF;
+  --accent-soft: rgba(2, 132, 199, 0.11);
+  --svg-bg: #F8FBFD;
+  --svg-stroke: #0369A1;
+  --svg-axis: #DC2626;
+  --svg-dim: #059669;
+  --card-clip: none;
+}
+
+[data-mode="light"][data-theme="blueprint"] {
+  --bg-canvas: #E8F1FC;
+  --bg-grid: rgba(3, 43, 145, 0.09);
+  --bg-surface: rgba(255, 255, 255, 0.90);
+  --bg-surface-solid: #FFFFFF;
+  --bg-elevated: #DBEAFE;
+  --border-subtle: rgba(3, 43, 145, 0.26);
+  --border-strong: #032B91;
+  --text-primary: #0A2540;
+  --text-secondary: #334E68;
+  --accent-primary: #032B91;
+  --accent-primary-ink: #FFFFFF;
+  --accent-soft: rgba(3, 43, 145, 0.11);
+  --svg-bg: #F0F6FF;
+  --svg-stroke: #032B91;
+  --svg-dim: #1D4ED8;
+  --card-clip: none;
+}
+
+[data-mode="light"][data-theme="steel-mill"] {
+  --bg-canvas: #F1F2F4;
+  --bg-grid: rgba(234, 88, 12, 0.07);
+  --bg-surface: rgba(255, 255, 255, 0.92);
+  --bg-surface-solid: #FFFFFF;
+  --bg-elevated: #E4E4E7;
+  --border-subtle: rgba(234, 88, 12, 0.30);
+  --border-strong: #EA580C;
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --accent-primary: #EA580C;
+  --accent-primary-ink: #FFFFFF;
+  --accent-soft: rgba(234, 88, 12, 0.12);
+  --svg-bg: #FAFAFA;
+  --svg-stroke: #27272A;
+  --svg-dim: #C2410C;
+  --svg-fill-steel: rgba(234, 88, 12, 0.12);
+  --card-clip: none;
+}
+
+[data-mode="light"][data-theme="vintage-paper"] {
+  --bg-canvas: #F7F5EE;
+  --bg-grid: rgba(120, 90, 60, 0.06);
+  --bg-surface: rgba(255, 255, 255, 0.94);
+  --bg-surface-solid: #FFFFFF;
+  --bg-elevated: #EFECE2;
+  --bg-input: #FFFFFF;
+  --border-subtle: rgba(146, 64, 14, 0.22);
+  --border-strong: #C2410C;
+  --text-primary: #1E293B;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --accent-primary: #C2410C;
+  --accent-primary-ink: #FFFFFF;
+  --accent-soft: rgba(194, 65, 12, 0.10);
+  --svg-bg: #FDFCF8;
+  --svg-stroke: #1E293B;
+  --svg-dim: #C2410C;
+  --svg-fill-steel: rgba(194, 65, 12, 0.10);
+  --card-clip: none;
+}
+
+[data-mode="dark"][data-theme="vintage-paper"] {
+  --bg-canvas: #1C1917;
+  --bg-grid: rgba(245, 158, 11, 0.06);
+  --bg-surface: rgba(41, 37, 36, 0.88);
+  --bg-surface-solid: #292524;
+  --bg-elevated: rgba(56, 50, 48, 0.92);
+  --bg-input: #1C1917;
+  --border-subtle: rgba(245, 158, 11, 0.28);
+  --border-strong: #F59E0B;
+  --text-primary: #FAF5EB;
+  --text-secondary: #D6CBB8;
+  --text-muted: #A8A29E;
+  --accent-primary: #F59E0B;
+  --accent-primary-ink: #1C1917;
+  --accent-soft: rgba(245, 158, 11, 0.15);
+  --svg-bg: #171412;
+  --svg-stroke: #F5E6D3;
+  --svg-dim: #FBBF24;
+  --svg-fill-steel: rgba(245, 158, 11, 0.14);
+  --card-clip: none;
+}
+
+@keyframes ledSeamFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ================= FUNCTIONAL ANIMATIONS ================= */
+@keyframes microVibrate {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(1.8px, -1.2px); }
+  50% { transform: translate(-1.6px, 1.4px); }
+  75% { transform: translate(1.2px, 0.8px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes weldArcSweep {
+  0% { background-position: -120% 100%; opacity: 0.7; }
+  50% { opacity: 1; }
+  100% { background-position: 220% 100%; opacity: 1; }
+}
+
+@keyframes boltSnap {
+  0% { transform: rotate(0deg) scale(1); }
+  45% { transform: rotate(135deg) scale(1.22); }
+  100% { transform: rotate(120deg) scale(1); }
+}
+
+@keyframes qcStampDrop {
+  0% { transform: scale(2.4) rotate(-24deg); opacity: 0; }
+  65% { transform: scale(0.92) rotate(-10deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-12deg); opacity: 1; }
+}
+
+@keyframes svgDrawReveal {
+  from { stroke-dashoffset: 600; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes frameShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px) rotate(-1deg); }
+  40% { transform: translateX(5px) rotate(1deg); }
+  60% { transform: translateX(-4px) rotate(-0.8deg); }
+  80% { transform: translateX(4px) rotate(0.8deg); }
+}
+
+@keyframes popoverIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.is-vibrating {
+  animation: microVibrate 120ms ease-out;
+}
+
+/* Guard: NEVER vibrate reading/formula blocks */
+.no-vibrate,
+.no-vibrate * {
+  animation-name: none !important;
+}
+
+.no-vibrate .svg-draw-line {
+  animation: svgDrawReveal 0.4s var(--ease-snappy) forwards !important;
+}
+
+.no-vibrate .bolt-snapped {
+  animation: boltSnap 0.42s var(--ease-snappy) forwards !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
