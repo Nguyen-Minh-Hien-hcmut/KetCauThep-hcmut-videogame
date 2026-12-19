@@ -60,24 +60,23 @@
       const p = r.pace;
       const sel = p.id === cur.id;
       const rec = p.id === cmp.recommended;
-      const dur = p.night
-        ? `1 đêm · ${r.sessions} chặng`
-        : `≈ ${r.days} ngày học`;
+      const score = p.expectedScore ? (p.expectedScore[st.startLevel] || p.expectedScore.mid || '') : '';
       return `
         <button type="button" class="pace-card ${sel ? 'active' : ''} ${r.fits ? '' : 'nofit'}" data-pace="${p.id}" aria-pressed="${sel}">
           <span class="pace-flags">
-            ${rec ? '<span class="pace-flag rec">Gợi ý cho bạn</span>' : ''}
+            ${sel ? '<span class="pace-flag cur">Đang chọn</span>' : rec ? '<span class="pace-flag rec">Gợi ý</span>' : ''}
             ${!r.fits ? '<span class="pace-flag warn">Không kịp</span>' : ''}
           </span>
-          <span class="pace-icon">${p.icon}</span>
-          <span class="pace-name">${esc(p.label)}</span>
-          <span class="pace-tag">${esc(p.tagline)}</span>
-          <span class="pace-stats">
-            <span><b>${R().fmtMins(r.totalMins)}</b> học</span>
-            <span><b>${dur}</b></span>
+          <span class="pace-card-top">
+            <span class="pace-icon">${p.icon}</span>
+            <span class="pace-name">${esc(p.label)}</span>
+          </span>
+          <span class="pace-card-kpi">
+            <span><b>${r.days} ngày</b> · ${R().fmtMins(r.totalMins)}</span>
+            ${score ? `<span class="pace-kpi-score">Mục tiêu ${esc(score)} đ</span>` : ''}
           </span>
           <span class="pace-meter" title="Mức bao phủ nội dung thi"><span style="width:${p.coverage}%"></span></span>
-          <span class="pace-meta">Bao phủ ${p.coverage}% · Độ sâu <span class="pace-stars">${stars(p.depth)}</span></span>
+          <span class="pace-meta">Bao phủ ${p.coverage}% đề thi · ${p.exams} đề thi thử · ${(p.paperSheets || []).length} tờ A4</span>
         </button>`;
     }).join('');
 
@@ -96,73 +95,75 @@
       return `<tr><td class="mod-cell">${esc(m.title)}${m.fixed ? ' <span class="badge">giờ thi thật</span>' : ''}</td>${cells}</tr>`;
     }).join('');
 
+    const curLevelLabel = START_SHORT[st.startLevel] || 'Nắm sơ bộ';
+
     return `
       <div class="card pace-wrap">
         <div class="card-header">
-          <h3 class="card-title">🧭 Chọn tốc độ học phù hợp với bạn</h3>
-          <span class="badge badge-weld">⏳ Còn ${daysLeft} ngày tới kỳ thi 23/12</span>
-        </div>
-        <p class="pace-intro">
-          Không có lịch ngày cứng: bắt đầu hôm nào cũng được. Chọn tốc độ, khai báo điểm xuất phát và thời gian bạn có mỗi ngày —
-          web sẽ tự xếp các mục học thành <strong>"Ngày học 1, 2, 3…"</strong> và ước tính tổng số giờ, số ngày cần thiết.
-        </p>
-
-        <div class="pace-advisor">
-          <div class="pace-field">
-            <div class="pace-label">1. Điểm xuất phát của bạn</div>
-            <div class="seg">${levels}</div>
-          </div>
-          <div class="pace-field">
-            <div class="pace-label">2. Thời gian bạn có mỗi ngày (tối thiểu 8 giờ): <strong id="pace-hours-lbl">${R().fmtMins(sliderMins)}</strong>
-              ${st.dailyMinsOverride ? '<button type="button" class="link-btn" data-reset-hours>↺ về mặc định 8 giờ/ngày</button>' : ''}
-            </div>
-            <input type="range" id="pace-hours" min="${minDaily}" max="${maxSlider}" step="30" value="${sliderMins}" aria-label="Số phút học mỗi ngày (tối thiểu 8 giờ)"/>
-            <div class="pace-hint">Yêu cầu tối thiểu 8 giờ ròng/ngày (tối đa 12 giờ/ngày). Kéo để xem lại phân bổ số ngày học.</div>
-          </div>
-          <div class="pace-rec">
-            <div class="pace-label">3. Gợi ý</div>
-            <div><span class="pace-rec-name">${recRow.pace.icon} ${esc(recRow.pace.label)}</span></div>
-            <div class="pace-hint">${recText}</div>
-          </div>
+          <h3 class="card-title"><span class="step-num">1</span> Chọn lộ trình phù hợp (≥ 8 giờ/ngày)</h3>
+          <span class="badge">Trình độ: ${esc(curLevelLabel)} · ${R().fmtMins(sliderMins)}/ngày</span>
         </div>
 
         <div class="pace-grid">${cards}</div>
 
-        <div class="pace-detail">
-          <div class="pace-detail-head">
-            <span class="pace-icon">${cur.icon}</span>
-            <div>
-              <strong>${esc(cur.label)}</strong> — ${esc(cur.tagline)}
-              ${st.pace ? '' : '<span class="badge badge-pass">Đang theo gợi ý tự động — bấm một thẻ để tự chọn</span>'}<br>
-              <span class="pace-hint"><b>Phù hợp:</b> ${esc(cur.fitFor)}</span><br>
-              <span class="pace-hint"><b>Cách học:</b> ${esc(cur.method)}</span>
+        <details class="clean-disclosure">
+          <summary>⚙️ Tùy chỉnh trình độ, số giờ/ngày & xem chi tiết gói đang chọn</summary>
+          <div class="clean-disclosure-body">
+            <div class="pace-advisor">
+              <div class="pace-field">
+                <div class="pace-label">1. Điểm xuất phát của bạn</div>
+                <div class="seg">${levels}</div>
+              </div>
+              <div class="pace-field">
+                <div class="pace-label">2. Thời gian bạn có mỗi ngày (tối thiểu 8 giờ): <strong id="pace-hours-lbl">${R().fmtMins(sliderMins)}</strong>
+                  ${st.dailyMinsOverride ? '<button type="button" class="link-btn" data-reset-hours>↺ về mặc định 8 giờ/ngày</button>' : ''}
+                </div>
+                <input type="range" id="pace-hours" min="${minDaily}" max="${maxSlider}" step="30" value="${sliderMins}" aria-label="Số phút học mỗi ngày (tối thiểu 8 giờ)"/>
+                <div class="pace-hint">Yêu cầu tối thiểu 8 giờ ròng/ngày (tối đa 12 giờ/ngày).</div>
+              </div>
+              <div class="pace-rec">
+                <div class="pace-label">3. Gợi ý tự động</div>
+                <div><span class="pace-rec-name">${recRow.pace.icon} ${esc(recRow.pace.label)}</span></div>
+                <div class="pace-hint">${recText}</div>
+              </div>
             </div>
-          </div>
-          <div class="grid-2 pace-proscons">
-            <div class="pros"><div class="pace-label">✅ Ưu điểm</div><ul>${cur.pros.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-            <div class="cons"><div class="pace-label">⚠️ Nhược điểm</div><ul>${cur.cons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-          </div>
-          ${scorePills}
-          <div class="pace-facts">
-            <span>📚 Tổng học: <b>${R().fmtMins(curPlan.totalMins)}</b></span>
-            <span>🪑 Ngồi bàn (gồm nghỉ Pomodoro): <b>≈ ${R().fmtMins(curPlan.wallMins)}</b></span>
-            <span>📅 ${cur.night ? `<b>1 đêm</b> · ${curPlan.days.length} chặng` : `<b>${curPlan.days.length} ${esc((cur.unit || 'ngày học').toLowerCase())}</b> × ${hoursLabel(curPlan.budget)}`}</span>
-            <span>📝 Thi thử: <b>${cur.exams} đề</b></span>
-          </div>
-        </div>
 
-        <details class="pace-compare">
-          <summary>📊 Bảng so sánh thời lượng từng mục giữa ${order.length} tốc độ (đã tính theo điểm xuất phát của bạn)</summary>
-          <div class="table-wrap">
-            <table class="eng-table">
-              <thead><tr><th>Mục học</th>${plans.map((p) => `<th>${p.pace.icon} ${esc(p.pace.label)}</th>`).join('')}</tr></thead>
-              <tbody>
-                ${matrix}
-                <tr class="sum"><td>Tổng thời gian học</td>${plans.map((p) => `<td>${R().fmtMins(p.totalMins)}</td>`).join('')}</tr>
-                <tr class="sum"><td>Ngồi bàn (× ${R().BREAK_FACTOR} nghỉ Pomodoro)</td>${plans.map((p) => `<td>≈ ${R().fmtMins(p.wallMins)}</td>`).join('')}</tr>
-                <tr class="sum"><td>Số ngày học (theo giờ/ngày hiện tại)</td>${plans.map((p) => `<td>${p.pace.night ? `1 đêm (${p.days.length} chặng)` : `${p.days.length} ngày × ${R().fmtMins(p.budget)}`}</td>`).join('')}</tr>
-              </tbody>
-            </table>
+            <div class="pace-detail">
+              <div class="pace-detail-head">
+                <span class="pace-icon">${cur.icon}</span>
+                <div>
+                  <strong>${esc(cur.label)}</strong> — ${esc(cur.tagline)}<br>
+                  <span class="pace-hint"><b>Phù hợp:</b> ${esc(cur.fitFor)}</span><br>
+                  <span class="pace-hint"><b>Cách học:</b> ${esc(cur.method)}</span>
+                </div>
+              </div>
+              <div class="grid-2 pace-proscons">
+                <div class="pros"><div class="pace-label">✅ Ưu điểm</div><ul>${cur.pros.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+                <div class="cons"><div class="pace-label">⚠️ Lưu ý</div><ul>${cur.cons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+              </div>
+              ${scorePills}
+              <div class="pace-facts">
+                <span>📚 Tổng học: <b>${R().fmtMins(curPlan.totalMins)}</b></span>
+                <span>🪑 Ngồi bàn (gồm nghỉ Pomodoro): <b>≈ ${R().fmtMins(curPlan.wallMins)}</b></span>
+                <span>📅 <b>${curPlan.days.length} ngày học</b> × ${hoursLabel(curPlan.budget)}</span>
+                <span>📝 Thi thử: <b>${cur.exams} đề</b></span>
+              </div>
+            </div>
+
+            <details class="pace-compare">
+              <summary>📊 Bảng so sánh thời lượng từng mục giữa ${order.length} lộ trình</summary>
+              <div class="table-wrap">
+                <table class="eng-table">
+                  <thead><tr><th>Mục học</th>${plans.map((p) => `<th>${p.pace.icon} ${esc(p.pace.label)}</th>`).join('')}</tr></thead>
+                  <tbody>
+                    ${matrix}
+                    <tr class="sum"><td>Tổng thời gian học</td>${plans.map((p) => `<td>${R().fmtMins(p.totalMins)}</td>`).join('')}</tr>
+                    <tr class="sum"><td>Ngồi bàn (× ${R().BREAK_FACTOR} nghỉ Pomodoro)</td>${plans.map((p) => `<td>≈ ${R().fmtMins(p.wallMins)}</td>`).join('')}</tr>
+                    <tr class="sum"><td>Số ngày học</td>${plans.map((p) => `<td>${p.days.length} ngày × ${R().fmtMins(p.budget)}</td>`).join('')}</tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
           </div>
         </details>
       </div>`;
@@ -193,33 +194,33 @@
     const days = p.days.map((d, i) => {
       const allDone = d.pieces.every((x) => x.item.done);
       const isNext = i === p.nextDayIdx;
-      const open = isNext || (i > p.nextDayIdx && i <= p.nextDayIdx + 1);
+      const open = isNext || (p.nextDayIdx < 0 && i === 0);
+      const doneCnt = d.pieces.filter((x) => x.item.done).length;
       const rows = d.pieces.map((x) => {
         const m = x.item.mod;
         const part = x.parts > 1 ? ` <span class="badge">phần ${x.part}/${x.parts}</span>` : '';
-        const ch = (m.chapters || []).length ? `<span class="badge">Ch.${m.chapters.join(',')}</span>` : '';
-        const refs = Array.isArray(m.paperRefs) ? m.paperRefs.slice(0, 2) : [];
+        const refs = Array.isArray(m.paperRefs) ? m.paperRefs.slice(0, 1) : [];
         const refChips = refs.map((ref) => {
           const label = String(ref).split('#')[0];
-          return `<button type="button" class="paper-ref-chip" data-tier="${sheetTier(ref)}" data-paper-ref="${esc(ref)}" title="Mở tờ ${esc(label)} trong Print Studio 16 tờ">📄 ${esc(label)}</button>`;
+          return `<button type="button" class="paper-ref-chip paper-ref-chip--quiet" data-tier="${sheetTier(ref)}" data-paper-ref="${esc(ref)}" title="Mở tờ ${esc(label)} trong Print Studio 16 tờ">📄 ${esc(label)}</button>`;
         }).join('');
         const go = m.action ? `<button class="btn btn-sm" data-task-go="${m.action}" data-task-target="${m.targetId || ''}">Học →</button>` : '';
-        const auto = x.item.auto ? `<span class="auto-done">✓ tự động (đã giải ${m.problemId})</span>` : '';
+        const auto = x.item.auto ? `<span class="auto-done">✓ xong</span>` : '';
         return `
           <div class="task-row ${x.item.done ? 'done' : ''}">
             <label class="task-main">
               <input type="checkbox" data-mod-id="${m.id}" ${x.item.done ? 'checked' : ''} ${x.item.auto ? 'disabled' : ''}/>
               <span class="task-title">${esc(m.title)}${part}</span>
             </label>
-            <span class="task-side">${refChips}${ch}<span class="badge badge-tension">⏱ ${R().fmtMins(x.mins)}</span>${auto}${go}</span>
+            <span class="task-side">${refChips}<span class="task-mins">${R().fmtMins(x.mins)}</span>${auto}${go}</span>
           </div>`;
       }).join('');
       return `
         <details class="pace-day ${allDone ? 'done' : ''} ${isNext ? 'next' : ''}" ${open ? 'open' : ''}>
           <summary>
             <span class="pace-day-name">${allDone ? '✅' : isNext ? '▶' : '○'} ${unit} ${i + 1}</span>
-            <span class="pace-day-time">${R().fmtMins(d.total)} học · ≈ ${R().fmtMins(d.total * R().BREAK_FACTOR)} ngồi bàn</span>
-            ${isNext ? '<span class="badge badge-weld">Học tiếp</span>' : ''}
+            <span class="pace-day-time">${doneCnt}/${d.pieces.length} mục · ${R().fmtMins(d.total)} học</span>
+            ${isNext ? '<span class="badge badge-weld">Đang học</span>' : ''}
           </summary>
           ${rows}
         </details>`;
@@ -228,20 +229,19 @@
     return `
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title">🗓 Lộ trình của bạn: ${pace.icon} ${esc(pace.label)}</h3>
+          <h3 class="card-title"><span class="step-num">2</span> Lịch học của bạn — ${pace.icon} ${esc(pace.label)}</h3>
           <span class="badge badge-pass">${p.pct}% hoàn thành</span>
         </div>
         <div class="pace-progress"><span style="width:${p.pct}%"></span></div>
         ${status}
-        <p class="pace-hint" style="margin:8px 0 12px;">
-          "${unit}" là buổi bạn thực sự ngồi học, không gắn với ngày lịch — bận một hôm thì hôm sau học tiếp ${unit.toLowerCase()} kế tiếp.
-          Đổi tốc độ không mất tiến độ: các mục đã xong được giữ nguyên. Mục bài tập tự đánh dấu khi bạn giải trọn bài đó.
-        </p>
-        ${days}
-        <div class="pace-reset">
-          <button type="button" class="btn btn-sm" data-reset-roadmap>↺ Làm lại lộ trình</button>
-          <button type="button" class="btn btn-sm btn-danger-ghost" data-reset-all>🗑 Xóa toàn bộ dữ liệu</button>
-        </div>
+        <div class="pace-days-list">${days}</div>
+        <details class="clean-reset-drawer">
+          <summary>↺ Tùy chọn đặt lại tiến độ</summary>
+          <div class="pace-reset">
+            <button type="button" class="btn btn-sm" data-reset-roadmap>↺ Làm lại lộ trình</button>
+            <button type="button" class="btn btn-sm btn-danger-ghost" data-reset-all>🗑 Xóa toàn bộ dữ liệu</button>
+          </div>
+        </details>
       </div>`;
   }
 

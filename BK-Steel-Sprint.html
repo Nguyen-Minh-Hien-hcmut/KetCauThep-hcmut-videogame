@@ -2447,6 +2447,298 @@ body.exam-locked #pixel-mobs-track {
   color: var(--accent-primary);
 }
 
+/* ==========================================================================
+   CALM ACTION-FIRST UX — ZERO-ANXIETY STUDY FLOW & PROGRESSIVE DISCLOSURE
+   ========================================================================== */
+.welcome-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 9px 16px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 3.5px solid var(--accent-primary);
+}
+.welcome-strip-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--accent-primary);
+}
+.welcome-strip-sub {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+body.focus-mode .welcome-strip,
+body.exam-locked .welcome-strip {
+  display: none !important;
+}
+
+/* Tier 1: Action-First Next-Step Hero */
+.start-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.85fr);
+  gap: 20px;
+  align-items: center;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+}
+.start-hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.start-next-box {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent-primary);
+}
+.start-next-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: 5px;
+}
+.start-next-title {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.start-next-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+.start-next-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.start-hero-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.start-clock-lbl {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+.start-clock-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Numbered Step Badge */
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  color: var(--accent-primary-ink);
+  font-size: 12px;
+  font-weight: 800;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* Airy 3-Card Pace Selector */
+.pace-card {
+  padding: 28px 16px 15px;
+  gap: 8px;
+}
+.pace-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pace-card-kpi {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+.pace-kpi-score {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+.pace-flag.cur {
+  background: var(--accent-primary);
+  color: var(--accent-primary-ink);
+  border: 1px solid var(--accent-primary);
+}
+
+/* Clean Progressive Disclosure Drawers */
+.clean-disclosure {
+  margin-top: 8px;
+  border-top: 1px dashed var(--border-subtle);
+  padding-top: 10px;
+}
+.clean-disclosure > summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 2px;
+}
+.clean-disclosure > summary:hover {
+  color: var(--accent-primary);
+}
+.clean-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.clean-disclosure-body {
+  margin-top: 12px;
+}
+.clean-reset-drawer {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-subtle);
+}
+.clean-reset-drawer > summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-secondary);
+  list-style: none;
+}
+.clean-reset-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+.clean-reset-drawer .pace-reset {
+  margin-top: 8px;
+  padding-top: 0;
+  border-top: none;
+  justify-content: flex-start;
+}
+
+/* Calm Schedule Rows */
+.pace-days-list {
+  margin-top: 10px;
+}
+.task-mins {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.paper-ref-chip--quiet {
+  padding: 2px 7px;
+  font-size: 11px;
+  opacity: 0.82;
+}
+.paper-ref-chip--quiet:hover {
+  opacity: 1;
+}
+
+/* Step 2 Workspace Grid (Schedule + Sticky Pomodoro) */
+.roadmap-work-grid {
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.85fr);
+  align-items: start;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.roadmap-side-col {
+  position: sticky;
+  top: calc(var(--header-h) + 16px);
+}
+
+/* Tier 3: Progressive Disclosure Secondary Hub */
+.explore-hub {
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+.explore-hub-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+.explore-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.explore-tab-btn {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.explore-tab-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+.explore-tab-btn.active {
+  background: var(--accent-primary);
+  color: var(--accent-primary-ink);
+  border-color: transparent;
+}
+.explore-panel {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+.explore-panel[hidden] {
+  display: none;
+}
+.explore-panel .ach-wrap {
+  margin-bottom: 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .start-hero,
+  .roadmap-work-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .start-hero-clock {
+    align-items: flex-start;
+  }
+  .roadmap-side-col {
+    position: static;
+  }
+}
+
 </style>
   <style>/* === css/print.css === */
 /* ==========================================================================
@@ -4102,13 +4394,10 @@ body.standalone-print-16 .studio16-zoom-wrap {
 
     <!-- Main Workspace -->
     <main class="app-main">
-      <!-- Welcome title: centred card, RGB running border, per-theme title colours (css/components.css .welcome-hero) -->
-      <div class="welcome-frame no-print">
-        <div class="welcome-hero" role="banner" aria-label="Lời chào">
-          <div class="welcome-kicker">CHÀO MỪNG BẠN ĐẾN VỚI THẾ GIỚI ẢO HCMUT</div>
-          <h2 class="welcome-title">⚙ TRẠM KẾT CẤU THÉP ⚙</h2>
-          <div class="welcome-tag">NẠP KIẾN THỨC · HẠ GỤC BÀI TỰ LUẬN · ĐỨNG VỮNG NHƯ CỘT THÉP NGÀY 23/12!</div>
-        </div>
+      <!-- Compact Calm Greeting Ribbon -->
+      <div class="welcome-strip no-print" role="banner" aria-label="Lời chào">
+        <span class="welcome-strip-title">⚙ TRẠM KẾT CẤU THÉP CI2133</span>
+        <span class="welcome-strip-sub">Chọn 1 bước — bắt đầu ngay · Chuẩn TCVN 5575:2012 · Mục tiêu 23/12</span>
       </div>
       <!-- View 1: Roadmap 16 Days, Countdown 23/12, Syllabus, Heatmap, Pomodoro, Badges -->
       <section id="view-roadmap" class="view-section active">
@@ -8313,24 +8602,23 @@ window.BK_DATA = {
       const p = r.pace;
       const sel = p.id === cur.id;
       const rec = p.id === cmp.recommended;
-      const dur = p.night
-        ? `1 đêm · ${r.sessions} chặng`
-        : `≈ ${r.days} ngày học`;
+      const score = p.expectedScore ? (p.expectedScore[st.startLevel] || p.expectedScore.mid || '') : '';
       return `
         <button type="button" class="pace-card ${sel ? 'active' : ''} ${r.fits ? '' : 'nofit'}" data-pace="${p.id}" aria-pressed="${sel}">
           <span class="pace-flags">
-            ${rec ? '<span class="pace-flag rec">Gợi ý cho bạn</span>' : ''}
+            ${sel ? '<span class="pace-flag cur">Đang chọn</span>' : rec ? '<span class="pace-flag rec">Gợi ý</span>' : ''}
             ${!r.fits ? '<span class="pace-flag warn">Không kịp</span>' : ''}
           </span>
-          <span class="pace-icon">${p.icon}</span>
-          <span class="pace-name">${esc(p.label)}</span>
-          <span class="pace-tag">${esc(p.tagline)}</span>
-          <span class="pace-stats">
-            <span><b>${R().fmtMins(r.totalMins)}</b> học</span>
-            <span><b>${dur}</b></span>
+          <span class="pace-card-top">
+            <span class="pace-icon">${p.icon}</span>
+            <span class="pace-name">${esc(p.label)}</span>
+          </span>
+          <span class="pace-card-kpi">
+            <span><b>${r.days} ngày</b> · ${R().fmtMins(r.totalMins)}</span>
+            ${score ? `<span class="pace-kpi-score">Mục tiêu ${esc(score)} đ</span>` : ''}
           </span>
           <span class="pace-meter" title="Mức bao phủ nội dung thi"><span style="width:${p.coverage}%"></span></span>
-          <span class="pace-meta">Bao phủ ${p.coverage}% · Độ sâu <span class="pace-stars">${stars(p.depth)}</span></span>
+          <span class="pace-meta">Bao phủ ${p.coverage}% đề thi · ${p.exams} đề thi thử · ${(p.paperSheets || []).length} tờ A4</span>
         </button>`;
     }).join('');
 
@@ -8349,73 +8637,75 @@ window.BK_DATA = {
       return `<tr><td class="mod-cell">${esc(m.title)}${m.fixed ? ' <span class="badge">giờ thi thật</span>' : ''}</td>${cells}</tr>`;
     }).join('');
 
+    const curLevelLabel = START_SHORT[st.startLevel] || 'Nắm sơ bộ';
+
     return `
       <div class="card pace-wrap">
         <div class="card-header">
-          <h3 class="card-title">🧭 Chọn tốc độ học phù hợp với bạn</h3>
-          <span class="badge badge-weld">⏳ Còn ${daysLeft} ngày tới kỳ thi 23/12</span>
-        </div>
-        <p class="pace-intro">
-          Không có lịch ngày cứng: bắt đầu hôm nào cũng được. Chọn tốc độ, khai báo điểm xuất phát và thời gian bạn có mỗi ngày —
-          web sẽ tự xếp các mục học thành <strong>"Ngày học 1, 2, 3…"</strong> và ước tính tổng số giờ, số ngày cần thiết.
-        </p>
-
-        <div class="pace-advisor">
-          <div class="pace-field">
-            <div class="pace-label">1. Điểm xuất phát của bạn</div>
-            <div class="seg">${levels}</div>
-          </div>
-          <div class="pace-field">
-            <div class="pace-label">2. Thời gian bạn có mỗi ngày (tối thiểu 8 giờ): <strong id="pace-hours-lbl">${R().fmtMins(sliderMins)}</strong>
-              ${st.dailyMinsOverride ? '<button type="button" class="link-btn" data-reset-hours>↺ về mặc định 8 giờ/ngày</button>' : ''}
-            </div>
-            <input type="range" id="pace-hours" min="${minDaily}" max="${maxSlider}" step="30" value="${sliderMins}" aria-label="Số phút học mỗi ngày (tối thiểu 8 giờ)"/>
-            <div class="pace-hint">Yêu cầu tối thiểu 8 giờ ròng/ngày (tối đa 12 giờ/ngày). Kéo để xem lại phân bổ số ngày học.</div>
-          </div>
-          <div class="pace-rec">
-            <div class="pace-label">3. Gợi ý</div>
-            <div><span class="pace-rec-name">${recRow.pace.icon} ${esc(recRow.pace.label)}</span></div>
-            <div class="pace-hint">${recText}</div>
-          </div>
+          <h3 class="card-title"><span class="step-num">1</span> Chọn lộ trình phù hợp (≥ 8 giờ/ngày)</h3>
+          <span class="badge">Trình độ: ${esc(curLevelLabel)} · ${R().fmtMins(sliderMins)}/ngày</span>
         </div>
 
         <div class="pace-grid">${cards}</div>
 
-        <div class="pace-detail">
-          <div class="pace-detail-head">
-            <span class="pace-icon">${cur.icon}</span>
-            <div>
-              <strong>${esc(cur.label)}</strong> — ${esc(cur.tagline)}
-              ${st.pace ? '' : '<span class="badge badge-pass">Đang theo gợi ý tự động — bấm một thẻ để tự chọn</span>'}<br>
-              <span class="pace-hint"><b>Phù hợp:</b> ${esc(cur.fitFor)}</span><br>
-              <span class="pace-hint"><b>Cách học:</b> ${esc(cur.method)}</span>
+        <details class="clean-disclosure">
+          <summary>⚙️ Tùy chỉnh trình độ, số giờ/ngày & xem chi tiết gói đang chọn</summary>
+          <div class="clean-disclosure-body">
+            <div class="pace-advisor">
+              <div class="pace-field">
+                <div class="pace-label">1. Điểm xuất phát của bạn</div>
+                <div class="seg">${levels}</div>
+              </div>
+              <div class="pace-field">
+                <div class="pace-label">2. Thời gian bạn có mỗi ngày (tối thiểu 8 giờ): <strong id="pace-hours-lbl">${R().fmtMins(sliderMins)}</strong>
+                  ${st.dailyMinsOverride ? '<button type="button" class="link-btn" data-reset-hours>↺ về mặc định 8 giờ/ngày</button>' : ''}
+                </div>
+                <input type="range" id="pace-hours" min="${minDaily}" max="${maxSlider}" step="30" value="${sliderMins}" aria-label="Số phút học mỗi ngày (tối thiểu 8 giờ)"/>
+                <div class="pace-hint">Yêu cầu tối thiểu 8 giờ ròng/ngày (tối đa 12 giờ/ngày).</div>
+              </div>
+              <div class="pace-rec">
+                <div class="pace-label">3. Gợi ý tự động</div>
+                <div><span class="pace-rec-name">${recRow.pace.icon} ${esc(recRow.pace.label)}</span></div>
+                <div class="pace-hint">${recText}</div>
+              </div>
             </div>
-          </div>
-          <div class="grid-2 pace-proscons">
-            <div class="pros"><div class="pace-label">✅ Ưu điểm</div><ul>${cur.pros.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-            <div class="cons"><div class="pace-label">⚠️ Nhược điểm</div><ul>${cur.cons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-          </div>
-          ${scorePills}
-          <div class="pace-facts">
-            <span>📚 Tổng học: <b>${R().fmtMins(curPlan.totalMins)}</b></span>
-            <span>🪑 Ngồi bàn (gồm nghỉ Pomodoro): <b>≈ ${R().fmtMins(curPlan.wallMins)}</b></span>
-            <span>📅 ${cur.night ? `<b>1 đêm</b> · ${curPlan.days.length} chặng` : `<b>${curPlan.days.length} ${esc((cur.unit || 'ngày học').toLowerCase())}</b> × ${hoursLabel(curPlan.budget)}`}</span>
-            <span>📝 Thi thử: <b>${cur.exams} đề</b></span>
-          </div>
-        </div>
 
-        <details class="pace-compare">
-          <summary>📊 Bảng so sánh thời lượng từng mục giữa ${order.length} tốc độ (đã tính theo điểm xuất phát của bạn)</summary>
-          <div class="table-wrap">
-            <table class="eng-table">
-              <thead><tr><th>Mục học</th>${plans.map((p) => `<th>${p.pace.icon} ${esc(p.pace.label)}</th>`).join('')}</tr></thead>
-              <tbody>
-                ${matrix}
-                <tr class="sum"><td>Tổng thời gian học</td>${plans.map((p) => `<td>${R().fmtMins(p.totalMins)}</td>`).join('')}</tr>
-                <tr class="sum"><td>Ngồi bàn (× ${R().BREAK_FACTOR} nghỉ Pomodoro)</td>${plans.map((p) => `<td>≈ ${R().fmtMins(p.wallMins)}</td>`).join('')}</tr>
-                <tr class="sum"><td>Số ngày học (theo giờ/ngày hiện tại)</td>${plans.map((p) => `<td>${p.pace.night ? `1 đêm (${p.days.length} chặng)` : `${p.days.length} ngày × ${R().fmtMins(p.budget)}`}</td>`).join('')}</tr>
-              </tbody>
-            </table>
+            <div class="pace-detail">
+              <div class="pace-detail-head">
+                <span class="pace-icon">${cur.icon}</span>
+                <div>
+                  <strong>${esc(cur.label)}</strong> — ${esc(cur.tagline)}<br>
+                  <span class="pace-hint"><b>Phù hợp:</b> ${esc(cur.fitFor)}</span><br>
+                  <span class="pace-hint"><b>Cách học:</b> ${esc(cur.method)}</span>
+                </div>
+              </div>
+              <div class="grid-2 pace-proscons">
+                <div class="pros"><div class="pace-label">✅ Ưu điểm</div><ul>${cur.pros.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+                <div class="cons"><div class="pace-label">⚠️ Lưu ý</div><ul>${cur.cons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+              </div>
+              ${scorePills}
+              <div class="pace-facts">
+                <span>📚 Tổng học: <b>${R().fmtMins(curPlan.totalMins)}</b></span>
+                <span>🪑 Ngồi bàn (gồm nghỉ Pomodoro): <b>≈ ${R().fmtMins(curPlan.wallMins)}</b></span>
+                <span>📅 <b>${curPlan.days.length} ngày học</b> × ${hoursLabel(curPlan.budget)}</span>
+                <span>📝 Thi thử: <b>${cur.exams} đề</b></span>
+              </div>
+            </div>
+
+            <details class="pace-compare">
+              <summary>📊 Bảng so sánh thời lượng từng mục giữa ${order.length} lộ trình</summary>
+              <div class="table-wrap">
+                <table class="eng-table">
+                  <thead><tr><th>Mục học</th>${plans.map((p) => `<th>${p.pace.icon} ${esc(p.pace.label)}</th>`).join('')}</tr></thead>
+                  <tbody>
+                    ${matrix}
+                    <tr class="sum"><td>Tổng thời gian học</td>${plans.map((p) => `<td>${R().fmtMins(p.totalMins)}</td>`).join('')}</tr>
+                    <tr class="sum"><td>Ngồi bàn (× ${R().BREAK_FACTOR} nghỉ Pomodoro)</td>${plans.map((p) => `<td>≈ ${R().fmtMins(p.wallMins)}</td>`).join('')}</tr>
+                    <tr class="sum"><td>Số ngày học</td>${plans.map((p) => `<td>${p.days.length} ngày × ${R().fmtMins(p.budget)}</td>`).join('')}</tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
           </div>
         </details>
       </div>`;
@@ -8446,33 +8736,33 @@ window.BK_DATA = {
     const days = p.days.map((d, i) => {
       const allDone = d.pieces.every((x) => x.item.done);
       const isNext = i === p.nextDayIdx;
-      const open = isNext || (i > p.nextDayIdx && i <= p.nextDayIdx + 1);
+      const open = isNext || (p.nextDayIdx < 0 && i === 0);
+      const doneCnt = d.pieces.filter((x) => x.item.done).length;
       const rows = d.pieces.map((x) => {
         const m = x.item.mod;
         const part = x.parts > 1 ? ` <span class="badge">phần ${x.part}/${x.parts}</span>` : '';
-        const ch = (m.chapters || []).length ? `<span class="badge">Ch.${m.chapters.join(',')}</span>` : '';
-        const refs = Array.isArray(m.paperRefs) ? m.paperRefs.slice(0, 2) : [];
+        const refs = Array.isArray(m.paperRefs) ? m.paperRefs.slice(0, 1) : [];
         const refChips = refs.map((ref) => {
           const label = String(ref).split('#')[0];
-          return `<button type="button" class="paper-ref-chip" data-tier="${sheetTier(ref)}" data-paper-ref="${esc(ref)}" title="Mở tờ ${esc(label)} trong Print Studio 16 tờ">📄 ${esc(label)}</button>`;
+          return `<button type="button" class="paper-ref-chip paper-ref-chip--quiet" data-tier="${sheetTier(ref)}" data-paper-ref="${esc(ref)}" title="Mở tờ ${esc(label)} trong Print Studio 16 tờ">📄 ${esc(label)}</button>`;
         }).join('');
         const go = m.action ? `<button class="btn btn-sm" data-task-go="${m.action}" data-task-target="${m.targetId || ''}">Học →</button>` : '';
-        const auto = x.item.auto ? `<span class="auto-done">✓ tự động (đã giải ${m.problemId})</span>` : '';
+        const auto = x.item.auto ? `<span class="auto-done">✓ xong</span>` : '';
         return `
           <div class="task-row ${x.item.done ? 'done' : ''}">
             <label class="task-main">
               <input type="checkbox" data-mod-id="${m.id}" ${x.item.done ? 'checked' : ''} ${x.item.auto ? 'disabled' : ''}/>
               <span class="task-title">${esc(m.title)}${part}</span>
             </label>
-            <span class="task-side">${refChips}${ch}<span class="badge badge-tension">⏱ ${R().fmtMins(x.mins)}</span>${auto}${go}</span>
+            <span class="task-side">${refChips}<span class="task-mins">${R().fmtMins(x.mins)}</span>${auto}${go}</span>
           </div>`;
       }).join('');
       return `
         <details class="pace-day ${allDone ? 'done' : ''} ${isNext ? 'next' : ''}" ${open ? 'open' : ''}>
           <summary>
             <span class="pace-day-name">${allDone ? '✅' : isNext ? '▶' : '○'} ${unit} ${i + 1}</span>
-            <span class="pace-day-time">${R().fmtMins(d.total)} học · ≈ ${R().fmtMins(d.total * R().BREAK_FACTOR)} ngồi bàn</span>
-            ${isNext ? '<span class="badge badge-weld">Học tiếp</span>' : ''}
+            <span class="pace-day-time">${doneCnt}/${d.pieces.length} mục · ${R().fmtMins(d.total)} học</span>
+            ${isNext ? '<span class="badge badge-weld">Đang học</span>' : ''}
           </summary>
           ${rows}
         </details>`;
@@ -8481,20 +8771,19 @@ window.BK_DATA = {
     return `
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title">🗓 Lộ trình của bạn: ${pace.icon} ${esc(pace.label)}</h3>
+          <h3 class="card-title"><span class="step-num">2</span> Lịch học của bạn — ${pace.icon} ${esc(pace.label)}</h3>
           <span class="badge badge-pass">${p.pct}% hoàn thành</span>
         </div>
         <div class="pace-progress"><span style="width:${p.pct}%"></span></div>
         ${status}
-        <p class="pace-hint" style="margin:8px 0 12px;">
-          "${unit}" là buổi bạn thực sự ngồi học, không gắn với ngày lịch — bận một hôm thì hôm sau học tiếp ${unit.toLowerCase()} kế tiếp.
-          Đổi tốc độ không mất tiến độ: các mục đã xong được giữ nguyên. Mục bài tập tự đánh dấu khi bạn giải trọn bài đó.
-        </p>
-        ${days}
-        <div class="pace-reset">
-          <button type="button" class="btn btn-sm" data-reset-roadmap>↺ Làm lại lộ trình</button>
-          <button type="button" class="btn btn-sm btn-danger-ghost" data-reset-all>🗑 Xóa toàn bộ dữ liệu</button>
-        </div>
+        <div class="pace-days-list">${days}</div>
+        <details class="clean-reset-drawer">
+          <summary>↺ Tùy chọn đặt lại tiến độ</summary>
+          <div class="pace-reset">
+            <button type="button" class="btn btn-sm" data-reset-roadmap>↺ Làm lại lộ trình</button>
+            <button type="button" class="btn btn-sm btn-danger-ghost" data-reset-all>🗑 Xóa toàn bộ dữ liệu</button>
+          </div>
+        </details>
       </div>`;
   }
 
@@ -15733,111 +16022,149 @@ window.BK_DATA = {
       `;
     }).join('');
 
+    const curPlan = window.BK_ROADMAP.plan(st);
+    const nextItem = curPlan.items.find((it) => !it.done) || null;
+    const nextMod = nextItem ? nextItem.mod : null;
+    const nextAction = nextMod ? (nextMod.action || 'roadmap-scroll') : 'exam';
+    const nextTarget = nextMod ? (nextMod.targetId || '') : 'exam-90';
+    const nextSheetRef = nextMod && Array.isArray(nextMod.paperRefs) && nextMod.paperRefs[0] ? nextMod.paperRefs[0] : '';
+    const nextSheetLabel = nextSheetRef ? String(nextSheetRef).split('#')[0] : '';
+    const activeExplore = st.roadmapExploreTab || '';
+
+    const nextBoxHtml = nextMod
+      ? `
+        <div class="start-next-box">
+          <div class="start-next-kicker">BƯỚC TIẾP THEO NGAY LÚC NÀY · ${curPlan.pace.icon} ${curPlan.pace.label}</div>
+          <div class="start-next-title">${nextMod.title}</div>
+          <div class="start-next-meta">
+            <span>⏱ ${window.BK_ROADMAP.fmtMins(nextItem.mins)}</span>
+            ${nextSheetLabel ? `<button type="button" class="paper-ref-chip" data-paper-ref="${nextSheetRef}" title="Mở tờ ${nextSheetLabel}">📄 Tờ ${nextSheetLabel}</button>` : ''}
+          </div>
+          <div class="start-next-actions">
+            <button type="button" class="btn btn-primary" id="hero-start-next" data-next-action="${nextAction}" data-next-target="${nextTarget}" data-next-mod="${nextMod.id}">
+              ▶ Bắt đầu bước này ngay
+            </button>
+            <button type="button" class="btn btn-sm" id="hero-go-a4">🖨 Bộ 16 tờ A4</button>
+            <button type="button" class="btn btn-sm" id="hero-go-docs">📚 Tài liệu gốc</button>
+          </div>
+        </div>`
+      : `
+        <div class="start-next-box">
+          <div class="start-next-kicker">🎉 ĐÃ HOÀN THÀNH TOÀN BỘ LỘ TRÌNH</div>
+          <div class="start-next-title">Sẵn sàng vào Phòng thi 90' & rà lại Bộ 16 tờ A4</div>
+          <div class="start-next-actions">
+            <button type="button" class="btn btn-primary" id="hero-go-exam">⏱ Vào Phòng thi ngay</button>
+            <button type="button" class="btn btn-sm" id="hero-go-a4">🖨 Bộ 16 tờ A4</button>
+          </div>
+        </div>`;
+
     root.innerHTML = `
-      <!-- Hero Countdown 23/12 -->
-      <div class="card sprint-hero">
-        <div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-            <span class="badge badge-tension">HCMUT · CI2133 · Kết cấu thép</span>
-            <span class="badge badge-weld">🔥 Chuỗi học: ${st.streak.count} ngày</span>
-            <span class="badge badge-pass">✓ ${totalSolvedProblems}/9 bài · ${totalCheckpoints} Checkpoint</span>
+      <!-- Tier 1: Calm Action-First Hero + Compact Countdown -->
+      <div class="card start-hero">
+        <div class="start-hero-main">
+          <div class="start-hero-pills">
+            <span class="badge badge-tension">CI2133 · TCVN 5575:2012</span>
+            <span class="badge badge-pass">✓ ${totalSolvedProblems}/9 bài · ${curPlan.pct}% lộ trình</span>
+            <span class="badge badge-weld">🔥 ${st.streak.count} ngày</span>
             <span class="badge badge-danger" id="exam-day-banner" style="display:none;">🎯 HÔM NAY LÀ NGÀY THI 23/12 — BÌNH TĨNH CHIẾN THẮNG!</span>
           </div>
-          <h2 style="margin:0 0 6px; font-size:21px; line-height:1.25;">Đếm ngược Kỳ thi Tự luận Mở tài liệu — 23/12</h2>
-          <p style="margin:0; font-size:13.5px; color:var(--text-secondary);">
-            Lộ trình linh hoạt theo tốc độ học của bạn (🐢 → 🌙) · Chuẩn Đề cương 7 Chương CI2133 · Chống bẫy đơn vị 10ⁿ · Cầu nối TCVN 5575:2012 ⇄ Sách cũ Trần Thị Thôn.
-          </p>
+          ${nextBoxHtml}
         </div>
-        <div>
+        <div class="start-hero-clock">
+          <div class="start-clock-lbl">Đếm ngược kỳ thi mở tài liệu · 23/12</div>
           <div class="countdown-grid">
             <div class="cd-box"><span class="cd-num" id="cd-days">00</span><span class="cd-lbl">Ngày</span></div>
             <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><span class="cd-lbl">Giờ</span></div>
             <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><span class="cd-lbl">Phút</span></div>
             <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><span class="cd-lbl">Giây</span></div>
           </div>
-          <div style="display:flex; gap:8px; margin-top:10px; justify-content:flex-end; flex-wrap:wrap;">
-            <button class="btn btn-primary btn-sm" id="hero-go-practice">Luyện Tự luận ngay →</button>
-            <button class="btn btn-sm" id="hero-go-docs">📚 Tài liệu & Sách</button>
-            <button class="btn btn-sm" id="hero-go-exam">Vào Phòng thi 60'</button>
+          <div class="start-clock-links">
+            <button type="button" class="link-btn" id="hero-go-practice">Tự luận 9 bài</button>
+            <span>·</span>
+            <button type="button" class="link-btn" id="hero-go-exam">Phòng thi 60'/90'</button>
           </div>
         </div>
       </div>
 
-      <!-- Pace chooser (no fixed calendar dates) -->
+      <!-- Step 1: Clean 3-Card Pace Selector (min 8h/day) -->
       ${RV.paceChooserHtml(st)}
 
-      <!-- Personal schedule + Pomodoro + Skill tree -->
-      <div class="grid-2" style="align-items:start; margin-bottom:18px;">
+      <!-- Step 2: Focused Schedule + Calm Pomodoro Companion -->
+      <div class="grid-2 roadmap-work-grid" id="roadmap-step2">
         ${RV.scheduleHtml(st)}
-        <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="roadmap-side-col">
           <div class="card" id="pomodoro-widget"></div>
-          <div class="card">
-            <div class="card-header">
-              <h3 class="card-title">🌳 Cây Kỹ năng Kỹ sư Kết cấu</h3>
-              <span class="badge badge-pass">${greenCount}/${heatValues.length} chủ đề Xanh</span>
-            </div>
-            <div class="svg-stage">
-              <svg viewBox="0 0 340 225" style="max-height:220px;">
-                ${treeLines}
-                ${treeNodes}
-              </svg>
-            </div>
+        </div>
+      </div>
+
+      <!-- Tier 3: Progressive Disclosure Hub (Secondary Tools — Open Only When Needed) -->
+      <div class="card explore-hub">
+        <div class="explore-hub-head">
+          <div>
+            <h3 class="card-title">🧭 Góc theo dõi & Đề cương (mở khi cần)</h3>
+            <p class="pace-hint" style="margin:2px 0 0;">Ẩn gọn mặc định để bạn tập trung vào bước học trước mắt — bấm chọn từng mục để xem chi tiết.</p>
+          </div>
+          <div class="explore-tabs" role="tablist" aria-label="Công cụ theo dõi bổ sung">
+            <button type="button" class="explore-tab-btn ${activeExplore === 'heatmap' ? 'active' : ''}" data-explore-tab="heatmap">🌡 Bản đồ năng lực (${greenCount}/${heatValues.length})</button>
+            <button type="button" class="explore-tab-btn ${activeExplore === 'syllabus' ? 'active' : ''}" data-explore-tab="syllabus">📚 Đề cương 7 Chương</button>
+            <button type="button" class="explore-tab-btn ${activeExplore === 'tree' ? 'active' : ''}" data-explore-tab="tree">🌳 Cây kỹ năng</button>
+            <button type="button" class="explore-tab-btn ${activeExplore === 'ach' ? 'active' : ''}" data-explore-tab="ach">🏅 Thành tích (${(st.unlockedBadges || []).length})</button>
           </div>
         </div>
-      </div>
 
-      <!-- Achievements -->
-      ${RV.achievementsHtml(st)}
-
-      <!-- 7-Chapter Official Syllabus Strip -->
-      <div class="card" style="margin-bottom:18px;">
-        <div class="card-header">
-          <h3 class="card-title">📚 Trục 7 Chương Chuẩn Đề cương Học phần CI2133</h3>
-          <span class="badge">BTL 20% · GK 20% (50') · CK 60% (90' / 60')</span>
-        </div>
-        <div class="table-wrap">
-          <table class="eng-table">
-            <thead>
-              <tr><th>Chương</th><th>Tên chương (ĐCMH CI2133)</th><th>Buổi</th><th>Trọng tâm thi</th><th>Ánh xạ tài liệu gốc (đã chuẩn hóa lệch số)</th></tr>
-            </thead>
-            <tbody>
-              ${rm.syllabusChapters.map((ch) => `
-                <tr>
-                  <td><span class="badge">Ch.${ch.chapter}</span></td>
-                  <td style="white-space:normal; min-width:210px;"><strong>${ch.title}</strong><br><span style="font-size:11.5px; color:var(--text-secondary);">${ch.summary}</span></td>
-                  <td>${ch.sessions}</td>
-                  <td><span class="badge ${ch.chapter >= 4 ? 'badge-weld' : ''}">${ch.weight}</span></td>
-                  <td style="font-size:12px; color:var(--text-secondary);">${ch.sourceMap}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Topic Readiness Heatmap -->
-      <div class="card" style="margin-bottom:18px;">
-        <div class="card-header">
-          <h3 class="card-title">🌡 Bản đồ Nhiệt Năng lực (Topic Readiness Heatmap)</h3>
-          <span style="font-size:12px; color:var(--text-secondary);">Click vào ô để đổi trạng thái Đỏ → Vàng → Xanh (tự lên Xanh khi giải xong bài)</span>
-        </div>
-        <div class="heatmap-grid">
-          ${rm.heatmapTopics.map((ht) => {
-            const status = st.heatmap[ht.id] || ht.defaultStatus;
-            const statusText = status === 'green' ? 'Vững (Xanh)' : status === 'yellow' ? 'Cần ôn (Vàng)' : 'Nguy hiểm (Đỏ)';
-            return `
-              <div class="heat-cell" data-status="${status}" data-heat-id="${ht.id}">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span class="badge">${ht.pillar}</span>
-                  <span style="font-size:11.5px; font-weight:700; display:inline-flex; align-items:center; gap:5px;">
-                    <span class="heat-dot"></span> ${statusText}
-                  </span>
+        <div class="explore-panel" ${activeExplore === 'heatmap' ? '' : 'hidden'}>
+          <div class="heatmap-grid">
+            ${rm.heatmapTopics.map((ht) => {
+              const status = st.heatmap[ht.id] || ht.defaultStatus;
+              const statusText = status === 'green' ? 'Vững (Xanh)' : status === 'yellow' ? 'Cần ôn (Vàng)' : 'Nguy hiểm (Đỏ)';
+              return `
+                <div class="heat-cell" data-status="${status}" data-heat-id="${ht.id}">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="badge">${ht.pillar}</span>
+                    <span style="font-size:11.5px; font-weight:700; display:inline-flex; align-items:center; gap:5px;">
+                      <span class="heat-dot"></span> ${statusText}
+                    </span>
+                  </div>
+                  <strong style="font-size:13.5px;">${ht.title}</strong>
+                  <button class="btn btn-sm" data-jump-prob="${ht.problemId}" style="margin-top:auto;">Mở bài luyện ${ht.problemId} →</button>
                 </div>
-                <strong style="font-size:13.5px;">${ht.title}</strong>
-                <button class="btn btn-sm" data-jump-prob="${ht.problemId}" style="margin-top:auto;">Mở bài luyện ${ht.problemId} →</button>
-              </div>
-            `;
-          }).join('')}
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="explore-panel" ${activeExplore === 'syllabus' ? '' : 'hidden'}>
+          <div class="table-wrap">
+            <table class="eng-table">
+              <thead>
+                <tr><th>Chương</th><th>Tên chương (ĐCMH CI2133)</th><th>Buổi</th><th>Trọng tâm thi</th><th>Ánh xạ tài liệu gốc</th></tr>
+              </thead>
+              <tbody>
+                ${rm.syllabusChapters.map((ch) => `
+                  <tr>
+                    <td><span class="badge">Ch.${ch.chapter}</span></td>
+                    <td style="white-space:normal; min-width:210px;"><strong>${ch.title}</strong><br><span style="font-size:11.5px; color:var(--text-secondary);">${ch.summary}</span></td>
+                    <td>${ch.sessions}</td>
+                    <td><span class="badge ${ch.chapter >= 4 ? 'badge-weld' : ''}">${ch.weight}</span></td>
+                    <td style="font-size:12px; color:var(--text-secondary);">${ch.sourceMap}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="explore-panel" ${activeExplore === 'tree' ? '' : 'hidden'}>
+          <div class="svg-stage">
+            <svg viewBox="0 0 340 225" style="max-height:240px;">
+              ${treeLines}
+              ${treeNodes}
+            </svg>
+          </div>
+        </div>
+
+        <div class="explore-panel" ${activeExplore === 'ach' ? '' : 'hidden'}>
+          ${RV.achievementsHtml(st)}
         </div>
       </div>
     `;
@@ -15845,9 +16172,43 @@ window.BK_DATA = {
     updateCountdown23Dec();
     window.renderPomodoro();
 
+    root.querySelector('#hero-start-next')?.addEventListener('click', (e) => {
+      if (window.BK_EXAM_LOCKED) {
+        window.showToast('🔒 Đang trong Phòng thi — hãy Nộp bài hoặc bấm "Thoát phòng thi" trước khi chuyển tab!');
+        return;
+      }
+      const btn = e.currentTarget;
+      const act = btn.getAttribute('data-next-action');
+      const tgt = btn.getAttribute('data-next-target');
+      const modId = btn.getAttribute('data-next-mod');
+      if (act === 'roadmap-scroll') {
+        if (modId) {
+          const map = { ...window.BK_STORE.get().completedTasks, ['mod-' + modId]: true };
+          window.BK_STORE.update({ completedTasks: map }, 'task');
+          window.showToast('✅ Đã xong bước khởi động! Bắt đầu ngay mục học tiếp theo.');
+        }
+        document.getElementById('roadmap-step2')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (act === 'practice' && tgt) {
+        window.BK_STORE.update({ activeProblemId: tgt, activeTab: 'practice' }, 'nav');
+      } else if (act === 'exam') {
+        switchTab('exam');
+      } else {
+        switchTab(act || 'practice');
+      }
+    });
+
+    root.querySelector('#hero-go-a4')?.addEventListener('click', () => switchTab('cheatsheet'));
     root.querySelector('#hero-go-practice')?.addEventListener('click', () => switchTab('practice'));
     root.querySelector('#hero-go-docs')?.addEventListener('click', () => switchTab('docs'));
     root.querySelector('#hero-go-exam')?.addEventListener('click', () => switchTab('exam'));
+
+    root.querySelectorAll('[data-explore-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tab = btn.getAttribute('data-explore-tab');
+        const cur = window.BK_STORE.get().roadmapExploreTab || '';
+        window.BK_STORE.update({ roadmapExploreTab: cur === tab ? '' : tab }, 'ui');
+      });
+    });
 
     RV.bind(root);
 
