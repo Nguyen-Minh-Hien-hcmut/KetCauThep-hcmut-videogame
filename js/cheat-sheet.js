@@ -1,8 +1,12 @@
 /* ==========================================================================
-   BK-STEEL SPRINT — OPEN-BOOK 1-PAGE A4 CHEAT SHEET BUILDER
+   BK-STEEL SPRINT — OPEN-BOOK CHEAT SHEET VIEW
+   Mode 1 (default): Bộ 16 Tờ A4 Chuẩn Thi (32 mặt Duplex) — Print Studio 16
+   Mode 2: Phao 1 Trang Tự Ghim (Legacy 1-Page Open-Book Builder)
    ========================================================================== */
 
 (function () {
+  let currentMode = 'studio16'; // 'studio16' | 'pinned1p'
+
   function renderCardContent(card) {
     if (card.type === 'table') {
       return `
@@ -40,16 +44,17 @@
     `;
   }
 
-  window.renderCheatSheetView = function () {
-    const root = document.getElementById('cheatsheet-root');
-    if (!root) return;
+  function renderLegacyPinnedBody(root) {
     const state = window.BK_STORE.get();
     const presets = window.BK_DATA?.cheatSheet?.presets || [];
     const pinnedPresets = presets.filter((p) => (state.pinnedIds || []).includes(p.id));
     const customCards = state.customPinnedCards || [];
     const allPinned = [...pinnedPresets, ...customCards];
 
-    root.innerHTML = `
+    const container = root.querySelector('#cs-legacy-mount');
+    if (!container) return;
+
+    container.innerHTML = `
       <div class="card no-print" style="margin-bottom:16px;">
         <div class="card-header">
           <div>
@@ -95,17 +100,18 @@
       }
     `;
 
-    root.querySelector('#btn-print-a4')?.addEventListener('click', () => {
+    container.querySelector('#btn-print-a4')?.addEventListener('click', () => {
+      document.body.classList.remove('print-mode-16');
       window.print();
     });
 
-    root.querySelectorAll('[data-toggle-preset]').forEach((btn) => {
+    container.querySelectorAll('[data-toggle-preset]').forEach((btn) => {
       btn.addEventListener('click', () => {
         window.BK_STORE.togglePinPreset(btn.getAttribute('data-toggle-preset'));
       });
     });
 
-    root.querySelectorAll('[data-unpin-id]').forEach((btn) => {
+    container.querySelectorAll('[data-unpin-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.getAttribute('data-unpin-id');
         if ((window.BK_STORE.get().pinnedIds || []).includes(id)) {
@@ -115,5 +121,61 @@
         }
       });
     });
+  }
+
+  window.setCheatSheetMode = function (mode) {
+    const next = mode === 'pinned1p' ? 'pinned1p' : 'studio16';
+    currentMode = next;
+    document.body.classList.toggle('print-mode-16', currentMode === 'studio16');
+    window.renderCheatSheetView();
+  };
+
+  window.renderCheatSheetView = function () {
+    const root = document.getElementById('cheatsheet-root');
+    if (!root) return;
+
+    document.body.classList.toggle('print-mode-16', currentMode === 'studio16');
+
+    const state = window.BK_STORE.get();
+    const pinnedCount = (state.pinnedIds || []).length + (state.customPinnedCards || []).length;
+
+    root.innerHTML = `
+      <div class="cs-mode-switcher no-print">
+        <div class="cs-mode-tabs" role="tablist" aria-label="Chế độ tài liệu in A4">
+          <button type="button" role="tab" aria-selected="${currentMode === 'studio16'}" class="cs-mode-btn ${currentMode === 'studio16' ? 'active' : ''}" data-cs-mode="studio16">
+            📖 Bộ 16 Tờ A4 Chuẩn Thi (32 mặt)
+          </button>
+          <button type="button" role="tab" aria-selected="${currentMode === 'pinned1p'}" class="cs-mode-btn ${currentMode === 'pinned1p' ? 'active' : ''}" data-cs-mode="pinned1p">
+            📌 Phao 1 Trang Tự Ghim (${pinnedCount})
+          </button>
+        </div>
+        <span style="font-size:12px; color:var(--text-secondary);">
+          ${currentMode === 'studio16'
+            ? 'In 2 mặt lật cạnh dài (Flip on Long Edge) · Lề gáy 18mm tự đảo gương'
+            : 'Chế độ tự ghim 1 trang A4 (lề 10mm)'}
+        </span>
+      </div>
+
+      ${currentMode === 'studio16'
+        ? '<div id="studio16-mount"></div>'
+        : '<div id="cs-legacy-mount"></div>'}
+    `;
+
+    root.querySelectorAll('[data-cs-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window.setCheatSheetMode(btn.getAttribute('data-cs-mode'));
+      });
+    });
+
+    if (currentMode === 'studio16') {
+      const mount = root.querySelector('#studio16-mount');
+      if (typeof window.renderPrintStudio16 === 'function') {
+        window.renderPrintStudio16(mount);
+      } else if (mount) {
+        mount.innerHTML = '<div class="card no-print">Đang tải module <code>js/print-studio-16.js</code>...</div>';
+      }
+    } else {
+      renderLegacyPinnedBody(root);
+    }
   };
 })();

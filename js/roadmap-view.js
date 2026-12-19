@@ -8,6 +8,18 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const R = () => window.BK_ROADMAP;
   const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
+  const START_SHORT = { weak: 'Mất gốc', mid: 'Nắm sơ bộ', good: 'Khá vững' };
+
+  function sheetTier(ref) {
+    const m = String(ref || '').match(/^T(\d{2})/);
+    const n = m ? Number(m[1]) : 1;
+    if (n === 1 || n === 2 || n === 16) return 1;
+    if (n >= 3 && n <= 6) return 2;
+    if (n === 7 || n === 8) return 3;
+    if (n === 9) return 4;
+    if (n >= 10 && n <= 13) return 5;
+    return 6;
+  }
 
   function hoursLabel(mins) {
     return R().fmtMins(mins) + '/ngày';
@@ -20,14 +32,28 @@
     const curPlan = R().plan(st);
     const cur = curPlan.pace;
     const sliderMins = st.dailyMinsOverride || cur.dailyMins;
+    const maxSlider = Math.max(480, cur.dailyMins || 480);
     const recRow = cmp.rows.find((r) => r.pace.id === cmp.recommended);
     const daysLeft = cmp.daysLeft;
+
+    const scorePills = cur.expectedScore
+      ? `<div class="sprint-score-pills" aria-label="Dải điểm dự kiến theo điểm xuất phát">
+          ${(data.startLevels || []).map((lv) => {
+            const range = cur.expectedScore[lv.id];
+            if (!range) return '';
+            const active = st.startLevel === lv.id;
+            return `<span class="sprint-score-pill ${active ? 'active' : ''}"${active ? ' style="border-color:var(--accent-primary); background:var(--accent-soft);"' : ''}>${active ? '🎯 ' : ''}${esc(START_SHORT[lv.id] || lv.label)}: <strong>${esc(range)} đ</strong></span>`;
+          }).join('')}
+        </div>`
+      : '';
 
     const recText = recRow.pace.night
       ? (daysLeft <= 1
         ? 'Chỉ còn rất ít thời gian — One Night là phương án cứu cánh. Ưu tiên khung lời giải + Phao A4 và ngủ đủ.'
         : 'Với số giờ mỗi ngày hiện tại, các tốc độ dài hơn đều không kịp — hãy tăng thời gian học mỗi ngày nếu có thể.')
-      : `Với ${hoursLabel(recRow.budget)}, lộ trình này cần khoảng <strong>${recRow.days} ngày học</strong> — còn dư ${Math.max(0, daysLeft - recRow.days)} ngày trước kỳ thi để ôn lại / dự phòng.`;
+      : (daysLeft - recRow.days > 0
+        ? `Với ${hoursLabel(recRow.budget)}, lộ trình này cần khoảng <strong>${recRow.days} ngày học</strong> — còn dư ${daysLeft - recRow.days} ngày trước kỳ thi để ôn lại / dự phòng.`
+        : `Với ${hoursLabel(recRow.budget)}, lộ trình này vừa khít <strong>${recRow.days} ngày học</strong> trong quỹ ${daysLeft} ngày trước kỳ thi (đã tích hợp sẵn bước rà Phao A4 & nghỉ ngơi).`);
 
     const cards = cmp.rows.map((r) => {
       const p = r.pace;
@@ -89,7 +115,7 @@
             <div class="pace-label">2. Thời gian bạn có mỗi ngày: <strong id="pace-hours-lbl">${R().fmtMins(sliderMins)}</strong>
               ${st.dailyMinsOverride ? '<button type="button" class="link-btn" data-reset-hours>↺ theo mặc định của tốc độ</button>' : ''}
             </div>
-            <input type="range" id="pace-hours" min="30" max="480" step="15" value="${sliderMins}" aria-label="Số phút học mỗi ngày" ${cur.night ? 'disabled' : ''}/>
+            <input type="range" id="pace-hours" min="30" max="${maxSlider}" step="15" value="${sliderMins}" aria-label="Số phút học mỗi ngày" ${cur.night ? 'disabled' : ''}/>
             <div class="pace-hint">${cur.night ? 'One Night luôn chia thành các chặng ~95 phút trong 1 đêm.' : 'Kéo để xem mỗi tốc độ sẽ mất bao nhiêu ngày với quỹ thời gian của bạn.'}</div>
           </div>
           <div class="pace-rec">
@@ -115,16 +141,17 @@
             <div class="pros"><div class="pace-label">✅ Ưu điểm</div><ul>${cur.pros.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
             <div class="cons"><div class="pace-label">⚠️ Nhược điểm</div><ul>${cur.cons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
           </div>
+          ${scorePills}
           <div class="pace-facts">
             <span>📚 Tổng học: <b>${R().fmtMins(curPlan.totalMins)}</b></span>
             <span>🪑 Ngồi bàn (gồm nghỉ Pomodoro): <b>≈ ${R().fmtMins(curPlan.wallMins)}</b></span>
-            <span>📅 ${cur.night ? `<b>1 đêm</b> · ${curPlan.days.length} chặng` : `<b>${curPlan.days.length} ngày học</b> × ${hoursLabel(curPlan.budget)}`}</span>
+            <span>📅 ${cur.night ? `<b>1 đêm</b> · ${curPlan.days.length} chặng` : `<b>${curPlan.days.length} ${esc((cur.unit || 'ngày học').toLowerCase())}</b> × ${hoursLabel(curPlan.budget)}`}</span>
             <span>📝 Thi thử: <b>${cur.exams} đề</b></span>
           </div>
         </div>
 
         <details class="pace-compare">
-          <summary>📊 Bảng so sánh thời lượng từng mục giữa 5 tốc độ (đã tính theo điểm xuất phát của bạn)</summary>
+          <summary>📊 Bảng so sánh thời lượng từng mục giữa ${order.length} tốc độ (đã tính theo điểm xuất phát của bạn)</summary>
           <div class="table-wrap">
             <table class="eng-table">
               <thead><tr><th>Mục học</th>${plans.map((p) => `<th>${p.pace.icon} ${esc(p.pace.label)}</th>`).join('')}</tr></thead>
@@ -146,14 +173,17 @@
     const pace = p.pace;
     const unit = pace.unit || 'Ngày học';
     const daysLeft = R().daysLeft();
-    const buffer = Math.max(0, daysLeft - 1);
+    const buffer = pace.sprint ? Math.max(1, daysLeft) : Math.max(0, daysLeft - 1);
     let status;
     if (p.remainingMins <= 0) {
       status = '<div class="pace-status ok">🎉 Bạn đã hoàn thành toàn bộ lộ trình! Giữ phong độ: làm lại đề thi thử và rà Phao A4.</div>';
     } else if (pace.night) {
       status = `<div class="pace-status ${daysLeft >= 0 ? 'ok' : 'warn'}">🌙 Còn ${R().fmtMins(p.remainingMins)} học (≈ ${R().fmtMins(p.remainingMins * R().BREAK_FACTOR)} ngồi bàn). Nghỉ 10 phút giữa các chặng và đi ngủ ≥ 5 tiếng trước giờ thi.</div>`;
     } else if (p.remainingDays <= buffer) {
-      status = `<div class="pace-status ok">✅ Còn ${R().fmtMins(p.remainingMins)} ≈ <b>${p.remainingDays} ngày học</b>. Nếu học đều từ hôm nay, bạn xong trước kỳ thi khoảng <b>${buffer - p.remainingDays + 1} ngày</b>.</div>`;
+      const spare = Math.max(0, daysLeft - p.remainingDays);
+      status = pace.sprint
+        ? `<div class="pace-status ok">✅ <b>Kịp tiến độ!</b> Còn ${R().fmtMins(p.remainingMins)} ≈ <b>${p.remainingDays} ngày học</b> (trung bình ~${R().fmtMins(Math.round(p.remainingMins / Math.max(1, p.remainingDays)))}/ngày) trong quỹ ${daysLeft} ngày trước kỳ thi 23/12${spare > 0 ? ` — còn dư <b>${spare} ngày</b> dự phòng` : ' — đã tích hợp sẵn bước rà Phao A4 & nghỉ ngơi'}.</div>`
+        : `<div class="pace-status ok">✅ <b>Kịp tiến độ!</b> Còn ${R().fmtMins(p.remainingMins)} ≈ <b>${p.remainingDays} ngày học</b>. Nếu học đều từ hôm nay, bạn xong trước kỳ thi khoảng <b>${buffer - p.remainingDays + 1} ngày</b>.</div>`;
     } else {
       const need = Math.ceil(p.remainingMins / Math.max(1, buffer) / 15) * 15;
       status = `<div class="pace-status warn">⚠️ Còn ${R().fmtMins(p.remainingMins)} ≈ ${p.remainingDays} ngày học nhưng chỉ còn ${daysLeft} ngày tới kỳ thi (nên chừa ngày cuối để nghỉ & rà Phao A4). Hãy tăng lên ~<b>${R().fmtMins(need)}/ngày</b> hoặc chọn tốc độ nhanh hơn.</div>`;
@@ -167,6 +197,11 @@
         const m = x.item.mod;
         const part = x.parts > 1 ? ` <span class="badge">phần ${x.part}/${x.parts}</span>` : '';
         const ch = (m.chapters || []).length ? `<span class="badge">Ch.${m.chapters.join(',')}</span>` : '';
+        const refs = Array.isArray(m.paperRefs) ? m.paperRefs.slice(0, 2) : [];
+        const refChips = refs.map((ref) => {
+          const label = String(ref).split('#')[0];
+          return `<button type="button" class="paper-ref-chip" data-tier="${sheetTier(ref)}" data-paper-ref="${esc(ref)}" title="Mở tờ ${esc(label)} trong Print Studio 16 tờ">📄 ${esc(label)}</button>`;
+        }).join('');
         const go = m.action ? `<button class="btn btn-sm" data-task-go="${m.action}" data-task-target="${m.targetId || ''}">Học →</button>` : '';
         const auto = x.item.auto ? `<span class="auto-done">✓ tự động (đã giải ${m.problemId})</span>` : '';
         return `
@@ -175,7 +210,7 @@
               <input type="checkbox" data-mod-id="${m.id}" ${x.item.done ? 'checked' : ''} ${x.item.auto ? 'disabled' : ''}/>
               <span class="task-title">${esc(m.title)}${part}</span>
             </label>
-            <span class="task-side">${ch}<span class="badge badge-tension">⏱ ${R().fmtMins(x.mins)}</span>${auto}${go}</span>
+            <span class="task-side">${refChips}${ch}<span class="badge badge-tension">⏱ ${R().fmtMins(x.mins)}</span>${auto}${go}</span>
           </div>`;
       }).join('');
       return `
@@ -318,6 +353,12 @@
     root.querySelectorAll('[data-mod-id]').forEach((cb) => cb.addEventListener('change', () => {
       const map = { ...store.get().completedTasks, ['mod-' + cb.getAttribute('data-mod-id')]: cb.checked };
       store.update({ completedTasks: map }, 'task');
+    }));
+    root.querySelectorAll('[data-paper-ref]').forEach((btn) => btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const ref = btn.getAttribute('data-paper-ref');
+      if (window.openPaperRef) window.openPaperRef(ref);
     }));
   }
 

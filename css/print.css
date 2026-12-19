@@ -6,7 +6,7 @@
 
 @page {
   size: A4 portrait;
-  margin: 10mm;
+  margin: 0;
 }
 
 @media print {
@@ -49,8 +49,15 @@
     margin: 0 !important;
   }
 
-  #view-cheatsheet {
+  body:not(.print-mode-16) #view-cheatsheet {
     display: block !important;
+    padding: 10mm !important;
+    box-sizing: border-box !important;
+  }
+
+  body.print-mode-16 .print-header-only,
+  body.print-mode-16 .cheatsheet-a4-preview {
+    display: none !important;
   }
 
   .print-header-only {

@@ -87,6 +87,31 @@
       "source": "Chapter 1+2 (Slide 69) & Chapter 6 (Slide 27)",
       "wrong": "In nhầm SS440 (đúng: SS400), ghi 85 b_f h_f (thiếu βf) & 1.5 t_min",
       "correct": "Đúng là SS400, l_w,max = 85·βf·hf và khoảng cách hàn đứt quãng 15·t_min (nén) / 30·t_min (kéo)."
+    },
+    {
+      "source": "Bảng D.8 TCVN 5575:2012 (λ = 70, f = 240 MPa)",
+      "wrong": "Một số bản trích bảng in nhầm φ = 784 (0.784)",
+      "correct": "Giá trị đúng theo TCVN 5575:2012 là 754 (φ = 0.754)."
+    },
+    {
+      "source": "Bảng D.8 TCVN 5575:2012 (λ = 40, f = 480 MPa)",
+      "wrong": "Bản in gốc ghi nhầm φ = 849 (0.849)",
+      "correct": "Giá trị đúng theo TCVN 5575:2012 là 839 (φ = 0.839)."
+    },
+    {
+      "source": "CEAC Ch.3 (tr.16/29 — Cấu kiện chịu kéo/nén đúng tâm)",
+      "wrong": "Đánh máy nhầm ký hiệu khả năng chịu lực dọc thành [M]",
+      "correct": "Phải viết là [N] (khả năng chịu lực dọc giới hạn), không phải mômen [M]."
+    },
+    {
+      "source": "CEAC Ch.5 (tr.23 — Kiểm tra bền kéo thanh dàn)",
+      "wrong": "In nhầm ký hiệu ứng suất pháp kéo thanh dàn thành τ",
+      "correct": "Phải dùng ứng suất pháp σ = N/A_n ≤ γ_c·f (τ là ứng suất tiếp lực cắt)."
+    },
+    {
+      "source": "CEAC Ch.6 (tr.30–31 — Liên kết bu lông)",
+      "wrong": "In nhầm khả năng chịu cắt 1 bu lông thành [M]_vb",
+      "correct": "Ký hiệu đúng là [N]_vb = γ_b·A·f_vb·n_v (đơn vị lực kN)."
     }
   ]
 }

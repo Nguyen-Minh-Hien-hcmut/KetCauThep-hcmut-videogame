@@ -159,7 +159,7 @@
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
             <span class="badge badge-tension">HCMUT · CI2133 · Kết cấu thép</span>
             <span class="badge badge-weld">🔥 Chuỗi học: ${st.streak.count} ngày</span>
-            <span class="badge badge-pass">✓ ${totalSolvedProblems}/6 bài · ${totalCheckpoints} Checkpoint</span>
+            <span class="badge badge-pass">✓ ${totalSolvedProblems}/9 bài · ${totalCheckpoints} Checkpoint</span>
             <span class="badge badge-danger" id="exam-day-banner" style="display:none;">🎯 HÔM NAY LÀ NGÀY THI 23/12 — BÌNH TĨNH CHIẾN THẮNG!</span>
           </div>
           <h2 style="margin:0 0 6px; font-size:21px; line-height:1.25;">Đếm ngược Kỳ thi Tự luận Mở tài liệu — 23/12</h2>
@@ -272,6 +272,10 @@
 
     root.querySelectorAll('[data-task-go]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (window.BK_EXAM_LOCKED) {
+          window.showToast('🔒 Đang trong Phòng thi — hãy Nộp bài hoặc bấm "Thoát phòng thi" trước khi chuyển tab!');
+          return;
+        }
         const act = btn.getAttribute('data-task-go');
         const tgt = btn.getAttribute('data-task-target');
         if (act === 'practice' && tgt) {
@@ -294,6 +298,10 @@
     root.querySelectorAll('[data-jump-prob]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
+        if (window.BK_EXAM_LOCKED) {
+          window.showToast('🔒 Đang trong Phòng thi — hãy Nộp bài hoặc bấm "Thoát phòng thi" trước khi chuyển tab!');
+          return;
+        }
         window.BK_STORE.update({ activeProblemId: btn.getAttribute('data-jump-prob'), activeTab: 'practice' }, 'nav');
       });
     });
@@ -398,7 +406,7 @@
   }
 
   function syncActiveTabUI(state) {
-    const tab = state.activeTab || 'roadmap';
+    const tab = window.BK_EXAM_LOCKED ? 'exam' : (state.activeTab || 'roadmap');
     document.querySelectorAll('.view-section').forEach((sec) => {
       sec.classList.toggle('active', sec.id === `view-${tab}`);
     });
@@ -453,6 +461,13 @@
       if (e.ctrlKey || e.altKey || e.metaKey) return;
 
       const k = e.key.toLowerCase();
+      if (window.BK_EXAM_LOCKED) {
+        if (k === 'l' || k === 't' || k === 'f' || k === 'h' || k === ' ') {
+          e.preventDefault();
+          window.showToast('🔒 Đang trong Phòng thi — phím tắt đang bị khóa!');
+        }
+        return;
+      }
       const st = window.BK_STORE.get();
 
       if (k === 'l') {

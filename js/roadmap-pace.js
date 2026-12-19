@@ -1,7 +1,7 @@
 /* ==========================================================================
    BK-STEEL SPRINT — PACE-BASED ROADMAP ENGINE (no fixed calendar dates)
-   Many users start on different days, so the roadmap is a list of 17 shared study modules.
-   Each pace (🐢 Chậm & chắc · 🚶 Vừa phải · 🏃 Nhanh · 🚀 Cấp tốc · 🌙 One Night) picks
+   Many users start on different days, so the roadmap is a list of 20 shared study modules.
+   Each pace (⚡ 1 Ngày · 🎯 2 Ngày · 🏆 3 Ngày · 🚶 Vừa phải · 🐢 Chậm & chắc · 🌙 One Night) picks
    modules + minutes; the engine packs them into "Ngày học 1, 2, …" (or "Chặng" for One Night)
    from the daily budget. Only the countdown to the exam (23/12) uses the real calendar.
 
@@ -14,14 +14,17 @@
 
 (function () {
   const BREAK_FACTOR = 1.2;
-  const PACE_ORDER = ['slow', 'steady', 'fast', 'crash', 'night'];
+  const PACE_ORDER = ['sprint1', 'sprint2', 'sprint3', 'steady', 'slow', 'night'];
+  const DEPTH_ORDER = ['slow', 'steady', 'sprint3', 'sprint2', 'sprint1', 'night'];
+  const LEGACY_PACE_MAP = { fast: 'sprint2', crash: 'sprint3' };
 
   const rm = () => (window.BK_DATA && window.BK_DATA.roadmap) || {};
   const round5 = (m) => Math.max(5, Math.round(m / 5) * 5);
 
   function getPace(id) {
+    const mapped = LEGACY_PACE_MAP[id] || id;
     const paces = rm().paces || [];
-    return paces.find((p) => p.id === id) || paces.find((p) => p.id === 'steady') || paces[0];
+    return paces.find((p) => p.id === mapped) || paces.find((p) => p.id === 'steady') || paces[0];
   }
 
   function startFactor(state) {
@@ -83,19 +86,34 @@
     return days.filter((d) => d.pieces.length);
   }
 
-  function dailyBudget(pace, state) {
+  function dailyBudget(pace, state, totalMins) {
     if (pace.night) return pace.dailyMins;                       // One Night: fixed ~95' stages
     const o = state && state.dailyMinsOverride;
-    return o && o >= 20 ? o : pace.dailyMins;
+    if (o && o >= 20) return o;
+    if (pace.sprint && pace.targetDays && totalMins) {
+      // Keep sprint1/2/3 cleanly packed into their target 1/2/3 days across start levels
+      const targetPerDay = Math.ceil(totalMins / pace.targetDays / 5) * 5;
+      return Math.max(pace.dailyMins, targetPerDay + 15);
+    }
+    return pace.dailyMins;
   }
 
   function plan(state, paceId) {
     // No explicit choice yet → follow the advisor's recommendation (compare() always passes an id)
     const pace = getPace(paceId || (state && state.pace) || compare(state).recommended);
     const items = paceModules(pace.id, state);
-    const budget = dailyBudget(pace, state);
-    const days = pack(items, budget);
     const totalMins = items.reduce((s, i) => s + i.mins, 0);
+    let budget = dailyBudget(pace, state, totalMins);
+    let days = pack(items, budget);
+    // If default sprint budget spills by a tiny fixed-exam remainder, expand budget gently to keep exact 1/2/3 days
+    if (pace.sprint && pace.targetDays && !(state && state.dailyMinsOverride)) {
+      let guard = 0;
+      while (days.length > pace.targetDays && guard < 12) {
+        budget += 15;
+        days = pack(items, budget);
+        guard++;
+      }
+    }
     const doneMins = items.filter((i) => i.done).reduce((s, i) => s + i.mins, 0);
     const remaining = items.filter((i) => !i.done);
     const remainingMins = totalMins - doneMins;
@@ -136,7 +154,8 @@
     const left = daysLeft();
     const rows = PACE_ORDER.map((id) => {
       const p = plan(state, id);
-      const fits = p.pace.night ? left >= 0 : p.days.length <= Math.max(0, left - 1);
+      const avail = p.pace.sprint ? Math.max(1, left) : Math.max(0, left - 1);
+      const fits = p.pace.night ? left >= 0 : p.days.length <= avail;
       return {
         pace: p.pace,
         totalMins: p.totalMins,
@@ -147,8 +166,11 @@
         fits
       };
     });
-    // Recommend the deepest pace that still fits (keeps 1 buffer day before the exam)
-    const rec = rows.find((r) => r.fits) || rows[rows.length - 1];
+    // Recommend the deepest pace that still fits
+    const byId = {};
+    rows.forEach((r) => { byId[r.pace.id] = r; });
+    const recId = DEPTH_ORDER.find((id) => byId[id] && byId[id].fits) || 'night';
+    const rec = byId[recId] || rows[rows.length - 1];
     return { rows, recommended: rec.pace.id, daysLeft: left };
   }
 

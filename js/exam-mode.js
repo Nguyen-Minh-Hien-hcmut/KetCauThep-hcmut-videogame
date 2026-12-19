@@ -20,19 +20,35 @@
   let asmrGain = null;
   let asmrRunning = false;
 
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function sheetTier(ref) {
+    const m = String(ref || '').match(/^T(\d{2})/);
+    const n = m ? Number(m[1]) : 1;
+    if (n === 1 || n === 2 || n === 16) return 1;
+    if (n >= 3 && n <= 6) return 2;
+    if (n === 7 || n === 8) return 3;
+    if (n === 9) return 4;
+    if (n >= 10 && n <= 13) return 5;
+    return 6;
+  }
+
+  function stopAsmrAudio() {
+    if (asmrGain && audioCtx) {
+      try {
+        asmrGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.15);
+        setTimeout(() => {
+          try { audioCtx.close(); } catch (_) {}
+          audioCtx = null;
+          asmrGain = null;
+        }, 260);
+      } catch (_) {}
+    }
+    asmrRunning = false;
+  }
+
   function toggleAsmr(forceStop = false) {
     if (forceStop || asmrRunning) {
-      if (asmrGain && audioCtx) {
-        try {
-          asmrGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.15);
-          setTimeout(() => {
-            try { audioCtx.close(); } catch (_) {}
-            audioCtx = null;
-            asmrGain = null;
-          }, 260);
-        } catch (_) {}
-      }
-      asmrRunning = false;
+      stopAsmrAudio();
       renderExamView();
       return;
     }
@@ -95,6 +111,8 @@
     alerted5 = false;
     examResult = null;
     answers = {};
+    // Keep ASMR off by default when entering exam lock; user may still toggle it manually via #btn-asmr
+    stopAsmrAudio();
     setExamLocks(true);
 
     if (timerId) clearInterval(timerId);
@@ -211,13 +229,16 @@
           <div class="grid-2">
             ${presets.map((p) => `
               <div class="card" style="background:var(--bg-elevated);">
-                <span class="badge ${p.durationMinutes === 60 ? 'badge-danger' : 'badge-tension'}">⏱ ${p.durationMinutes} PHÚT</span>
-                <h3 style="margin:8px 0 4px; font-size:15.5px;">${p.title}</h3>
-                <p style="margin:0 0 12px; font-size:12.5px; color:var(--text-secondary);">${p.subtitle}</p>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                  <span class="badge ${p.durationMinutes <= 60 ? 'badge-danger' : 'badge-tension'}">⏱ ${p.durationMinutes}' · ${p.durationMinutes} PHÚT</span>
+                  <span class="badge">${p.questions.length} câu</span>
+                </div>
+                <h3 style="margin:8px 0 4px; font-size:15.5px;">${esc(p.title)}</h3>
+                <p style="margin:0 0 12px; font-size:12.5px; color:var(--text-secondary);">${esc(p.subtitle)}</p>
                 <ul style="margin:0 0 14px; padding-left:18px; font-size:12.5px; color:var(--text-primary);">
-                  ${p.questions.map((q) => `<li style="margin-bottom:4px;">${q.prompt.slice(0, 92)}...</li>`).join('')}
+                  ${p.questions.map((q) => `<li style="margin-bottom:4px;">${esc(q.prompt.length > 92 ? q.prompt.slice(0, 92) + '...' : q.prompt)}</li>`).join('')}
                 </ul>
-                <button class="btn btn-primary" data-start-exam="${p.id}">Bắt đầu làm đề ${p.durationMinutes} phút</button>
+                <button class="btn btn-primary" data-start-exam="${esc(p.id)}">Bắt đầu làm đề ${p.durationMinutes}'</button>
               </div>
             `).join('')}
           </div>
@@ -301,14 +322,22 @@
           const prob = problems.find((p) => p.id === q.problemId);
           const step = prob?.steps.find((s) => s.id === q.checkpointStepId);
           const unit = step ? (isOld ? step.checkpoint.unitOld : step.checkpoint.unitNew) : '';
+          const shortRef = q.paperRef ? String(q.paperRef).split('#')[0].trim().toUpperCase() : '';
+          const refChip = shortRef
+            ? `<span class="paper-ref-chip" data-tier="${sheetTier(shortRef)}" style="${window.BK_EXAM_LOCKED ? 'pointer-events:none;' : ''}" aria-disabled="true" title="Tra trên tập tài liệu giấy A4 đã in">📄 Tra tờ ${esc(shortRef)}</span>`
+            : '';
+          const statement = prob ? (isOld ? prob.statementOld : prob.statementNew) : '';
           return `
             <div class="card no-vibrate">
               <div class="card-header">
                 <h3 class="card-title">Câu ${idx + 1} (${q.points} điểm)</h3>
-                <span class="badge">Hệ ${isOld ? 'daN/cm²' : 'TCVN 5575:2012 (kN-cm)'}</span>
+                <span style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  ${refChip}
+                  <span class="badge">Hệ ${isOld ? 'daN/cm²' : 'TCVN 5575:2012 (kN-cm)'}</span>
+                </span>
               </div>
               <p style="margin:0 0 10px; font-size:14px; line-height:1.65;">${q.prompt}</p>
-              <p style="margin:0 0 10px; font-size:13px; color:var(--text-secondary);">${isOld ? prob.statementOld : prob.statementNew}</p>
+              ${statement ? `<p style="margin:0 0 10px; font-size:13px; color:var(--text-secondary);">${statement}</p>` : ''}
               <div class="checkpoint-bar">
                 <label style="font-size:13px; font-weight:700;">Đáp số chốt cuối (${step?.checkpoint.label || ''}):</label>
                 <input type="text" inputmode="decimal" class="checkpoint-input" data-exam-ans="${q.checkpointStepId}" value="${answers[q.checkpointStepId] || ''}" placeholder="Nhập kết quả..."/>

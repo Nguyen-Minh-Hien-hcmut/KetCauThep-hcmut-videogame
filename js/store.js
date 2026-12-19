@@ -33,13 +33,13 @@
       tcvnCompare: false,      // side-by-side comparison toggle
       activeTab: 'roadmap',    // roadmap | practice | widgets | exam | cheatsheet | bridge
       level: 'forgot-formula',   // legacy (16-day roadmap), kept for old saves
-      pace: null,                // slow | steady | fast | crash | night; null = follow advisor (js/roadmap-pace.js)
+      pace: null,                // sprint1 | sprint2 | sprint3 | steady | slow | night (legacy fast/crash supported); null = follow advisor
       startLevel: 'mid',         // weak | mid | good → time factor 1.3 / 1.0 / 0.8
       dailyMinsOverride: null,   // user's own minutes per day (null = pace default)
       completedTasks: {},
       heatmap,
       activeProblemId: 'P1',
-      unlockedSteps: { P1: 0, P2: 0, P3: 0, P4: 0, P5: 0, P6: 0 },
+      unlockedSteps: { P1: 0, P2: 0, P3: 0, P4: 0, P5: 0, P6: 0, P7: 0, P8: 0, P9: 0 },
       passedCheckpoints: {},
       pinnedIds,
       customPinnedCards: [],

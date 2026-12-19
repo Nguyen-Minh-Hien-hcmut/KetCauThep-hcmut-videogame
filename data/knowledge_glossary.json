@@ -197,6 +197,52 @@
       ],
       "unitWarning": "Thanh ghép 2 thép góc (2L) có 2 đường hàn sống và 2 đường hàn mép → mẫu số NHÂN 2! Nếu chỉ có 1 thép góc đơn thì KHÔNG nhân 2.",
       "svgType": "weld-throat"
+    },
+    {
+      "id": "kw-box300",
+      "terms": ["□ 300x120x6", "□ 300×120×6", "300x120x6", "cột hộp"],
+      "category": "Tiết diện cột hộp",
+      "title": "Cột hộp tổ hợp hàn □ 300×120×6 (Ch.4)",
+      "badge": "H=300 · B=120 · t=6 mm",
+      "specs": [
+        { "k": "Diện tích nguyên A", "v": "2(12×0.6) + 2(28.8×0.6) = 48.96 cm²" },
+        { "k": "I_x / i_x", "v": "5 500.92 cm⁴ / 10.60 cm" },
+        { "k": "I_y / i_y", "v": "1 296.70 cm⁴ / 5.15 cm" },
+        { "k": "Chiều cao bụng h_w", "v": "300 − 2×6 = 288 mm (28.8 cm)" },
+        { "k": "Ổn định cục bộ", "v": "h_w/t_w = 48.0 · b_0/t_f = 18.0" }
+      ],
+      "unitWarning": "Cột hộp có 2 bản bụng cách trục y-y đoạn d = (12 − 0.6)/2 = 5.7 cm; trục yếu là y-y (i_y = 5.15 cm) nên rất dễ mất ổn định ngoài mặt phẳng!",
+      "svgType": "i-section"
+    },
+    {
+      "id": "kw-tube108",
+      "terms": ["D-108x5", "D-108×5", "108x5", "xẻ 2 rãnh"],
+      "category": "Tiết diện thanh ống",
+      "title": "Thanh giằng ống tròn D-108×5 xẻ 2 rãnh bản mã (Ch.3)",
+      "badge": "D=108 · t=5 · b_r=6 mm",
+      "specs": [
+        { "k": "Diện tích nguyên A", "v": "π(10.8² − 9.8²)/4 = 16.18 cm²" },
+        { "k": "Trừ 2 rãnh bản mã", "v": "ΔA = 2 × b_r × t = 2 × 0.6 × 0.5 = 0.60 cm²" },
+        { "k": "Diện tích thực A_n", "v": "16.18 − 0.60 = 15.58 cm²" },
+        { "k": "Khả năng chịu kéo [N]", "v": "A_n · γ_c · f = 15.58 × 0.9 × 21 = 294.45 kN" }
+      ],
+      "unitWarning": "Bản mã xỏ xuyên tâm ống nên cắt qua ĐÚNG 2 thành ống (trừ 2·b_r·t)! Quên nhân 2 sẽ sai ngay A_n = 15.88 cm².",
+      "svgType": "steel-badge"
+    },
+    {
+      "id": "kw-splice-pl",
+      "terms": ["PL1", "PL2", "bản ghép cánh", "bản ốp bụng"],
+      "category": "Nối dầm bu lông (Ch.7.4.1)",
+      "title": "Bản ghép mối nối phân đoạn dầm PL1 (Cánh) & 2×PL2 (Bụng)",
+      "badge": "M = M_f + M_w · n_v = 1 / 2",
+      "specs": [
+        { "k": "Phân chia mômen", "v": "M_f = M·(I_f/I_x) cho PL1 · M_w = M − M_f cho 2×PL2" },
+        { "k": "Lực kéo/nén cánh N_f", "v": "N_f = M_f / (h_w + t_f) (chia khoảng cách tâm 2 cánh)" },
+        { "k": "Bản ghép cánh PL1", "v": "n_v = 1 mặt cắt · ép mặt t_min = t_f = 12 mm" },
+        { "k": "2 bản ốp bụng 2×PL2", "v": "n_v = 2 mặt cắt ([N]_vb=180.86 kN) · ép mặt t_w=8 mm ([N]_cb=56.88 kN)" }
+      ],
+      "unitWarning": "Ở 2×PL2 bản bụng có 2 mặt cắt nên [N]_vb tăng gấp đôi (180.86 kN), nhưng ép mặt bản bụng t_w = 8 mm lại giảm còn 56.88 kN → ép mặt khống chế!",
+      "svgType": "bolt-group"
     }
   ]
 }

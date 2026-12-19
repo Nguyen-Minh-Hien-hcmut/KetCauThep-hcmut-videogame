@@ -25,6 +25,17 @@
     return null;
   }
 
+  function getPaperTier(ref) {
+    const m = String(ref || '').match(/^T(\d{2})-/);
+    const n = m ? Number(m[1]) : 1;
+    if (n <= 2) return '1';
+    if (n <= 6) return '2';
+    if (n <= 8) return '3';
+    if (n === 9) return '4';
+    if (n <= 13) return '5';
+    return '6';
+  }
+
   window.BK_STEP_DRAFTS = window.BK_STEP_DRAFTS || {};
 
   // Last rendered unlock index per render, to detect a locked → unlocked transition
@@ -59,7 +70,7 @@
         status: 'trap',
         expected,
         unit,
-        message: `⚠ ĐÚNG HƯỚNG NHƯNG QUÊN ĐỔI ĐƠN VỊ (${trap.label})! ${checkpoint.unitTrapHint || ''}`
+        message: `⚠ ĐÚNG HƯỚNG NHƯNG QUÊN ĐỔI ĐƠN VỊ (${trap.label})! ${checkpoint.unitTrapHint || ''} → Lật tờ T01-A để soi bảng đổi 10ⁿ!`
       };
     }
 
@@ -184,6 +195,13 @@
       const isPinned = window.BK_STORE.isPinned(customCardId);
 
       const examLocked = !!window.BK_EXAM_LOCKED;
+      const paperCode = step.paperRef ? step.paperRef.split('#')[0] : '';
+      const paperChipHtml = step.paperRef
+        ? (examLocked
+            ? `<span class="paper-ref-chip" data-tier="${getPaperTier(step.paperRef)}" title="Đang khóa phòng thi" style="cursor:default; opacity:0.75;">📄 ${paperCode}</span>`
+            : `<button type="button" class="paper-ref-chip" data-open-paper="${step.paperRef}" data-tier="${getPaperTier(step.paperRef)}" title="${step.paperLabel || `Mở tờ ${paperCode}`}">📄 Lật ${paperCode}</button>`)
+        : '';
+
       return `
         <div class="step-card no-vibrate ${isLocked ? 'locked' : ''} ${isPassed ? 'passed' : ''} ${idx >= glassFrom && !isLocked ? 'glass-pending' : ''}" data-step-idx="${idx}" data-step-id="${step.id}">
           <div class="card-header" style="margin-bottom:6px;">
@@ -193,7 +211,8 @@
               </span>
               <h3 class="card-title" style="font-size:14.5px;">${step.title}</h3>
             </div>
-            <div style="display:flex; gap:6px; align-items:center;">
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              ${paperChipHtml}
               ${examLocked ? '' : `<button class="btn btn-sm" data-hint-btn="${step.id}" title="Xem gợi ý (Phím H)">💡 Gợi ý</button>`}
               <button class="btn btn-sm ${isPinned ? 'btn-pass' : ''}" data-pin-step="${step.id}" title="Ghim công thức vào Phao A4">
                 ${window.BK_ICON('pin')} ${isPinned ? 'Đã ghim' : 'Ghim A4'}
@@ -257,6 +276,16 @@
     });
 
     // Bind events inside steps
+    stepsWrap.querySelectorAll('[data-open-paper]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (window.BK_EXAM_LOCKED) return;
+        const ref = btn.getAttribute('data-open-paper');
+        if (typeof window.openPaperRef === 'function') {
+          window.openPaperRef(ref);
+        }
+      });
+    });
+
     stepsWrap.querySelectorAll('[data-hint-btn]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const sid = btn.getAttribute('data-hint-btn');
@@ -325,6 +354,36 @@
       const res = window.evaluateCheckpointValue(inp.value, step.checkpoint, curState.tcvnSystem);
       fb.className = `checkpoint-feedback show ${res.status === 'ok' ? 'ok' : res.status === 'trap' ? 'trap' : 'err'}`;
       fb.textContent = res.message;
+      if (res.status === 'trap' && !window.BK_EXAM_LOCKED) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'paper-ref-chip';
+        chip.setAttribute('data-open-paper', 'T01-A#WARN');
+        chip.setAttribute('data-tier', '1');
+        chip.style.marginLeft = '6px';
+        chip.textContent = '📄 Lật T01-A';
+        chip.addEventListener('click', () => {
+          if (!window.BK_EXAM_LOCKED && typeof window.openPaperRef === 'function') {
+            window.openPaperRef('T01-A#WARN');
+          }
+        });
+        fb.appendChild(chip);
+        if (step.paperRef && !step.paperRef.startsWith('T01-A')) {
+          const stepChip = document.createElement('button');
+          stepChip.type = 'button';
+          stepChip.className = 'paper-ref-chip';
+          stepChip.setAttribute('data-open-paper', step.paperRef);
+          stepChip.setAttribute('data-tier', getPaperTier(step.paperRef));
+          stepChip.style.marginLeft = '4px';
+          stepChip.textContent = `📄 Lật ${step.paperRef.split('#')[0]}`;
+          stepChip.addEventListener('click', () => {
+            if (!window.BK_EXAM_LOCKED && typeof window.openPaperRef === 'function') {
+              window.openPaperRef(step.paperRef);
+            }
+          });
+          fb.appendChild(stepChip);
+        }
+      }
 
       if (res.status === 'ok') {
         const wasAlreadyPassed = curState.passedCheckpoints[sid] !== undefined;

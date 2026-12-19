@@ -13,12 +13,16 @@ html, body {
   min-height: 100%;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: var(--body-font);
+  font-family: var(--body-font, 'Times New Roman', Times, serif);
   font-size: 15px;
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+code, pre, kbd, samp, button, input, select, textarea, svg text {
+  font-family: var(--font-serif, 'Times New Roman', Times, 'Liberation Serif', 'Tinos', 'Noto Serif', serif);
 }
 
 /* Base Pixel Grid + 7-Color Soft LED Seam Glow Layer */
