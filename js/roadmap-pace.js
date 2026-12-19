@@ -14,9 +14,10 @@
 
 (function () {
   const BREAK_FACTOR = 1.2;
-  const PACE_ORDER = ['sprint1', 'sprint2', 'sprint3', 'steady', 'slow', 'night'];
-  const DEPTH_ORDER = ['slow', 'steady', 'sprint3', 'sprint2', 'sprint1', 'night'];
-  const LEGACY_PACE_MAP = { fast: 'sprint2', crash: 'sprint3' };
+  const MIN_DAILY_MINS = 480; // Tối thiểu 8 giờ học ròng/ngày
+  const PACE_ORDER = ['sprint1', 'sprint2', 'sprint3'];
+  const DEPTH_ORDER = ['sprint3', 'sprint2', 'sprint1'];
+  const LEGACY_PACE_MAP = { slow: 'sprint3', steady: 'sprint3', crash: 'sprint3', fast: 'sprint2', night: 'sprint1' };
 
   const rm = () => (window.BK_DATA && window.BK_DATA.roadmap) || {};
   const round5 = (m) => Math.max(5, Math.round(m / 5) * 5);
@@ -24,7 +25,7 @@
   function getPace(id) {
     const mapped = LEGACY_PACE_MAP[id] || id;
     const paces = rm().paces || [];
-    return paces.find((p) => p.id === mapped) || paces.find((p) => p.id === 'steady') || paces[0];
+    return paces.find((p) => p.id === mapped) || paces.find((p) => p.id === 'sprint3') || paces[0];
   }
 
   function startFactor(state) {
@@ -87,15 +88,15 @@
   }
 
   function dailyBudget(pace, state, totalMins) {
-    if (pace.night) return pace.dailyMins;                       // One Night: fixed ~95' stages
     const o = state && state.dailyMinsOverride;
-    if (o && o >= 20) return o;
+    if (o && o >= MIN_DAILY_MINS) return o;
+    const base = Math.max(MIN_DAILY_MINS, pace.dailyMins || MIN_DAILY_MINS);
     if (pace.sprint && pace.targetDays && totalMins) {
-      // Keep sprint1/2/3 cleanly packed into their target 1/2/3 days across start levels
+      // Keep sprint1/2/3 cleanly packed into 1/2/3 days with minimum 8h/day
       const targetPerDay = Math.ceil(totalMins / pace.targetDays / 5) * 5;
-      return Math.max(pace.dailyMins, targetPerDay + 15);
+      return Math.max(base, targetPerDay);
     }
-    return pace.dailyMins;
+    return base;
   }
 
   function plan(state, paceId) {
@@ -169,8 +170,8 @@
     // Recommend the deepest pace that still fits
     const byId = {};
     rows.forEach((r) => { byId[r.pace.id] = r; });
-    const recId = DEPTH_ORDER.find((id) => byId[id] && byId[id].fits) || 'night';
-    const rec = byId[recId] || rows[rows.length - 1];
+    const recId = DEPTH_ORDER.find((id) => byId[id] && byId[id].fits) || 'sprint1';
+    const rec = byId[recId] || rows[0];
     return { rows, recommended: rec.pace.id, daysLeft: left };
   }
 
@@ -182,5 +183,5 @@
     return r ? `${h}h${String(r).padStart(2, '0')}` : `${h} giờ`;
   }
 
-  window.BK_ROADMAP = { plan, compare, progressPct, daysLeft, fmtMins, getPace, isModuleDone, BREAK_FACTOR, PACE_ORDER };
+  window.BK_ROADMAP = { plan, compare, progressPct, daysLeft, fmtMins, getPace, isModuleDone, BREAK_FACTOR, MIN_DAILY_MINS, PACE_ORDER };
 })();

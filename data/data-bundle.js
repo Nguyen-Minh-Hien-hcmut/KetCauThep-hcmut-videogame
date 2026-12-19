@@ -96,36 +96,36 @@ window.BK_DATA = {
     {
       "id": "sprint1",
       "icon": "⚡",
-      "label": "1 Ngày — Cấp cứu",
-      "tagline": "~7h20 ròng (~8h50 ngồi bàn) · Bao phủ 82% · Cốt lõi Pareto",
-      "dailyMins": 450,
+      "label": "1 Ngày — Cấp cứu (8h/ngày)",
+      "tagline": "8h ròng (~9h36 ngồi bàn) · Bao phủ 82% · Cốt lõi Pareto",
+      "dailyMins": 480,
       "targetDays": 1,
       "sprint": true,
-      "unit": "Chặng",
+      "unit": "Ngày học",
       "coverage": 82,
       "depth": 2,
       "exams": 1,
       "paperSheets": [1, 2, 3, 4, 5, 7, 9, 10, 11, 14],
-      "expectedScore": { "weak": "4.8–6.0", "mid": "6.0–7.2", "good": "7.0–8.0" },
-      "fitFor": "Chỉ còn 1 ngày trước giờ thi: gom gọn 82% trọng số đề thi (Cột đặc, Dầm, Dàn, Hàn/Bulông) + 1 lượt thi thử 60' trong quỹ ~7h20 ròng vừa sức.",
+      "expectedScore": { "weak": "5.0–6.2", "mid": "6.2–7.4", "good": "7.2–8.2" },
+      "fitFor": "Chỉ còn 1 ngày trước giờ thi với quỹ tối thiểu 8 giờ học ròng: giữ trọn 82% trọng số đề thi (Cột đặc, Dầm, Dàn, Hàn/Bulông) + 1 đề thi thử 60'.",
       "method": "Ôn theo bộ 10 tờ A4 rút gọn (T01–T05, T07, T09–T11, T14) → giải nhanh 8 bài cốt lõi (P1–P8) → thi thử 60' → rà bẫy đơn vị 10ⁿ.",
       "pros": [
-        "Giãn tải hợp lý ~7h20 ròng (~8h50 ngồi bàn gồm nghỉ Pomodoro) — hoàn thành gọn trong 1 ngày",
+        "Đủ chuẩn cường độ tối thiểu 8h ròng/ngày (~9h36 ngồi bàn gồm nghỉ Pomodoro) — gọn trong 1 ngày",
         "Giữ đủ 4 trụ cột ăn điểm + 1 đề thi thử nước rút 60'",
         "Bộ giấy rút gọn 10 tờ A4 (T01–T05, T07, T09–T11, T14) tra cứu siêu nhanh"
       ],
       "cons": [
         "Tạm cắt Cột rỗng (T06), Sườn bụng/ỔĐTT φ_b (T08/T15), Nối dầm PL1/PL2 (T12) và Chân cột (T13)",
-        "Nhịp học tập trung trong 1 ngày; nên tuân thủ nghỉ Pomodoro 5' mỗi 25'",
+        "Cường độ cao trong 1 ngày; cần giữ nhịp Pomodoro 25'/5' để duy trì tập trung",
         "Ít thời gian tự giải lại lần hai không gợi ý"
       ]
     },
     {
       "id": "sprint2",
       "icon": "🎯",
-      "label": "2 Ngày — Tối ưu Pareto",
-      "tagline": "12h ròng (~6h/ngày) · Bao phủ 94% · Đủ 9 bài P1–P9 & đề 90'",
-      "dailyMins": 390,
+      "label": "2 Ngày — Tối ưu Pareto (8h/ngày)",
+      "tagline": "16h ròng (2 ngày × 8h) · Bao phủ 94% · Đủ 9 bài P1–P9 & đề 90'",
+      "dailyMins": 480,
       "targetDays": 2,
       "sprint": true,
       "unit": "Ngày học",
@@ -133,25 +133,25 @@ window.BK_DATA = {
       "depth": 4,
       "exams": 1,
       "paperSheets": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 14, 15, 16],
-      "expectedScore": { "weak": "6.0–7.3", "mid": "7.2–8.5", "good": "8.0–9.0" },
-      "fitFor": "Còn 2 ngày trước thi: phân bổ giãn ~6h ròng/ngày (≈7h12 ngồi bàn) để chạm 94% trọng số đề thi HCMUT mà không kiệt sức.",
+      "expectedScore": { "weak": "6.2–7.5", "mid": "7.5–8.6", "good": "8.2–9.1" },
+      "fitFor": "Còn 2 ngày trước thi, dành tối thiểu 8 giờ ròng/ngày (≈9h36 ngồi bàn): phân bổ tối ưu Pareto để chạm 94% trọng số đề thi HCMUT.",
       "method": "Học trọn trục 7 chương → giải đủ 9 bài P1–P9 (gồm Cột hộp □, Công xôn [L_cx], Nối dầm PL1/PL2) → thi thử chuẩn 90' → chốt bộ 14 tờ A4.",
       "pros": [
-        "Bao phủ ~94% trọng số đề thi gần nhất với nhịp nhẹ nhàng 6h ròng/ngày × 2 ngày",
+        "Bao phủ ~94% trọng số đề thi gần nhất với 16h ròng (2 ngày × 8h)",
         "Đủ các dạng đề mới hay ra: P7 (Cột hộp □), P8 (Công xôn [L_cx] & ống xẻ rãnh), P9 (Nối dầm PL1/PL2)",
         "Có 1 đề thi thử chuẩn 90' và bộ 14 tờ A4 kèm bảng φ_b (T15) & bảng đính chính (T16)"
       ],
       "cons": [
         "Chưa đi sâu vào Cột rỗng (T06) và Chân cột thép khớp (T13)",
-        "Cần giữ đều nhịp ~6h/ngày trong 2 ngày liên tiếp"
+        "Cần duy trì kỷ luật 8h ròng/ngày trong 2 ngày liên tiếp"
       ]
     },
     {
       "id": "sprint3",
       "icon": "🏆",
-      "label": "3 Ngày — Săn A/A+",
-      "tagline": "16h ròng (~5h20/ngày) · Bao phủ 100% · Đủ 16 tờ & 2 đề thi thử",
-      "dailyMins": 350,
+      "label": "3 Ngày — Săn A/A+ (8h/ngày)",
+      "tagline": "24h ròng (3 ngày × 8h) · Bao phủ 100% · Đủ 16 tờ & 2 đề thi thử",
+      "dailyMins": 480,
       "targetDays": 3,
       "sprint": true,
       "unit": "Ngày học",
@@ -159,157 +159,41 @@ window.BK_DATA = {
       "depth": 5,
       "exams": 2,
       "paperSheets": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
-      "expectedScore": { "weak": "7.0–8.3", "mid": "8.2–9.3", "good": "8.8–9.6" },
-      "fitFor": "Còn 3 ngày trước kỳ thi và nhắm điểm A/A+: phân bổ giãn ~5h20 ròng/ngày (≈6h25 ngồi bàn) phủ trọn 100% Đề cương CI2133.",
+      "expectedScore": { "weak": "7.2–8.5", "mid": "8.5–9.4", "good": "9.0–9.8" },
+      "fitFor": "Còn 3 ngày trước kỳ thi, dành tối thiểu 8 giờ ròng/ngày để phủ trọn 100% Đề cương CI2133 và tự tin săn điểm A/A+.",
       "method": "Luyện trọn 9 bài P1–P9 → giải lại không mở gợi ý → mô phỏng 3 widget → 2 lượt thi thử (90' & 60') → hoàn thiện đủ bộ 16 tờ A4 (32 mặt).",
       "pros": [
-        "Bao phủ 100% Đề cương CI2133 với nhịp giãn ~5h20 ròng/ngày × 3 ngày, kịp tiến độ thoải mái",
+        "Bao phủ 100% Đề cương CI2133 trong 24h ròng (3 ngày × 8h), kịp tiến độ tối ưu",
         "In trọn bộ 16 tờ A4 (32 mặt) chuẩn TCVN 5575:2012, gồm cả Cột rỗng (T06), Sườn bụng (T08) & Chân cột (T13)",
-        "Có 2 lần thi thử (90' & 60') trong Phòng thi và thời gian chữa lỗi triệt để"
+        "Có 2 lần thi thử (90' & 60') + quỹ thời gian lớn để tự giải lại không gợi ý và chữa lỗi triệt để"
       ],
       "cons": [
-        "Cần duy trì đều ~5h20 ròng/ngày trong 3 ngày liên tiếp",
+        "Yêu cầu kỷ luật tối thiểu 8h ròng/ngày trong 3 ngày liên tiếp",
         "Nên bấm giờ Pomodoro cho từng bài để không sa đà quá lâu ở 1 câu"
-      ]
-    },
-    {
-      "id": "slow",
-      "icon": "🐢",
-      "label": "Chậm & chắc",
-      "tagline": "Khoảng 4 tuần · ~1h15 mỗi ngày",
-      "dailyMins": 75,
-      "unit": "Ngày học",
-      "coverage": 100,
-      "depth": 5,
-      "exams": 2,
-      "fitFor": "Mất gốc, học song song nhiều môn, hoặc muốn hiểu bản chất để làm đồ án/BTL tốt hơn.",
-      "method": "Đọc kỹ slide + sách → giải có gợi ý từng bước → tự giải lại không gợi ý → 2 đề thi thử có chữa lỗi.",
-      "pros": [
-        "Hiểu bản chất, nhớ lâu, ít bị bất ngờ khi đề ra biến thể",
-        "Mỗi ngày nhẹ nhàng ~75 phút, ít áp lực, không phải thức khuya",
-        "Có thời gian giải lại cả 9 bài và làm 2 đề thi thử"
-      ],
-      "cons": [
-        "Phải bắt đầu sớm (cần ~25 ngày trước kỳ thi)",
-        "Tổng thời gian lớn nhất (~35 giờ)",
-        "Dễ mất nhịp hoặc quên phần đầu nếu bỏ nhiều ngày liên tiếp"
-      ]
-    },
-    {
-      "id": "steady",
-      "icon": "🚶",
-      "label": "Vừa phải",
-      "tagline": "Khoảng 2 tuần · ~1h40 mỗi ngày",
-      "dailyMins": 100,
-      "unit": "Ngày học",
-      "coverage": 100,
-      "depth": 4,
-      "exams": 2,
-      "fitFor": "Đa số sinh viên: đã học trên lớp, nắm sơ bộ nhưng hay quên công thức và bẫy đơn vị.",
-      "method": "Lướt lý thuyết trọng tâm → giải 9 bài có gợi ý → giải lại không gợi ý → 2 đề thi thử.",
-      "pros": [
-        "Cân bằng giữa hiểu và luyện: vẫn phủ 100% nội dung thi",
-        "Đủ thời gian cho 2 đề thi thử và chữa lỗi",
-        "Lịch đều đặn, dễ duy trì chuỗi ngày học"
-      ],
-      "cons": [
-        "Cần kỷ luật ~1h40 mỗi ngày trong 2 tuần",
-        "Ít thời gian đào sâu lý thuyết ngoài dạng bài",
-        "Nếu bỏ 2–3 ngày sẽ phải dồn sang lộ trình 2–3 ngày"
-      ]
-    },
-    {
-      "id": "fast",
-      "icon": "🏃",
-      "label": "Nhanh",
-      "tagline": "Khoảng 1 tuần · ~2 giờ mỗi ngày",
-      "dailyMins": 120,
-      "unit": "Ngày học",
-      "coverage": 95,
-      "depth": 3,
-      "exams": 1,
-      "fitFor": "Đã nắm kiến thức cơ bản, còn khoảng 1 tuần và muốn ôn có hệ thống.",
-      "method": "Học theo dạng bài: đọc nhanh công thức → giải có gợi ý → giải lại bấm giờ → 1 đề 60'.",
-      "pros": [
-        "Kiến thức còn \"nóng\" tới ngày thi",
-        "Tập trung vào đúng 4 trụ cột ăn điểm",
-        "Vẫn kịp 1 đề thi thử 60' và in Phao A4"
-      ],
-      "cons": [
-        "Cường độ ~2 giờ/ngày liên tục cả tuần",
-        "Bỏ qua phần đào sâu hình học tiết diện & mô phỏng",
-        "Sai bài nào thì ít thời gian quay lại làm lần hai"
-      ]
-    },
-    {
-      "id": "crash",
-      "icon": "🚀",
-      "label": "Cấp tốc",
-      "tagline": "Khoảng 3 ngày · ~3 giờ mỗi ngày",
-      "dailyMins": 180,
-      "unit": "Ngày học",
-      "coverage": 80,
-      "depth": 2,
-      "exams": 1,
-      "fitFor": "Chỉ còn vài ngày, cần phủ đủ các dạng bài chính và có 1 lần thi thử.",
-      "method": "Học thuộc khung lời giải từng dạng → giải theo gợi ý 1 lần → 1 đề 60' → dồn công thức vào Phao A4.",
-      "pros": [
-        "Phủ đủ 4 trụ cột thi (cột, dầm, dàn, liên kết) trong 3 ngày",
-        "Có 1 đề thi thử 60' để quen áp lực thời gian",
-        "Tận dụng tối đa Phao A4 vì thi mở tài liệu giấy"
-      ],
-      "cons": [
-        "Lý thuyết gần như bỏ qua — dễ hụt nếu đề hỏi biến thể",
-        "~3 giờ/ngày, khá mệt nếu còn môn khác",
-        "Không có thời gian giải lại không gợi ý"
-      ]
-    },
-    {
-      "id": "night",
-      "icon": "🌙",
-      "label": "One Night",
-      "tagline": "1 đêm · ~4–5 giờ chia 3 chặng",
-      "dailyMins": 95,
-      "unit": "Chặng",
-      "night": true,
-      "coverage": 60,
-      "depth": 1,
-      "exams": 0,
-      "fitFor": "Cứu cánh khi chỉ còn 1 buổi tối trước kỳ thi.",
-      "method": "Chỉ học khung lời giải các dạng ăn điểm nhất → chép công thức & bảng tra vào Phao A4 → ĐI NGỦ ≥ 5 tiếng.",
-      "pros": [
-        "Vẫn nắm được khung giải các dạng bài chính",
-        "Có sẵn Phao A4 mang vào phòng thi",
-        "Chừa thời gian ngủ để giữ đầu óc tỉnh táo"
-      ],
-      "cons": [
-        "Chỉ phủ ~60% nội dung, hiểu rất nông, nhớ ngắn hạn",
-        "Không có thi thử — dễ lúng túng về thời gian",
-        "Thức khuya làm giảm phong độ ngày thi; chỉ nên là phương án cuối"
       ]
     }
   ],
   "modules": [
-    { "id": "m01", "title": "Khởi động: làm quen web app, chọn tốc độ, bật Pomodoro", "chapters": [], "action": null, "targetId": null, "paperRefs": ["T01-A#RULE", "T01-A#CT"], "mins": { "sprint1": 10, "sprint2": 10, "sprint3": 10, "slow": 20, "steady": 15, "fast": 10, "crash": 10, "night": 5 } },
-    { "id": "m02", "title": "Ch.1–2: Vật liệu thép CCT34/38/42, TTGH 1 & 2, Bảng 1–3 (γ_c, độ võng)", "chapters": [1, 2], "action": "cheatsheet", "targetId": "steel-grades", "paperRefs": ["T02-A#CT", "T02-B#KT"], "mins": { "sprint1": 20, "sprint2": 30, "sprint3": 40, "slow": 90, "steady": 60, "fast": 35, "crash": 20, "night": 10 } },
-    { "id": "m03", "title": "Đổi đơn vị & cầu nối TCVN 5575:2012 ⇄ sách cũ, top bẫy 10ⁿ", "chapters": [2], "action": "bridge", "targetId": null, "paperRefs": ["T01-A#CT", "T01-B#KT"], "mins": { "sprint1": 15, "sprint2": 20, "sprint3": 25, "slow": 60, "steady": 45, "fast": 25, "crash": 15, "night": 10 } },
-    { "id": "m04", "title": "Hình học tiết diện I, hộp, 2L (A, I, W, S, i)", "chapters": [2], "action": "practice", "targetId": "P1", "paperRefs": ["T02-B#CT", "T14-A#KT"], "mins": { "sprint1": null, "sprint2": 20, "sprint3": 30, "slow": 90, "steady": 45, "fast": 20, "crash": null, "night": null } },
-    { "id": "m05", "title": "Ch.3: Thanh chịu kéo, lỗ thẳng hàng & so le — bài P6", "chapters": [3], "action": "practice", "targetId": "P6", "problemId": "P6", "paperRefs": ["T03-A#CT", "T03-B#VD"], "mins": { "sprint1": 30, "sprint2": 45, "sprint3": 50, "slow": 120, "steady": 90, "fast": 60, "crash": 40, "night": 25 } },
-    { "id": "m06", "title": "Ch.4: Cột đặc nén đúng tâm (λ, φ, ổn định) — bài P1", "chapters": [4], "action": "practice", "targetId": "P1", "problemId": "P1", "paperRefs": ["T04-A#CT", "T04-B#D8"], "mins": { "sprint1": 45, "sprint2": 65, "sprint3": 75, "slow": 180, "steady": 120, "fast": 80, "crash": 50, "night": 40 } },
-    { "id": "m07", "title": "Ch.5: Dầm tổ hợp hàn (σ, τ, σ_td, độ võng, ổn định cục bộ) — bài P2", "chapters": [5], "action": "practice", "targetId": "P2", "problemId": "P2", "paperRefs": ["T07-A#CT", "T08-A#CT"], "mins": { "sprint1": 55, "sprint2": 80, "sprint3": 90, "slow": 210, "steady": 150, "fast": 90, "crash": 60, "night": 45 } },
-    { "id": "m08", "title": "Ch.6: Dàn & điểm giằng (l_ox, l_oy, thanh 2L) — bài P3", "chapters": [6], "action": "practice", "targetId": "P3", "problemId": "P3", "paperRefs": ["T09-A#CT", "T14-B#KT"], "mins": { "sprint1": 40, "sprint2": 55, "sprint3": 65, "slow": 150, "steady": 100, "fast": 70, "crash": 45, "night": 30 } },
-    { "id": "m09", "title": "Ch.7: Liên kết hàn góc chịu V + M — bài P4", "chapters": [7], "action": "practice", "targetId": "P4", "problemId": "P4", "paperRefs": ["T10-A#CT", "T10-B#VD"], "mins": { "sprint1": 40, "sprint2": 55, "sprint3": 65, "slow": 150, "steady": 100, "fast": 60, "crash": 40, "night": 35 } },
-    { "id": "m10", "title": "Ch.7: Liên kết bu lông chịu V + M — bài P5", "chapters": [7], "action": "practice", "targetId": "P5", "problemId": "P5", "paperRefs": ["T11-A#CT", "T11-B#VD"], "mins": { "sprint1": 40, "sprint2": 55, "sprint3": 65, "slow": 150, "steady": 100, "fast": 60, "crash": 40, "night": 35 } },
-    { "id": "m18", "title": "Ch.4: Cột hộp □300×120×6 & ổn định cục bộ bản thành — bài P7", "chapters": [4], "action": "practice", "targetId": "P7", "problemId": "P7", "paperRefs": ["T05-A#VD", "T04-B#D8"], "mins": { "sprint1": 25, "sprint2": 45, "sprint3": 55, "slow": 120, "steady": 90, "fast": 45, "crash": 30, "night": null } },
-    { "id": "m19", "title": "Ch.5–6: Công xôn [L_cx] & thanh ống xẻ rãnh 6mm — bài P8", "chapters": [5, 6], "action": "practice", "targetId": "P8", "problemId": "P8", "paperRefs": ["T07-B#VD", "T03-B#VD"], "mins": { "sprint1": 20, "sprint2": 45, "sprint3": 50, "slow": 120, "steady": 90, "fast": 45, "crash": 30, "night": null } },
-    { "id": "m20", "title": "Ch.7.4: Nối phân đoạn dầm PL1/PL2 (hàn & bulông) — bài P9", "chapters": [7], "action": "practice", "targetId": "P9", "problemId": "P9", "paperRefs": ["T12-A#CT", "T12-B#VD"], "mins": { "sprint1": null, "sprint2": 50, "sprint3": 55, "slow": 120, "steady": 90, "fast": 45, "crash": null, "night": null } },
-    { "id": "m11", "title": "Trực quan bản chất cơ học bằng 3 widget mô phỏng", "chapters": [4, 5, 6], "action": "widgets", "targetId": null, "paperRefs": ["T08-A#CT", "T11-A#CT"], "mins": { "sprint1": null, "sprint2": null, "sprint3": 20, "slow": 60, "steady": 30, "fast": 15, "crash": null, "night": null } },
-    { "id": "m12", "title": "Giải lại 9 bài KHÔNG mở gợi ý, bấm giờ từng bài", "chapters": [3, 4, 5, 6, 7], "action": "practice", "targetId": "P1", "paperRefs": ["T01-A#RULE", "T14-A#KT"], "mins": { "sprint1": null, "sprint2": null, "sprint3": 55, "slow": 180, "steady": 120, "fast": 60, "crash": null, "night": null } },
-    { "id": "m13", "title": "Thi thử đề chuẩn 90 phút (Phòng thi)", "chapters": [4, 5, 6, 7], "action": "exam", "targetId": "exam-90", "fixed": true, "paperRefs": ["T01-A#RULE", "T15-A#CT"], "mins": { "sprint1": null, "sprint2": 95, "sprint3": 95, "slow": 100, "steady": 100, "fast": null, "crash": null, "night": null } },
-    { "id": "m14", "title": "Chữa lỗi sau thi thử & vá các ô Đỏ/Vàng trên bản đồ nhiệt", "chapters": [], "action": "practice", "targetId": null, "paperRefs": ["T16-A#WARN", "T16-B#WARN"], "mins": { "sprint1": 15, "sprint2": 20, "sprint3": 25, "slow": 90, "steady": 60, "fast": 30, "crash": 20, "night": null } },
-    { "id": "m15", "title": "Thi thử nước rút 60 phút (Phòng thi)", "chapters": [4, 5, 6, 7], "action": "exam", "targetId": "exam-60", "fixed": true, "paperRefs": ["T01-A#RULE", "T04-B#D8"], "mins": { "sprint1": 60, "sprint2": null, "sprint3": 65, "slow": 70, "steady": 70, "fast": 70, "crash": 70, "night": null } },
-    { "id": "m16", "title": "Hoàn thiện & in Phao A4 (đề mở tài liệu giấy)", "chapters": [], "action": "cheatsheet", "targetId": null, "paperRefs": ["T01-A#RULE", "T14-A#KT"], "mins": { "sprint1": 15, "sprint2": 20, "sprint3": 15, "slow": 60, "steady": 45, "fast": 40, "crash": 30, "night": 25 } },
-    { "id": "m17", "title": "Rà 8 bẫy kinh điển, chuẩn bị máy tính & nghỉ ngơi trước giờ thi", "chapters": [], "action": "cheatsheet", "targetId": "exam-traps", "paperRefs": ["T16-A#WARN", "T01-B#WARN"], "mins": { "sprint1": 10, "sprint2": 10, "sprint3": 10, "slow": 30, "steady": 30, "fast": 20, "crash": 15, "night": 15 } }
+    { "id": "m01", "title": "Khởi động: làm quen web app, chọn tốc độ, bật Pomodoro", "chapters": [], "action": null, "targetId": null, "paperRefs": ["T01-A#RULE", "T01-A#CT"], "mins": { "sprint1": 10, "sprint2": 10, "sprint3": 15 } },
+    { "id": "m02", "title": "Ch.1–2: Vật liệu thép CCT34/38/42, TTGH 1 & 2, Bảng 1–3 (γ_c, độ võng)", "chapters": [1, 2], "action": "cheatsheet", "targetId": "steel-grades", "paperRefs": ["T02-A#CT", "T02-B#KT"], "mins": { "sprint1": 25, "sprint2": 45, "sprint3": 60 } },
+    { "id": "m03", "title": "Đổi đơn vị & cầu nối TCVN 5575:2012 ⇄ sách cũ, top bẫy 10ⁿ", "chapters": [2], "action": "bridge", "targetId": null, "paperRefs": ["T01-A#CT", "T01-B#KT"], "mins": { "sprint1": 15, "sprint2": 30, "sprint3": 40 } },
+    { "id": "m04", "title": "Hình học tiết diện I, hộp, 2L (A, I, W, S, i)", "chapters": [2], "action": "practice", "targetId": "P1", "paperRefs": ["T02-B#CT", "T14-A#KT"], "mins": { "sprint1": null, "sprint2": 30, "sprint3": 45 } },
+    { "id": "m05", "title": "Ch.3: Thanh chịu kéo, lỗ thẳng hàng & so le — bài P6", "chapters": [3], "action": "practice", "targetId": "P6", "problemId": "P6", "paperRefs": ["T03-A#CT", "T03-B#VD"], "mins": { "sprint1": 35, "sprint2": 60, "sprint3": 80 } },
+    { "id": "m06", "title": "Ch.4: Cột đặc nén đúng tâm (λ, φ, ổn định) — bài P1", "chapters": [4], "action": "practice", "targetId": "P1", "problemId": "P1", "paperRefs": ["T04-A#CT", "T04-B#D8"], "mins": { "sprint1": 50, "sprint2": 90, "sprint3": 120 } },
+    { "id": "m07", "title": "Ch.5: Dầm tổ hợp hàn (σ, τ, σ_td, độ võng, ổn định cục bộ) — bài P2", "chapters": [5], "action": "practice", "targetId": "P2", "problemId": "P2", "paperRefs": ["T07-A#CT", "T08-A#CT"], "mins": { "sprint1": 60, "sprint2": 110, "sprint3": 140 } },
+    { "id": "m08", "title": "Ch.6: Dàn & điểm giằng (l_ox, l_oy, thanh 2L) — bài P3", "chapters": [6], "action": "practice", "targetId": "P3", "problemId": "P3", "paperRefs": ["T09-A#CT", "T14-B#KT"], "mins": { "sprint1": 45, "sprint2": 75, "sprint3": 100 } },
+    { "id": "m09", "title": "Ch.7: Liên kết hàn góc chịu V + M — bài P4", "chapters": [7], "action": "practice", "targetId": "P4", "problemId": "P4", "paperRefs": ["T10-A#CT", "T10-B#VD"], "mins": { "sprint1": 45, "sprint2": 70, "sprint3": 95 } },
+    { "id": "m10", "title": "Ch.7: Liên kết bu lông chịu V + M — bài P5", "chapters": [7], "action": "practice", "targetId": "P5", "problemId": "P5", "paperRefs": ["T11-A#CT", "T11-B#VD"], "mins": { "sprint1": 45, "sprint2": 70, "sprint3": 95 } },
+    { "id": "m18", "title": "Ch.4: Cột hộp □300×120×6 & ổn định cục bộ bản thành — bài P7", "chapters": [4], "action": "practice", "targetId": "P7", "problemId": "P7", "paperRefs": ["T05-A#VD", "T04-B#D8"], "mins": { "sprint1": 30, "sprint2": 65, "sprint3": 85 } },
+    { "id": "m19", "title": "Ch.5–6: Công xôn [L_cx] & thanh ống xẻ rãnh 6mm — bài P8", "chapters": [5, 6], "action": "practice", "targetId": "P8", "problemId": "P8", "paperRefs": ["T07-B#VD", "T03-B#VD"], "mins": { "sprint1": 20, "sprint2": 60, "sprint3": 80 } },
+    { "id": "m20", "title": "Ch.7.4: Nối phân đoạn dầm PL1/PL2 (hàn & bulông) — bài P9", "chapters": [7], "action": "practice", "targetId": "P9", "problemId": "P9", "paperRefs": ["T12-A#CT", "T12-B#VD"], "mins": { "sprint1": null, "sprint2": 65, "sprint3": 85 } },
+    { "id": "m11", "title": "Trực quan bản chất cơ học bằng 3 widget mô phỏng", "chapters": [4, 5, 6], "action": "widgets", "targetId": null, "paperRefs": ["T08-A#CT", "T11-A#CT"], "mins": { "sprint1": null, "sprint2": null, "sprint3": 35 } },
+    { "id": "m12", "title": "Giải lại 9 bài KHÔNG mở gợi ý, bấm giờ từng bài", "chapters": [3, 4, 5, 6, 7], "action": "practice", "targetId": "P1", "paperRefs": ["T01-A#RULE", "T14-A#KT"], "mins": { "sprint1": null, "sprint2": null, "sprint3": 110 } },
+    { "id": "m13", "title": "Thi thử đề chuẩn 90 phút (Phòng thi)", "chapters": [4, 5, 6, 7], "action": "exam", "targetId": "exam-90", "fixed": true, "paperRefs": ["T01-A#RULE", "T15-A#CT"], "mins": { "sprint1": null, "sprint2": 100, "sprint3": 100 } },
+    { "id": "m14", "title": "Chữa lỗi sau thi thử & vá các ô Đỏ/Vàng trên bản đồ nhiệt", "chapters": [], "action": "practice", "targetId": null, "paperRefs": ["T16-A#WARN", "T16-B#WARN"], "mins": { "sprint1": 15, "sprint2": 35, "sprint3": 45 } },
+    { "id": "m15", "title": "Thi thử nước rút 60 phút (Phòng thi)", "chapters": [4, 5, 6, 7], "action": "exam", "targetId": "exam-60", "fixed": true, "paperRefs": ["T01-A#RULE", "T04-B#D8"], "mins": { "sprint1": 60, "sprint2": null, "sprint3": 70 } },
+    { "id": "m16", "title": "Hoàn thiện & in Phao A4 (đề mở tài liệu giấy)", "chapters": [], "action": "cheatsheet", "targetId": null, "paperRefs": ["T01-A#RULE", "T14-A#KT"], "mins": { "sprint1": 15, "sprint2": 25, "sprint3": 25 } },
+    { "id": "m17", "title": "Rà 8 bẫy kinh điển, chuẩn bị máy tính & nghỉ ngơi trước giờ thi", "chapters": [], "action": "cheatsheet", "targetId": "exam-traps", "paperRefs": ["T16-A#WARN", "T01-B#WARN"], "mins": { "sprint1": 10, "sprint2": 20, "sprint3": 15 } }
   ],
   "heatmapTopics": [
     { "id": "ht-units", "chapter": 2, "title": "Vật liệu CCT & Đổi đơn vị 10ⁿ", "pillar": "Nền tảng", "problemId": "P6", "defaultStatus": "yellow" },

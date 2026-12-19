@@ -31,8 +31,9 @@
     const cmp = R().compare(st);
     const curPlan = R().plan(st);
     const cur = curPlan.pace;
-    const sliderMins = st.dailyMinsOverride || cur.dailyMins;
-    const maxSlider = Math.max(480, cur.dailyMins || 480);
+    const minDaily = R().MIN_DAILY_MINS || 480;
+    const sliderMins = Math.max(minDaily, st.dailyMinsOverride || curPlan.budget || cur.dailyMins || minDaily);
+    const maxSlider = Math.max(720, sliderMins);
     const recRow = cmp.rows.find((r) => r.pace.id === cmp.recommended);
     const daysLeft = cmp.daysLeft;
 
@@ -112,11 +113,11 @@
             <div class="seg">${levels}</div>
           </div>
           <div class="pace-field">
-            <div class="pace-label">2. Thời gian bạn có mỗi ngày: <strong id="pace-hours-lbl">${R().fmtMins(sliderMins)}</strong>
-              ${st.dailyMinsOverride ? '<button type="button" class="link-btn" data-reset-hours>↺ theo mặc định của tốc độ</button>' : ''}
+            <div class="pace-label">2. Thời gian bạn có mỗi ngày (tối thiểu 8 giờ): <strong id="pace-hours-lbl">${R().fmtMins(sliderMins)}</strong>
+              ${st.dailyMinsOverride ? '<button type="button" class="link-btn" data-reset-hours>↺ về mặc định 8 giờ/ngày</button>' : ''}
             </div>
-            <input type="range" id="pace-hours" min="30" max="${maxSlider}" step="15" value="${sliderMins}" aria-label="Số phút học mỗi ngày" ${cur.night ? 'disabled' : ''}/>
-            <div class="pace-hint">${cur.night ? 'One Night luôn chia thành các chặng ~95 phút trong 1 đêm.' : 'Kéo để xem mỗi tốc độ sẽ mất bao nhiêu ngày với quỹ thời gian của bạn.'}</div>
+            <input type="range" id="pace-hours" min="${minDaily}" max="${maxSlider}" step="30" value="${sliderMins}" aria-label="Số phút học mỗi ngày (tối thiểu 8 giờ)"/>
+            <div class="pace-hint">Yêu cầu tối thiểu 8 giờ ròng/ngày (tối đa 12 giờ/ngày). Kéo để xem lại phân bổ số ngày học.</div>
           </div>
           <div class="pace-rec">
             <div class="pace-label">3. Gợi ý</div>
