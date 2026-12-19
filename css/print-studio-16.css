@@ -163,6 +163,26 @@
   .studio16-zoom-100 #studio16-deck {
     zoom: 1;
   }
+  @media (max-width: 1024px) {
+    .studio16-zoom-wrap {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .studio16-zoom-100 #studio16-deck {
+      zoom: 0.78;
+    }
+  }
+  @media (max-width: 767px) {
+    .studio16-toolbar {
+      padding: 10px 11px;
+    }
+    .studio16-zoom-100 #studio16-deck,
+    .studio16-zoom-85 #studio16-deck,
+    .studio16-zoom-70 #studio16-deck {
+      zoom: 0.44;
+    }
+  }
 }
 
 /* Standalone print HTML support */
