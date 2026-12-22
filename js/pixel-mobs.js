@@ -1,6 +1,7 @@
 /* ==========================================================================
-   BK-STEEL SPRINT — TINY PIXEL ENGINEERING MOBS (BOTTOM PATROL MASCOTS)
-   5 tiny crisp pixel-art sprites (22–28px) scurrying along the bottom edge:
+   BK-STEEL SPRINT — ENGINEERING MOBS (BOTTOM PATROL MASCOTS)
+   Drawn in real 3D by js/linh-vat-3d.js (76px, 54px on phones). The 12×12 pixel SVGs below are
+   only the fallback for browsers without WebGL.
    1. Mini BK Engineer  2. Weld-Bot N42  3. Walking M20 Bolt
    4. Site Hardhat Cat  5. Mini I-Beam Crane Cart
    Click any mob for a cute hop + HCMUT CI2133 steel tip bubble!
@@ -150,7 +151,7 @@
     'Cậu giỏi hơn cậu nghĩ đó. Làm thêm 1 bài nữa nhé!',
     'Trời ơi chóng mặt quá! Thôi cậu học bài đi cho tớ yên 😵',
     'Tớ mà rơi là hỏng mất công thức σ_td đó, cẩn thận!',
-    'Còn mấy ngày nữa là 23/12 rồi — tập trung nào chiến hữu!',
+    'Sắp tới giờ thi rồi — tập trung nào chiến hữu!',
     'Mỗi lần kéo tớ là phải giải thêm 1 bước tự luận nha, giao kèo đó!',
     'Đừng lo, ai cũng từng sai bậc 10ⁿ. Làm lại là đúng thôi!',
     'Uống ngụm nước, duỗi vai, rồi chiến tiếp nhé! 💧',
@@ -164,6 +165,9 @@
     'Đã tiếp đất. Quay lại bài tập nào! 📐'
   ];
   const GRAVITY = 2400;     // px/s²
+  const HOP_MS = 720;
+  const mobSize = () => (window.innerWidth < 768 ? 54 : 76);
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
   const DRAG_THRESHOLD = 5; // px before a press becomes a drag (a plain click still pokes)
 
   class PixelMobController {
@@ -177,11 +181,13 @@
       this.lastTime = performance.now();
       this.reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.mobs = [];
+      try { this.r3d = window.LV3D ? window.LV3D.tao() : null; } catch (_) { this.r3d = null; }
+      this.size = mobSize();
 
       this.buildMobs();
       this.syncVisibility();
       document.addEventListener('visibilitychange', () => this.syncVisibility());
-      window.addEventListener('resize', () => this.clampPositions(), { passive: true });
+      window.addEventListener('resize', () => { this.applySize(); this.clampPositions(); }, { passive: true });
     }
 
     buildMobs() {
@@ -193,15 +199,20 @@
         el.className = 'pixel-mob no-vibrate';
         el.setAttribute('aria-label', spec.name);
         el.setAttribute('title', `${spec.name} — Click để nhận mẹo thi!`);
-        el.innerHTML = `<span class="mob-sprite">${spec.svg}</span><span class="mob-bubble"></span>`;
+        el.tabIndex = -1; // the track is aria-hidden
+        el.innerHTML = `<span class="mob-shadow"></span><span class="mob-sprite${this.r3d ? ' d3' : ''}">${this.r3d ? '<canvas></canvas>' : spec.svg}</span><span class="mob-bubble"></span>`;
         this.track.appendChild(el);
 
         const mob = {
           spec,
           el,
           sprite: el.querySelector('.mob-sprite'),
+          canvas: el.querySelector('canvas'),
+          shadow: el.querySelector('.mob-shadow'),
+          // 3D pose state: yaw, walk amount, lifted amount, squash spring, next blink
+          yaw: 0, walk: 0, lift: 0, sq: 0, sqv: 0, blinkAt: 1500 + idx * 900,
           bubble: el.querySelector('.mob-bubble'),
-          x: Math.round(((idx + 0.5) / MOBS_SPEC.length) * (vw - 60)),
+          x: Math.round(((idx + 0.5) / MOBS_SPEC.length) * (vw - this.size)),
           dir: idx % 2 === 0 ? 1 : -1,
           pauseUntil: 0,
           bobPhase: idx * 1.3,
@@ -228,9 +239,51 @@
 
         return mob;
       });
+      this.applySize();
+    }
+
+    applySize() {
+      this.size = mobSize();
+      this.track.style.setProperty('--mob', this.size + 'px');
+    }
+
+    // Eased 3D pose for one mob; returns what js/linh-vat-3d.js needs to draw it
+    pose(mob, now, dt) {
+      const ease = (a, b, k) => a + (b - a) * (1 - Math.exp(-k * dt));
+      const held = mob.dragging || mob.falling;
+      const walking = !held && now >= mob.pauseUntil && now >= mob.hopUntil;
+      mob.walk = ease(mob.walk, walking ? 1 : 0, 9);
+      mob.lift = ease(mob.lift, held ? 1 : 0, 14);
+      // Walks in three-quarter view, turns to the viewer when it stops
+      mob.yaw = ease(mob.yaw, walking ? mob.dir * 0.95 : held ? mob.swing * 0.03 : Math.sin(now / 1100 + mob.bobPhase) * 0.25, 7);
+      mob.sqv += (-mob.sq * 420 - mob.sqv * 15) * dt;
+      mob.sq += mob.sqv * dt;
+      const hop = clamp01((mob.hopUntil - now) / HOP_MS);
+      if (now > mob.blinkAt + 150) mob.blinkAt = now + 1600 + Math.random() * 3200;
+      const b = (now - mob.blinkAt) / 150;
+      const turn = hop > 0 ? (1 - hop) * (1 - hop) * (1 + 2 * hop) * Math.PI * 2 : 0;
+      return {
+        ten: mob.spec.id,
+        anh: mob.canvas,
+        quay: mob.yaw + turn,
+        bep: Math.max(0.7, Math.min(1.25, 1 + mob.sq + (hop > 0 ? Math.sin(hop * Math.PI) * 0.06 : 0))),
+        q: { d: mob.bobPhase, di: mob.walk, nhac: mob.lift, vui: hop > 0 ? clamp01(Math.sin(hop * Math.PI) * 2.2) : 0, mo: b > 0 && b < 1 ? Math.abs(1 - 2 * b) : 1, t: now / 1000 + mob.quoteIdx * 0.01 }
+      };
+    }
+
+    draw3d(now) {
+      if (!this.r3d) return;
+      const gap = now - (this.last3d || 0);
+      if (gap < (this.size < 60 ? 30 : 15)) return; // about 30 fps on phones, 60 on desktop
+      this.last3d = now;
+      const dt = Math.min(0.04, gap / 1000);
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const px = Math.round(this.size * 1.475 * Math.max(1.5, dpr));
+      this.r3d.ve(this.mobs.map((m) => this.pose(m, now, dt)), px, document.documentElement.dataset.mode === 'light');
     }
 
     say(mob, text, ms, wrap) {
+      this.mobs.forEach((m) => { if (m !== mob) m.bubble.classList.remove('show'); }); // one speaker at a time
       mob.bubble.textContent = text;
       mob.bubble.classList.toggle('wrap', !!wrap);
       mob.bubble.classList.add('show');
@@ -254,11 +307,12 @@
 
     pokeMob(mob) {
       const now = performance.now();
-      mob.hopUntil = now + 380;
-      mob.pauseUntil = now + 1100;
+      mob.hopUntil = now + HOP_MS;
+      mob.sqv = -3.2;
+      mob.pauseUntil = now + 2700; // stands still while its tip is being read
       const text = mob.spec.quotes[mob.quoteIdx % mob.spec.quotes.length];
       mob.quoteIdx += 1;
-      this.say(mob, text, 2600, false);
+      this.say(mob, text, 2600, true);
     }
 
     /* ---------- Drag & drop: pick a mob up, it talks; let go, it falls back with a bounce ---------- */
@@ -311,8 +365,8 @@
 
     dragTo(mob, cx, cy) {
       const tr = this.track.getBoundingClientRect();
-      const w = mob.spec.w;
-      const h = mob.spec.h;
+      const w = this.size;
+      const h = this.size;
       const nx = Math.max(0, Math.min(window.innerWidth - w, cx - w / 2));
       const ny = Math.min(0, Math.max(-(tr.bottom - h), cy - tr.bottom + h / 2));
       mob.swing = Math.max(-18, Math.min(18, (nx - mob.x) * 1.6));
@@ -339,6 +393,7 @@
       mob.vy = 0;
       mob.falling = false;
       mob.swing = 0;
+      mob.sqv = -4.5;           // squash on touchdown, springs back
       mob.pauseUntil = performance.now() + 900;
       this.say(mob, DROP_LINES[Math.floor(Math.random() * DROP_LINES.length)], 2400, true);
     }
@@ -346,20 +401,24 @@
     render(mob, now) {
       let hopY = 0;
       if (now < mob.hopUntil) {
-        const p = (mob.hopUntil - now) / 380;
-        hopY = -Math.sin(p * Math.PI) * 12;
+        const p = (mob.hopUntil - now) / HOP_MS;
+        hopY = -Math.sin(p * Math.PI) * this.size * 0.42;
       }
       const walking = !mob.dragging && !mob.falling && now >= mob.pauseUntil;
-      const stepBob = walking ? Math.abs(Math.sin(mob.bobPhase)) * -2.5 : 0;
+      const stepBob = walking ? Math.abs(Math.sin(mob.bobPhase)) * -this.size * 0.045 : 0;
       const yOffset = mob.y + hopY + stepBob;
       const rot = mob.dragging ? mob.swing + Math.sin(now / 90) * 6 : mob.falling ? mob.swing : 0;
       mob.el.style.transform = `translate3d(${mob.x.toFixed(1)}px, ${yOffset.toFixed(1)}px, 0)`;
       // Only the sprite swings; the speech bubble stays level and readable
-      mob.sprite.style.transform = `rotate(${rot.toFixed(1)}deg) scaleX(${mob.dir < 0 ? -1 : 1})`;
+      mob.sprite.style.transform = `rotate(${rot.toFixed(1)}deg) scaleX(${!this.r3d && mob.dir < 0 ? -1 : 1})`;
+      // The shadow stays on the ground and fades as the mob rises
+      const high = clamp01(-yOffset / (this.size * 2.2));
+      mob.shadow.style.transform = `translate3d(0, ${(-yOffset).toFixed(1)}px, 0) scale(${(1 - high * 0.55).toFixed(2)})`;
+      mob.shadow.style.opacity = (1 - high * 0.8).toFixed(2);
     }
 
     clampPositions() {
-      const maxX = Math.max(40, window.innerWidth - 36);
+      const maxX = Math.max(40, window.innerWidth - this.size - 4);
       this.mobs.forEach((m) => {
         if (m.x > maxX) m.x = maxX;
         if (m.x < 8) m.x = 8;
@@ -413,9 +472,7 @@
       const dt = Math.min(0.05, (now - this.lastTime) / 1000);
       this.lastTime = now;
       const minX = 8;
-      // Leave room on the right for the Co-Study pill on desktop
-      const rightPad = window.innerWidth >= 768 ? 310 : 34;
-      const maxX = Math.max(120, window.innerWidth - rightPad);
+      const maxX = Math.max(120, window.innerWidth - this.size - 8);
 
       for (const m of this.mobs) {
         if (m.dragging) {
@@ -431,6 +488,7 @@
             if (m.vy > 260) {
               m.y = 0;
               m.vy = -m.vy * 0.32;     // small bounce
+              m.sqv = -4;
             } else {
               this.land(m);
             }
@@ -441,7 +499,7 @@
 
         if (now >= m.pauseUntil) {
           m.x += m.dir * m.spec.speed * dt;
-          m.bobPhase += dt * (m.spec.speed * 0.32);
+          m.bobPhase += dt * (m.spec.speed * 0.2);
 
           if (m.x <= minX) {
             m.x = minX;
@@ -462,6 +520,7 @@
         if (m.x > maxX + 1) { m.dir = -1; }
         this.render(m, now);
       }
+      this.draw3d(now);
 
       this.rafId = requestAnimationFrame((t) => this.tick(t));
     }
