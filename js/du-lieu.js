@@ -245,7 +245,7 @@ const TRANG = [
   ['Dạng 1: thanh dàn chịu nén, các bước', 'dan', 'l0x l0y giằng độ mảnh lambda phi ổn định bề dày bản mã tbm ix iy cánh xiên bụng 120 150'],
   ['Dạng 1: bài mẫu', 'dan', 'ống d108 2l125 đề thầy dặn ceac ef 2l80x8 mọi nút được giằng'],
   ['Dạng 2: thanh kéo; Dạng 3: nội lực dàn', 'dan', 'diện tích thực an lỗ so le rãnh phản lực mặt cắt tách nút nội lực'],
-  ['Dạng 2, 3: bài mẫu', 'dan', 'cd ih ah nội lực dàn câu chữ chép vào bài thanh kéo'],
+  ['Dạng 2, 3: bài mẫu', 'dan', 'cd ih ah nội lực dàn câu chữ chép vào bài thanh kéo không đạt đề xuất'],
   ['Dạng 4: bền dầm, các bước', 'dam', 'sigma tau tương đương mômen lực cắt công xôn đơn giản ứng suất cục bộ tải đều giữa nhịp gối xét ba chỗ'],
   ['Dạng 4: bài mẫu', 'dam', 'i570 i600 hk211 trọng lượng bản thân'],
   ['Dạng 5: mặt bích, các bước', 'lk', 'bu lông chịu kéo tâm quay hàng đường kính không cho bề dày bản hỏi d'],
@@ -265,13 +265,14 @@ const TRANG = [
   ['Dự phòng dầm: ổn định cục bộ, đổi tiết diện', 'phu', 'sườn cứng bụng cánh thay đổi tiết diện'],
   ['Dự phòng: φb, sườn gối, hàn ba cạnh', 'phu', 'phi b psi alpha hàn cánh bụng sườn gối lệch tâm xoắn'],
   ['Đề 23/12/2021 giải trọn (1)', 'thi', 'dầm hai bụng võng mặt bích'],
-  ['Đề 23/12/2021 giải trọn (2), ô ghi chú', 'thi', 'cột ống dàn ac ao ghi chú'],
+  ['Đề 23/12/2021 giải trọn (2), ô ghi chú', 'thi', 'cột ống dàn ac ao ghi chú không đạt'],
   ['Dự phòng: bu lông xoay, bản bụng, gom tải', 'phu', 'bu lông trong mặt phẳng lệch tâm bản bụng tải mái cường độ cao ma sát gamma c fhb'],
   ['Lý thuyết ngắn, chỗ các nguồn khác nhau', 'phu', 'lý thuyết ưu nhược điểm phá hoại dẻo giòn cần đối chiếu'],
   ['Rà bài trước khi nộp', 'nen', 'soát lỗi kết quả hợp lý']
 ].map(([ten, nhom, tk], i) => ({ so: i + 1, ten, nhom, tk }));
 
-/* ---------- 4. Bài tập. hoi: {n nhãn, u đơn vị, a đáp số, bay: [[giá trị sai, lời nhắc]], chap: [[giá trị khác vẫn nhận, ghi chú]], goi gợi ý}
+/* ---------- 4. Bài tập. hoi: {n nhãn, u đơn vị, a đáp số, bay: [[giá trị sai, lời nhắc]], chap: [[giá trị khác vẫn nhận, ghi chú]],
+   chapKhi: [{v, o, bang, loi}] chỉ nhận v khi ô số o (đếm từ 0) của cùng bài gần bằng bang, xét trước bay; phanSo: 1 nếu a là mẫu số của 1/a; phu: true là ô phụ, không tính điểm; goi gợi ý}
    hoặc {n, chon: [...], a: chỉ số} ---------- */
 const DAT = ['ĐẠT', 'KHÔNG ĐẠT'];
 const BAI = {
@@ -351,7 +352,7 @@ d3c2: { mau: '10A và 9C', ten: 'Đề CEAC câu 2.1, 2.2: hai kiểu đường 
     { n: R`Hàn góc: $\tau$`, u: 'kN/cm²', a: 7.31, tol: 0.03, goi: R`$M=5400$, $V=72$, $A_w=86,4$` },
     { n: R`Giới hạn $\gamma_c(\beta f_w)_{min}$`, u: 'kN/cm²', a: 11.34, bay: [[12.6, 'Chưa nhân γc = 0,9.']], goi: '0,9·12,6' },
     { n: 'Kết luận cả hai', chon: DAT, a: 0 },
-    { n: R`Bổ sung, đối đầu: $\sigma_{td}$`, u: 'kN/cm²', a: 4.19, tol: 0.012, bay: [[3.64, 'Đó là σ. Còn thêm 3τ² dưới căn, τ = 1,20.']], goi: R`$\sqrt{3,64^2+3\cdot1,20^2}$, so với $1,15\cdot16,03=18,43$` }],
+    { n: R`Bổ sung, đối đầu: $\sigma_{td}$`, phu: true, u: 'kN/cm²', a: 4.19, tol: 0.012, bay: [[3.64, 'Đó là σ. Còn thêm 3τ² dưới căn, τ = 1,20.']], goi: R`$\sqrt{3,64^2+3\cdot1,20^2}$, so với $1,15\cdot16,03=18,43$` }],
   giai: R`Đối đầu: $M=24$ kN·m, $\sigma=2400/658,5=3,64\le16,03$; $\tau=\dfrac{48\cdot394,9}{9877\cdot1,6}=1,20\le10,94$; $\sigma_{td}=\sqrt{3,64^2+3\cdot1,20^2}=4,19\le1,15\cdot16,03=18,43$.<br>Hàn góc: $M=54$ kN·m, $V=72$ kN; $A_w=86,4$; $I_w=11822$; $W_w=743,5$; $\tau=\sqrt{7,26^2+0,83^2}=7,31\le11,34$. <b>Đạt.</b>` },
 
 d3c23: { mau: '5B', ten: 'Đề CEAC câu 2.3: mặt bích 12 bu lông', nguon: 'Đề CEAC', diem: 2, dang: ['bich'], phut: 10, hinh: ['ceac3.svg'],
@@ -505,7 +506,7 @@ x9: { ten: 'Bản công xôn hàn hai đường đứng', nguon: 'số mới', m
   giai: R`$l_w=24$; $A_w=48$; $W_w=192$. $\tau=\sqrt{13,02^2+3,13^2}=13,4>12,6$. <b>Không đạt.</b> Kéo dài đường hàn, tăng $h_f$ (không quá $1,2t_{min}$) hoặc dùng que N50.` },
 x11: { ten: 'Dầm I40: võng và tải cho phép', nguon: 'số mới', moi: 1, dang: ['vong'], phut: 7, hinh: [],
   de: R`Dầm đơn giản I40 ($I_x=19062$; $W_x=953$), $L=8$ m, $q^c=18$ kN/m, $\gamma=1,2$, $f=21$, $\gamma_c=0,9$, $[\Delta/L]=1/250$.`,
-  hoi: [{ n: 'Δ/L bằng 1 chia cho', u: '', a: 333.6, tol: 0.01, bay: [[278, 'Bạn dùng q = 21,6. Võng dùng tải tiêu chuẩn 18.']], goi: R`$\dfrac{384EI}{5q^cL^3}$ với $q^c=0,18$ kN/cm` },
+  hoi: [{ n: 'Δ/L bằng 1 chia cho', u: '', phanSo: 1, a: 333.6, tol: 0.01, bay: [[278, 'Bạn dùng q = 21,6. Võng dùng tải tiêu chuẩn 18.']], goi: R`$\dfrac{384EI}{5q^cL^3}$ với $q^c=0,18$ kN/cm` },
     { n: R`$[q^c]$ theo bền`, u: 'kN/m', a: 18.76, tol: 0.01, bay: [[22.5, 'Đó là tải tính toán. Chia 1,2.']], goi: R`$\dfrac{8W\gamma_cf}{\gamma L^2}$` },
     { n: R`$[q^c]$ theo võng`, u: 'kN/m', a: 24.02, tol: 0.01, goi: R`$\dfrac{384EI}{5L^3}\cdot\dfrac1{250}$` },
     { n: 'Điều kiện khống chế', chon: ['Bền', 'Độ võng'], a: 0 }],
@@ -534,10 +535,10 @@ m11: { ten: 'Câu 1.1: bền dầm', nguon: 'Đề mô phỏng', diem: 2, dang: 
   giai: R`$q=42$; $M=525$ kN·m; $V=210$ kN. $I_x=100124$; $W_x=2860,7$; $S_f=1155,8$; $S_x=1612,8$. $\sigma=18,35\le18,86$; $\tau=\dfrac{210\cdot1612,8}{100124\cdot0,8}=4,23\le10,94$. Cách gối 2,5 m: $M=393,75$; $V=105$; $\sigma_1=13,29$; $\tau_1=1,52$; $\sigma_{td}=13,55\le21,69$. <b>Đạt.</b> (Dạng 4)` },
 m12: { ten: 'Câu 1.2: điểm giằng', nguon: 'Đề mô phỏng', diem: 1, dang: ['giang'], phut: 6, hinh: [],
   de: 'Dầm trên chưa có giằng. Có được bỏ qua kiểm tra ổn định tổng thể không? Nếu không, cần ít nhất mấy điểm giằng trung gian?',
-  hoi: [{ n: R`$l_{0,max}$`, u: 'm', a: 4.82, tol: 0.012, chap: [[5.58, 'Theo hàng 0,41 của Bảng 13 (đoạn dầm giữa các điểm giằng). Tập dùng hàng 0,35, thiên an toàn: 4,82 m.']], goi: '' }, { n: 'Số điểm giằng ít nhất', u: 'điểm', a: 2, tol: 0, chap: [[1, 'Bảng 13 hàng 0,41 (đoạn dầm giữa các điểm giằng) cho l₀,max = 5,58 m ≥ 5 m nên một giằng là đủ. Tập dùng hàng 0,35, thiên an toàn, ra 2.']], goi: '' }],
+  hoi: [{ n: R`$l_{0,max}$`, u: 'm', a: 4.82, tol: 0.012, chap: [[5.58, 'Theo hàng 0,41 của Bảng 13 (đoạn dầm giữa các điểm giằng). Tập dùng hàng 0,35, thiên an toàn: 4,82 m.']], goi: '' }, { n: 'Số điểm giằng ít nhất', u: 'điểm', a: 2, tol: 0, chapKhi: [{ v: 1, o: 0, bang: 5.58, loi: 'Bảng 13 hàng 0,41 (đoạn dầm giữa các điểm giằng) cho l₀,max = 5,58 m ≥ 5 m nên một giằng là đủ. Tập dùng hàng 0,35, thiên an toàn, ra 2.' }], bay: [[1, 'Khoang 5 m lớn hơn 4,82 m.']], goi: '' }],
   giai: R`$b_f/t_f=23,3$; $b_f/h_{fk}=28/68,8$; $[l_0/b_f]=17,2$; $l_{0,max}=4,82$ m $<10$ m. $10/4,82=2,07$, làm tròn lên 3 khoang: <b>2 giằng</b>, mỗi khoang 3,33 m, vẽ hình. Theo hàng 0,41 của Bảng 13 (đoạn dầm giữa các điểm giằng) thì $l_{0,max}=5,58$ m $\ge5$ m, một giằng cũng được; nhớ ghi rõ đã dùng hàng nào. (Dạng 7)` },
 m13: { ten: 'Câu 1.3: độ võng', nguon: 'Đề mô phỏng', diem: 1, dang: ['vong'], phut: 5, hinh: [],
-  de: R`Kiểm tra độ võng của dầm, $[\Delta/L]=1/400$.`, hoi: [{ n: 'Δ/L bằng 1 chia cho', u: '', a: 461.4, tol: 0.012, bay: [[384.5, 'Bạn dùng q = 42. Võng dùng 35, và nếu dùng nhầm thì kết luận cũng đổi.']], goi: '' }, { n: 'Kết luận', chon: DAT, a: 0 }],
+  de: R`Kiểm tra độ võng của dầm, $[\Delta/L]=1/400$.`, hoi: [{ n: 'Δ/L bằng 1 chia cho', u: '', phanSo: 1, a: 461.4, tol: 0.012, bay: [[384.5, 'Bạn dùng q = 42. Võng dùng 35, và nếu dùng nhầm thì kết luận cũng đổi.']], goi: '' }, { n: 'Kết luận', chon: DAT, a: 0 }],
   giai: R`$\dfrac\Delta L=\dfrac{5\cdot0,35\cdot1000^3}{384\cdot21000\cdot100124}=\dfrac1{461}\le\dfrac1{400}$. <b>Đạt.</b> (Dạng 11)` },
 m14: { ten: 'Câu 1.4: nối dầm', nguon: 'Đề mô phỏng', diem: 1, dang: ['blcanh', 'vitri'], phut: 8, hinh: [],
   de: R`Khổ thép 6 m nên chia dầm 2 + 6 + 2 m. Bản ghép cánh dày 10 mm, bu lông M20 cấp 8.8, CCT34 ($f_{cb}=39,5$), $\gamma_b=0,9$. Coi cánh chịu hết mômen. Tính số bu lông mỗi bên mối nối, cho một cánh.`,
@@ -563,7 +564,7 @@ d2c11: { ten: 'Câu 1.1: bền giữa nhịp và gối', nguon: 'Đề 23/12/202
     { n: R`$\tau$ tại gối, giữa bụng (trục trung hòa)`, u: 'kN/cm²', a: 2.74, bay: [[5.47, 'Bề dày bụng là 2·0,6.']], goi: '' }, { n: 'Kết luận', chon: DAT, a: 0 }],
   giai: R`$q=36$; $M=450$ kN·m; $V=180$ kN; $I=78257$; $W=2407,9$; $S_x=1427$. $\sigma=18,69\le22,05$; $\tau=\dfrac{180\cdot1427}{78257\cdot1,2}=2,74\le12,79$. <b>Đạt.</b>` },
 d2c12: { ten: 'Câu 1.2: độ võng', nguon: 'Đề 23/12/2021', diem: 1, dang: ['vong'], phut: 5, hinh: [],
-  de: R`Kiểm tra độ võng, $[\Delta/L]=1/400$.`, hoi: [{ n: 'Δ/L bằng 1 chia cho', u: '', a: 421, tol: 0.015, bay: [[350.6, 'Bạn dùng q = 36. Võng dùng tải tiêu chuẩn 30.']], goi: '' }, { n: 'Kết luận', chon: DAT, a: 0 }],
+  de: R`Kiểm tra độ võng, $[\Delta/L]=1/400$.`, hoi: [{ n: 'Δ/L bằng 1 chia cho', u: '', phanSo: 1, a: 421, tol: 0.015, bay: [[350.6, 'Bạn dùng q = 36. Võng dùng tải tiêu chuẩn 30.']], goi: '' }, { n: 'Kết luận', chon: DAT, a: 0 }],
   giai: R`$\dfrac\Delta L=\dfrac{5\cdot0,30\cdot1000^3}{384\cdot21000\cdot78257}=\dfrac1{421}\le\dfrac1{400}$. <b>Đạt.</b>` },
 d2c13: { ten: 'Câu 1.3: đường kính bu lông mặt bích', nguon: 'Đề 23/12/2021', diem: 1, dang: ['bich'], phut: 9, hinh: ['ck2112-dam.png'],
   de: R`Nối dầm cách gối 4 m, bu lông 8.8 ($f_{tb}=40$). Bảy hàng cách 125 mm; hàng trên và dưới cùng 3 cái, các hàng giữa 2 cái.`,
