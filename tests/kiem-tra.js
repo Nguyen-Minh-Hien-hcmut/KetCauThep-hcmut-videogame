@@ -122,4 +122,12 @@ try {
   if (nd < 8) bao('chỉ đọc được', nd, 'chỗ dẫn trang trong tập đề');
   console.log('tham chiếu trang đã soát:', n, 'trong tập,', nd, 'trong tập đề');
 } catch (e) { bao('không soát được tham chiếu', e.message); }
+// ĐỌC Ô NHẬP: [chuỗi gõ, câu hỏi, số phải đọc ra (NaN: không nhận), khác đơn vị của ô]
+const s2 = { u: 'kN/cm²' }, kNm = { u: 'kN·m' }, vong = { u: '', phanSo: 1 }; let go = 0;
+const GO = [['18,7', s2, 18.7], ['18.7 kN/cm2', s2, 18.7], ['18,7kN/cm²', s2, 18.7], ['18,7 kN/cm^2', s2, 18.7], [',5', {}, .5], [18.7, s2, 18.7], ['−4,24', { u: '× P' }, -4.24], ['4,24P', { u: '× P' }, 4.24], ['482 cm', { u: 'cm' }, 482], ['3,9 m', { u: 'm' }, 3.9], ['180 kN.m', kNm, 180], ['180 kNm', kNm, 180], ['1/461', vong, 461], ['461', vong, 461], ['0,00217', vong, 1 / .00217], ['1/461', { u: '' }, 1 / 461], ['1 / 461', undefined, 1 / 461], ['700/10,34', { u: '' }, 700 / 10.34], ['75%', { u: '%' }, 75], ['78.257', { u: 'cm⁴' }, 78.257], ['78257 cm4', { u: 'cm⁴' }, 78257], ['15 750', { u: 'kN·cm' }, 15750], ['2 điểm', { u: 'điểm' }, 2], ['8 cái', { u: 'cái' }, 8],
+  ['482 cm', { u: 'm' }, 482, true], ['180kN·cm', kNm, 180, true], ['12 kN/m', kNm, 12, true], ['0,6 cm', { u: '' }, .6, true], ['100 MPa', s2, 100, true], ['5 kN/cm', s2, 5, true],
+  ['30%', { u: '' }, NaN], ['1.234,5', { u: '' }, NaN], ['abc', { u: '' }, NaN], ['', {}, NaN], ['5/0', {}, NaN], ['3²', {}, NaN]];
+for (const [c, q, v, kd = false] of GO) { go++; const o = T.docO(c, q), nhac = Number.isNaN(v) || kd; if (!(Number.isNaN(v) ? Number.isNaN(o.v) : Math.abs(o.v - v) <= 1e-9 * Math.max(1, Math.abs(v))) || o.khacDv !== kd || !!o.loi !== nhac) bao('đọc ô sai:', JSON.stringify(c), q && q.u, JSON.stringify(o)); }
+for (const [id, b] of Object.entries(D.BAI)) b.hoi.forEach((q, i) => { if (!q.chon) for (const c of [String(q.a), String(q.a).replace('.', ','), q.a + ' ' + q.u]) { go++; const o = T.docO(c, q); if (o.loi || Math.abs(o.v - q.a) > 1e-9 * Math.abs(q.a)) bao('đọc ô sai:', id, i, c, JSON.stringify(o)); } });
+console.log('kiểu gõ đã thử:', go);
 console.log(`${dem} ô đáp số, ${loi} lỗi`); process.exit(loi ? 1 : 0);
