@@ -1,15 +1,15 @@
 /* Điều phối giao diện. Không cần bước dựng: mở index.html là chạy. */
 (function () {
 'use strict';
-const { DE, DANG, NHOM, CHEDO, BUOC, TRANG, BAI, THI, GOC } = window.DL, T = window.TINH;
+const { DE, DANG, NHOM, CHEDO, BUOC, TRANG, BAI, THI, GOC, KY = [] } = window.DL, T = window.TINH;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const khung = $('#khung'), TATCA = BUOC;
+const khung = $('#khung');
 const REPO = 'https://nguyen-minh-hien-hcmut.github.io/KetCauThep-hcmut-videogame/';
 const goc = /github\.io$|^localhost$|^127\.|^$/.test(location.hostname) ? '' : REPO;
 
 /* ---- lưu trạng thái ---- */
 const KHOA = 'kct_chot_v2';
-const S = { xong: {}, tl: {}, che: null, thi: '2026-12-23T13:00', day: '05:00', batDau: null, mau: 'cyber-pixel', sang: false, linhVat: false, dongHo: {}, lamThi: {} };
+const S = { xong: {}, tl: {}, che: null, thi: '2026-12-23T13:00', day: '05:00', batDau: null, mau: 'cyber-pixel', sang: false, linhVat: false, dongHo: {}, lamThi: {}, sau: {} };
 const nap = d => { try { if (d && typeof d === 'object') Object.assign(S, d); } catch (e) {} };
 try {
   const moi = localStorage.getItem(KHOA);
@@ -45,20 +45,41 @@ DANG.forEach(d => { d.tong = d.d.reduce((a, b) => a + b); d.pt = d.tong / TONG; 
 const THUNGUOC = DE.map((e, i) => DANG.reduce((s, d) => s + (d.d.some((x, j) => j !== i && x > 0) ? d.d[i] : 0), 0) / e.tong);
 const PHUBQ = THUNGUOC.reduce((s, x, i) => s + x * DE[i].tong, 0) / TONG;
 const NAM = { chua: 0.3, thu: 0.5, xem: 0.65, dung: 0.85 };
+const coLam = t => Object.values(t || {}).some(x => x && x.v !== undefined && x.v !== '' && x.ok !== undefined); // bỏ trống không tính là đã làm
+const coDung = t => Object.values(t || {}).some(x => x && x.ok === true);
 function trangBai(id) {
   const b = BAI[id], t = S.tl[id]; if (!t) return '';
   const du = b.hoi.every((_, i) => t[i] && t[i].ok); if (du) return t.xem ? 'x' : 'd';
-  return Object.keys(t).some(k => t[k] && t[k].ok === false) || t.xem ? 's' : '';
+  return (coLam(t) && Object.values(t).some(x => x && x.ok === false)) || t.xem ? 's' : '';
 }
 function nam(dang) {
   let m = NAM.chua;
-  for (const [id, b] of Object.entries(BAI)) if (b.dang.includes(dang)) { const k = trangBai(id); m = Math.max(m, k === 'd' ? NAM.dung : k === 'x' ? NAM.xem : S.tl[id] ? NAM.thu : 0); }
+  for (const [id, b] of Object.entries(BAI)) if (b.dang.includes(dang)) { const k = trangBai(id); m = Math.max(m, k === 'd' ? NAM.dung : k === 'x' ? NAM.xem : coDung(S.tl[id]) ? NAM.thu : 0); }
   return m;
 }
 const duBao = () => 10 * PHUBQ * DANG.reduce((s, d) => s + d.pt * nam(d.id), 0);
+/* Mỗi chế độ có thể thay cách học, bài tập, trang phải mở và thứ tự bước (lamCuu, baiCham, trCham, CHEDO.cham.thuTu...). */
+const rieng = (b, che, k) => b[k + che[0].toUpperCase() + che.slice(1)] || b[k];
+const bBuoc = id => BUOC.find(b => b.id === id);
+function dsBuoc(che) {
+  const tt = CHEDO[che].thuTu, ds = (tt ? tt.map(bBuoc).filter(Boolean) : BUOC).filter(b => b.phut[che]);
+  const hoan = ds.filter(b => S.sau[b.id] && !S.xong[b.id]); if (!hoan.length) return ds;
+  const con = ds.filter(b => !hoan.includes(b)); let i = con.findIndex(b => b.thi || b.id === 'b10'); if (i < 0) i = con.length;
+  return [...con.slice(0, i), ...hoan, ...con.slice(i)];
+}
+const caCua = (b, che) => { const tt = CHEDO[che].thuTu; return S.sau[b.id] ? 'sang' : tt ? (tt.indexOf(b.id) <= tt.indexOf('bT') ? 'toi' : 'sang') : b.ca; };
+const soDangDaHoc = () => { const x = new Set(); BUOC.forEach(b => { const m = S.xong[b.id] && b.ten.match(/^Dạng ([\d, ]+)/); if (m) m[1].split(',').forEach(n => +n && x.add(+n)); }); DANG.forEach(d => { if (nam(d.id) > NAM.chua) x.add(d.so); }); return [...x].sort((a, b) => a - b); };
+function noi(b, che) { // nội dung của bước, đúng với chế độ và với những gì đã học
+  const x = { ...b, lam: rieng(b, che, 'lam'), bai: rieng(b, che, 'bai'), tr: rieng(b, che, 'tr'), dat: rieng(b, che, 'dat') };
+  if (b.id === 'bT') { const da = soDangDaHoc();
+    if (!da.length) return { ...x, ten: 'Chốt tối: soạn cặp rồi đi ngủ', tr: [1], muc: 'Khuya rồi và bạn chưa học dạng nào: đừng cố nhồi. Ngủ đủ thì sáng mai học nhanh hơn nhiều.', dat: 'Cặp đã soạn xong, đèn đã tắt.',
+      lam: ['Bỏ vào cặp: tập in, tờ kẹp, máy tính đã thử pin, thẻ sinh viên, bút, thước.', 'Lướt <b>trang 1</b> một lượt cho biết tập có gì. Không học gì thêm.', 'Đặt báo thức rồi ngủ. Sáng mai mở web, lịch tự xếp lại theo giờ bạn dậy.'] };
+    x.lam = x.lam.map(t => t.replace(/các bước của Dạng \d+(, \d+)*( và \d+)?/, `các bước của Dạng ${da.join(', ')}`)); }
+  return x;
+}
 const dangCua = che => new Set(BUOC.filter(b => b.phut[che]).flatMap(b => b.dang));
 const phu = che => { const x = dangCua(che); return DANG.reduce((s, d) => s + (x.has(d.id) ? d.pt : 0), 0); };
-const phutCua = che => BUOC.reduce((s, b) => s + (b.phut[che] || 0), 0);
+const phutCua = che => dsBuoc(che).reduce((s, b) => s + b.phut[che], 0);
 
 /* ---- lịch theo giờ: tối nay, ngủ, sáng mai ---- */
 const gioThi = () => { const d = new Date(S.thi); return isNaN(d) ? new Date('2026-12-23T13:00') : d; };
@@ -68,50 +89,51 @@ const hanToi = () => luc(gioThi(), '22:45', 1);
 const hanSang = () => new Date(gioThi() - 90 * 6e4); // chừa 90 phút ăn trưa và đi thi
 function lich(che, tu) {
   let t = new Date(tu); const ra = [], day = gioDay(), toi = hanToi(), phut = d => d.getHours() * 60 + d.getMinutes();
-  let com = phut(t) > 19 * 60 || t.getHours() < 12, sang = t > +day + 150 * 6e4;
+  let com = phut(t) >= 19 * 60 || t.getHours() < 12, sang = t > +day + 150 * 6e4;
   const nghi = (ten, m) => { const cu = ra[ra.length - 1]; if (ten[0] === 'Ă' && cu && cu.nghi && cu.nghi.startsWith('Nghỉ')) { ra.pop(); t = cu.t; } const e = new Date(+t + m * 6e4); ra.push({ nghi: ten, t, e }); t = e; };
-  const ds = BUOC.filter(b => b.phut[che]), chot = ds.find(b => b.id === 'bT'); // chốt tối luôn nằm ngay trước giờ ngủ
+  const ds = dsBuoc(che), chot = ds.find(b => b.id === 'bT'); // chốt tối luôn nằm ngay trước giờ ngủ
   const diNgu = () => { if (!S.xong.bT && chot && t < +toi + 36e5) { const e = new Date(+t + chot.phut[che] * 6e4); ra.push({ b: chot, t, e }); t = e; } ra.push({ ngu: 1, t, e: day }); t = day; };
   ds.forEach((b, i) => {
     if (S.xong[b.id]) { ra.push({ b }); return; }
     if (b === chot) return;
     if (t < day) {
       const an = () => { if (!com && phut(t) >= 18 * 60 + 10) { com = true; nghi('Ăn tối', 40); } };
-      if (b.ca !== 'sang') an();
-      if (b.ca === 'sang' || +t + b.phut[che] * 6e4 > +toi - 5 * 6e4) diNgu();
+      const sg = caCua(b, che) === 'sang'; if (!sg) an();
+      if (sg || +t + b.phut[che] * 6e4 > +toi - 5 * 6e4) diNgu();
     } else if (!sang && +t >= +day + 55 * 6e4) { sang = true; nghi('Ăn sáng', 25); }
     const e = new Date(+t + b.phut[che] * 6e4); ra.push({ b, t, e }); t = e;
     const con = ds.slice(i + 1).find(x => !S.xong[x.id]);
     if (b.thi) nghi('Chữa bài: xem ô đỏ, mở đúng trang đó trong tập', 15);
-    else if (con && b.phut[che] >= 25 && (t >= day || con.ca !== 'sang')) nghi('Nghỉ, đứng dậy đi lại', 5);
+    else if (con && b.phut[che] >= 25 && (t >= day || caCua(con, che) !== 'sang')) nghi('Nghỉ, đứng dậy đi lại', 5);
   });
   return { ra, het: t };
 }
 const moc = () => new Date(Math.max(Date.now(), S.batDau ? +new Date(S.batDau) : 0));
 function goiY() { for (const c of ['du', 'gon', 'cuu']) if (lich(c, moc()).het - hanSang() < 6e4) return c; return 'cuu'; }
-const cheDo = () => S.che || goiY();
-const buocKe = () => { const x = lich(cheDo(), moc()).ra.find(x => x.b && x.t); return x && x.b; };
+const cheDo = () => CHEDO[S.che] ? S.che : goiY();
+const buocKe = bo => { const x = lich(cheDo(), moc()).ra.find(x => x.b && x.t && x.b.id !== bo); return x && x.b; };
+const duocHoan = b => !['bT', 'b10'].includes(b.id);
 
 /* ---- trang lộ trình ---- */
 const cham = b => `<span class="cham" aria-hidden="true">${b.bai.map(x => `<i class="${trangBai(x)}"></i>`).join('')}</span>`;
-const tenTrang = b => b.tr.length > 2 ? `trang ${b.tr[0]}–${b.tr[b.tr.length - 1]}` : b.tr.length === 2 ? `trang ${b.tr[0]}–${b.tr[1]}` : `trang ${b.tr[0]}`;
+const tenTrang = ({ tr }) => `trang ${tr.length > 1 && tr.every((n, i) => !i || n === tr[i - 1] + 1) ? `${tr[0]}–${tr[tr.length - 1]}` : tr.join(', ')}`;
 function lienKet(b) { return b.thi ? `#thi-${b.thi}` : `#hoc-${b.id}`; }
 function veLoTrinh() {
-  const che = cheDo(), k = buocKe(), L = lich(che, moc()), con = gioThi() - Date.now(), han = hanSang(), kip = L.het - han < 6e4, dem = Date.now() < +gioDay(), ngu = L.ra.find(x => x.ngu), gioNgu = ngu ? (ngu.e - Math.max(ngu.t, Date.now())) / 36e5 : 0;
-  const vua = L.ra.filter(x => x.b && x.t && x.e - han < 6e4).pop(), xongToi = dem && k && k.ca === 'sang';
+  const che = cheDo(), L = lich(che, moc()), muc1 = L.ra.find(x => x.b && x.t), k0 = muc1 && muc1.b, k = k0 && noi(k0, che), gy = goiY(), con = gioThi() - Date.now(), han = hanSang(), kip = L.het - han < 6e4, dem = Date.now() < +gioDay(), ngu = L.ra.find(x => x.ngu), gioNgu = ngu ? (ngu.e - Math.max(ngu.t, Date.now())) / 36e5 : 0;
+  const vua = L.ra.filter(x => x.b && x.t && x.e - han < 6e4).pop(), xongToi = dem && k && muc1.t >= gioDay(), chuaHoc = !soDangDaHoc().length;
   const nhomPt = n => DANG.filter(d => d.nhom === n).reduce((s, d) => s + d.pt, 0);
   let pha = '';
   const dong = x => {
-    let dau = ''; if (x.t) { const p = x.ngu ? 'ngu' : x.t < gioDay() ? 'toi' : 'sang'; if (p !== pha && p !== 'ngu') dau = `<li class="pha"><h3>${p === 'toi' ? 'Tối nay: học hiểu' : dem ? 'Sáng mai: luyện bằng tập giấy' : 'Sáng nay: luyện bằng tập giấy'}</h3></li>`; pha = p; }
+    const n = x.b && noi(x.b, che); let dau = ''; if (x.t) { const p = x.ngu ? 'ngu' : x.t < gioDay() ? 'toi' : 'sang'; if (p !== pha && p !== 'ngu') dau = `<li class="pha"><h3>${p === 'toi' ? 'Tối nay: học hiểu' : dem ? 'Sáng mai: luyện bằng tập giấy' : 'Sáng nay: luyện bằng tập giấy'}</h3></li>`; pha = p; }
     if (x.ngu) return `<li class="ngu"><span class="gio">${hh(x.t)}–${hh(x.e)}</span><i></i><span><b>Ngủ ${gp((x.e - x.t) / 6e4)}</b>${gioNgu < 6 ? '. Dưới 6 giờ: nên bỏ bớt bước tối và ngủ ngay.' : ''}</span></li>`;
     if (x.nghi) return dau + `<li class="nghi"><span class="gio">${hh(x.t)}–${hh(x.e)}</span><i></i><span>${x.nghi}</span></li>`;
-    return dau + `<li class="nh-${x.b.nhom} ${S.xong[x.b.id] ? 'xong' : ''} ${x.b === k ? 'ngay' : ''}"><span class="gio">${x.t ? `${hh(x.t)}–${hh(x.e)}` : 'Đã xong'}</span><input type="checkbox" data-xong="${x.b.id}" aria-label="Đánh dấu xong: ${x.b.ten}" ${S.xong[x.b.id] ? 'checked' : ''}><div><a class="ten" href="${lienKet(x.b)}">${x.b.ten}</a>${cham(x.b)}<div class="nho-chu mo"><b class="tt">Tập ${tenTrang(x.b)}</b>. Đạt khi: ${x.b.dat}</div></div><span class="mo">${x.b.phut[che]}′</span></li>`;
+    return dau + `<li class="nh-${x.b.nhom} ${S.xong[x.b.id] ? 'xong' : ''} ${x.b === k0 ? 'ngay' : ''}"><span class="gio">${x.t ? `${hh(x.t)}–${hh(x.e)}` : 'Đã xong'}</span><input type="checkbox" data-xong="${x.b.id}" aria-label="Đánh dấu xong: ${n.ten}" ${S.xong[x.b.id] ? 'checked' : ''}><div><a class="ten" href="${lienKet(x.b)}">${n.ten}</a>${cham(n)}<div class="nho-chu mo"><b class="tt">Tập ${tenTrang(n)}</b>. Đạt khi: ${n.dat}${S.sau[x.b.id] && !S.xong[x.b.id] ? ` <button type="button" class="lk" data-bohoan="${x.b.id}">Đang để sau, đưa về chỗ cũ</button>` : ''}</div></div><span class="mo">${x.b.phut[che]}′</span></li>`;
   };
   const raCua = new Date(gioThi() - 60 * 6e4), cuoi = k && kip ? `<li class="nghi"><span class="gio">${hh(L.het)}–${hh(raCua)}</span><i></i><span>Ăn trưa nhẹ, nhắm mắt 15 phút. Không học dạng mới.</span></li><li class="nghi"><span class="gio">${hh(raCua)}–${hh(gioThi())}</span><i></i><span>Đi thi. Có mặt sớm 15 phút, đọc lại trang bìa sau của tập.</span></li>` : '';
   khung.innerHTML = `
   <section class="the"><div class="mo-dau"><div>
-    <h2>${!k ? 'Xong lộ trình. Cất tập vào cặp, đi thi thôi' : xongToi ? 'Phần tối nay đã xong. Đi ngủ thôi' : dem ? 'Tối nay hiểu bài, sáng mai luyện lật tập' : 'Sáng nay luyện bằng đúng tập sẽ mang vào thi'}</h2>
-    ${k ? `<div class="ke nh-${k.nhom}"><span class="mo">${xongToi ? `Dậy lúc ${S.day}, bắt đầu bằng bước này` : 'Làm ngay bước này'}, ${k.phut[che]} phút, mở tập <b>${tenTrang(k)}</b></span><h3>${k.ten}</h3><p>${k.muc}</p><a class="nut ${xongToi ? '' : 'chinh'}" href="${lienKet(k)}">${xongToi ? 'Vẫn muốn học trước' : 'Bắt đầu'}</a></div>`
+    <h2>${!k ? 'Xong lộ trình. Cất tập vào cặp, đi thi thôi' : xongToi ? (S.xong.bT ? 'Phần tối nay đã xong. Đi ngủ thôi' : 'Khuya rồi, đi ngủ thôi') : k.id === 'bT' && chuaHoc ? 'Khuya rồi: soạn cặp, ngủ, sáng mai học' : dem ? 'Tối nay hiểu bài, sáng mai luyện lật tập' : 'Sáng nay luyện bằng đúng tập sẽ mang vào thi'}</h2>
+    ${k ? `<div class="ke nh-${k.nhom}"><span class="mo">${xongToi ? `Dậy lúc ${S.day}, bắt đầu bằng bước này` : 'Làm ngay bước này'}, ${k.phut[che]} phút, mở tập <b>${tenTrang(k)}</b></span><h3>${k.ten}</h3><p>${k.muc}</p><div class="dong"><a class="nut ${xongToi ? '' : 'chinh'}" href="${lienKet(k)}">${xongToi ? 'Vẫn muốn học trước' : 'Bắt đầu'}</a>${xongToi || !duocHoan(k) ? '' : `<button type="button" class="nut" data-hoan="${k.id}">Để sau</button>`}</div></div>`
       : `<div class="ke nh-nen"><p>Đọc lại trang bìa sau của tập trên đường đi. Đừng mở dạng mới.</p><button type="button" class="nut chinh" data-trang="32">Xem trang 32</button></div>`}
   </div><div class="conlai">
     <div><span class="mo">Còn tới giờ thi</span><br><b class="so" id="con-lai">${con > 0 ? gp(con / 6e4) : 'đã tới giờ'}</b></div>
@@ -125,8 +147,9 @@ function veLoTrinh() {
   </section>
 
   <section class="the"><h2>Lịch học</h2>
-  <div class="chedo">${Object.entries(CHEDO).map(([c, x]) => `<button type="button" data-che="${c}" aria-pressed="${c === che}"><b>${x.ten}, ${gp(phutCua(c))}</b><span>${x.mo}</span><span>Phủ ${Math.round(phu(c) * 100)}% điểm đề cũ${c === goiY() ? '. Gợi ý cho giờ này' : ''}</span></button>`).join('')}</div>
-  <p class="${kip ? 'mo' : 'sai'}">${k ? (con <= 0 ? 'Đã qua giờ thi. Sửa lại giờ thi ở trên nếu bạn thi buổi khác.' : kip ? `Theo nhịp này bạn học xong lúc <b>${hh(L.het)}</b>${dem ? ' sáng mai' : ''}, còn ${gp((gioThi() - L.het) / 6e4)} để ăn trưa và đi thi.${che !== 'du' && han - L.het > 80 * 6e4 ? ' Dư giờ thì làm thêm <a href="#thi-mp">Thi thử 2</a>.' : ''}` : `<b>Trọn chế độ này sẽ xong lúc ${hh(L.het)}, quá hạn ${hh(han)}.</b> ${vua ? `Học lần lượt tới hết bước “${vua.b.ten}” rồi dừng để kịp đi thi.` : `Không còn thời gian cho bài mới. Chỉ đọc ${lkTrang(32)} rồi lên đường.`}`) : ''}</p>
+  <div class="chedo">${Object.entries(CHEDO).map(([c, x]) => `<button type="button" data-che="${c}" aria-pressed="${c === che}"><b>${x.ten}, ${gp(phutCua(c))}</b><span>${x.mo}</span><span>Phủ ${Math.round(phu(c) * 100)}% điểm đề cũ${c === gy ? '. Gợi ý cho giờ này' : ''}</span></button>`).join('')}</div>
+  <p class="dong nho-chu mo ghim">${CHEDO[S.che] ? `<span>Bạn đang ghim chế độ ${CHEDO[S.che].ten}.</span><button type="button" class="nut nho" data-che="auto">Tự động chọn theo giờ</button>` : '<span>Đang tự động: web chọn chế độ theo giờ còn lại. Bấm một chế độ ở trên để ghim.</span>'}</p>
+  <p class="${kip ? 'mo' : 'sai'}">${k ? (con <= 0 ? 'Đã qua giờ thi. Sửa lại giờ thi ở trên nếu bạn thi buổi khác.' : kip ? `Theo nhịp này bạn học xong lúc <b>${hh(L.het)}</b>${dem ? ' sáng mai' : ''}, còn ${gp((gioThi() - L.het) / 6e4)} để ăn trưa và đi thi.${che !== 'du' && han - L.het > 80 * 6e4 ? ' Dư giờ thì làm thêm <a href="#thi-mp">Thi thử 2</a>.' : ''}` : `<b>Trọn chế độ này sẽ xong lúc ${hh(L.het)}, quá hạn ${hh(han)}.</b> ${gy !== che ? `<button type="button" class="nut nho chinh" data-che="${gy}">Chuyển sang ${CHEDO[gy].ten}</button> ` : ''}${vua ? `Học lần lượt tới hết bước “${vua.b.ten}” rồi dừng để kịp đi thi.` : `Không còn thời gian cho bài mới. Chỉ đọc ${lkTrang(32)} rồi lên đường.`}`) : ''}</p>
   <ol class="lich">${L.ra.map(dong).join('')}${cuoi}</ol>
   </section>
 
@@ -137,7 +160,7 @@ function veLoTrinh() {
     <div><span class="mo">Dự báo phủ dạng của đề ngày mai</span><br><span class="lon">khoảng ${Math.round(PHUBQ * 100)}%</span></div>
     <p>Cách tính: lần lượt giấu một đề, xem bốn đề kia đã chứa bao nhiêu điểm của nó. Kết quả từ ${Math.round(Math.min(...THUNGUOC) * 100)}% đến ${Math.round(Math.max(...THUNGUOC) * 100)}%.</p>
     <div><span class="mo">Điểm ước tính nếu thi ngay bây giờ</span><br><span class="lon">${so(duBao(), 1)} / 10</span></div>
-    <p>Mô hình thô, sai số cỡ 1 điểm: dạng chưa luyện tính 30%, xem lời giải rồi làm lại tính 65%, tự làm đúng tính 85%. Làm đúng hết thì ra khoảng ${so(8.5 * PHUBQ, 1)}.</p>
+    <p>Mô hình thô, sai số cỡ 1 điểm: dạng chưa luyện tính 30%, làm đúng một phần tính 50%, xem lời giải rồi làm lại tính 65%, tự làm đúng tính 85%. Làm đúng hết thì ra khoảng ${so(8.5 * PHUBQ, 1)}.</p>
     <h3>Điều có thể làm dự báo sai</h3>
     <ul class="gach"><li>Đề có câu cột: 2 trong 5 đề cũ có, 2 đến 4 điểm. Bước “Dự phòng: câu cột” và trang 25 của tập lo chuyện này.</li><li>Đề hỏi sườn, đổi tiết diện hoặc lý thuyết: chưa thấy trong 5 đề, công thức có sẵn ở trang 26, 27, 30, 31 của tập.</li><li>Năm đề là mẫu nhỏ. Tỉ lệ trên là suy luận, không phải thông tin về đề thật.</li></ul>
   </div></div></section>`;
@@ -153,12 +176,19 @@ function veTap(b) {
 }
 function moTrangTap(n) {
   n = Math.min(32, Math.max(1, n)); const p = $('#phong');
-  p.innerHTML = `<div class="lat"><button type="button" class="nut nho" data-trang="${n - 1}" ${n === 1 ? 'disabled' : ''}>Trước</button><b>Trang ${n} trên 32</b><button type="button" class="nut nho" data-trang="${n + 1}" ${n === 32 ? 'disabled' : ''}>Sau</button><button type="button" class="nut nho" data-dong>Đóng</button></div><div class="xem"><img class="trang" src="${anhTrang(n)}" alt="Trang ${n}: ${TRANG[n - 1].ten}"></div>`;
+  p.innerHTML = `<div class="lat"><button type="button" class="nut nho" data-trang="${n - 1}" ${n === 1 ? 'disabled' : ''}>Trước</button><b>Trang ${n} trên 32</b><button type="button" class="nut nho" data-trang="${n + 1}" ${n === 32 ? 'disabled' : ''}>Sau</button><button type="button" class="nut nho" data-dong>Đóng</button></div><div class="xem"><img class="trang" data-phongto title="Chạm để phóng to, thu nhỏ" src="${anhTrang(n)}" alt="Trang ${n}: ${TRANG[n - 1].ten}"></div>`;
   if (!p.open) p.showModal(); $('.xem', p).scrollTo(0, 0);
 }
 
 /* ---- bài tập ---- */
 function doc(v) { v = String(v).trim().replace(/\s/g, '').replace(',', '.'); const m = v.match(/^(-?[\d.]+)\/([\d.]+)$/); return m ? m[1] / m[2] : v === '' ? NaN : Number(v); }
+const LOISO = 'Nhập một số, dùng dấu phẩy hoặc dấu chấm cho phần thập phân. Số nghìn thì gõ liền, ví dụ 15750.';
+function chamChu(q, v) { // chấm chuỗi gõ vào; gõ 15.750 thì nhắc về dấu ngăn nghìn thay vì báo sai đơn vị
+  const n = doc(v), c = String(v).trim().replace(/\s/g, ''), g = /^-?\d{1,3}([.,]\d{3})+$/.test(c) ? +c.replace(/[.,]/g, '') : NaN;
+  const k = Number.isFinite(n) ? cham1(q, n) : { ok: false, loi: LOISO };
+  if (!k.ok && Number.isFinite(g) && cham1(q, g).ok) return { ok: false, loi: `Dấu ${c.includes('.') ? 'chấm' : 'phẩy'} ở đây được hiểu là dấu thập phân. Số nghìn thì gõ liền: ${Math.abs(g)}.` };
+  return k;
+}
 function cham1(q, v) {
   if (q.chon) return { ok: v === q.a, loi: v === q.a ? 'Đúng.' : (q.sai && q.sai[v]) || 'Chưa đúng, xem lại các số ở trên.' };
   const a = Math.abs(q.a), x = Math.abs(v), tol = q.tol ?? 0.02, gan = (y, t = 0.012) => Math.abs(x - y) <= Math.abs(y) * t;
@@ -169,17 +199,18 @@ function cham1(q, v) {
   if (gan(a * 2) || gan(a / 2)) return { ok: false, loi: 'Lệch đúng 2 lần: kiểm tra số thanh, số đường hàn hoặc số bu lông.' };
   return { ok: false, loi: `Chưa đúng, đang ${x > a ? 'lớn' : 'nhỏ'} hơn đáp số.` };
 }
+const tenKy = q => { const x = KY.find(y => q.n.includes(y.k)); return x ? `<small class="ky">${x.ten}</small>` : ''; };
 function veHoi(id, q, i, kieu) { // kieu: 'hoc' | 'thi' | 'cham'
   const kho = kieu === 'hoc' ? (S.tl[id] || {}) : ((S.lamThi[deDang] || {}).tl || {})[id] || {}, t = kho[i] || {};
   const lop = kieu === 'thi' || t.ok === undefined ? '' : t.ok ? 'd' : 's', oid = `o-${id}-${i}`;
   const loi = kieu !== 'thi' && t.loi ? `<div class="loi" role="status">${M(t.loi)}</div>` : '';
-  if (q.chon) return `<div class="hoi c ${lop}"><span>${M(q.n)}</span><div class="chon">${q.chon.map((c, j) => `<button type="button" data-chon="${id}|${i}|${j}" ${kieu === 'cham' ? 'disabled' : ''} aria-pressed="${t.v === j}" class="${t.v === j ? (kieu === 'thi' ? 'g' : lop) : ''}">${c}</button>`).join('')}</div>${loi}</div>`;
-  return `<div class="hoi ${lop}"><div><label for="${oid}">${M(q.n)}</label>${kieu === 'hoc' && q.goi && t.ok !== true ? `<button type="button" class="goi" style="margin-left:12px" data-goi="${id}|${i}" aria-expanded="${!!t.goi}">${t.goi ? 'Ẩn gợi ý' : 'Gợi ý'}</button>` : ''}</div><div class="nhap"><input id="${oid}" inputmode="decimal" autocomplete="off" data-o="${id}|${i}" value="${t.v === undefined ? '' : String(t.v).replace(/"/g, '')}" ${kieu === 'cham' ? 'disabled' : ''}><span class="dv">${q.u}</span>${kieu === 'hoc' ? `<button type="button" class="nut nho" data-kiem="${id}|${i}">Kiểm</button>` : ''}</div>
+  if (q.chon) return `<div class="hoi c ${lop}"><span>${M(q.n)}${tenKy(q)}</span><div class="chon">${q.chon.map((c, j) => `<button type="button" data-chon="${id}|${i}|${j}" ${kieu === 'cham' ? 'disabled' : ''} aria-pressed="${t.v === j}" class="${t.v === j ? (kieu === 'thi' ? 'g' : lop) : ''}">${c}</button>`).join('')}</div>${loi}</div>`;
+  return `<div class="hoi ${lop}"><div><label for="${oid}">${M(q.n)}${tenKy(q)}</label>${kieu === 'hoc' && q.goi && t.ok !== true ? `<button type="button" class="goi" style="margin-left:12px" data-goi="${id}|${i}" aria-expanded="${!!t.goi}">${t.goi ? 'Ẩn gợi ý' : 'Gợi ý'}</button>` : ''}</div><div class="nhap"><input id="${oid}" inputmode="decimal" autocomplete="off" data-o="${id}|${i}" value="${t.v === undefined ? '' : String(t.v).replace(/"/g, '')}" ${kieu === 'cham' ? 'disabled' : ''}><span class="dv">${q.u}</span>${kieu === 'hoc' ? `<button type="button" class="nut nho" data-kiem="${id}|${i}">Kiểm</button>` : ''}</div>
    ${loi}${kieu === 'hoc' && q.goi && t.goi && t.ok !== true ? `<div class="goi-y">${M(q.goi)}</div>` : ''}</div>`;
 }
 function veBai(id, kieu = 'hoc') {
   const b = BAI[id], t = S.tl[id] || {};
-  return `<article class="bai" id="bai-${id}"><header><h3>${b.ten}</h3><span class="mo nho-chu">${kieu === 'hoc' && b.mau ? `<b class="nhan">Làm lại Mẫu ${b.mau}</b> ` : kieu === 'hoc' && b.moi ? '<b class="nhan moi">Số mới</b> ' : ''}${b.moi ? 'không có lời giải trong tập' : b.nguon}${b.diem ? `, ${so(b.diem, 1).replace(',0', '')} điểm` : ''}, ${b.phut} phút</span></header>
+  return `<article class="bai" id="bai-${id}"><header><h3>${b.ten}</h3><span class="mo nho-chu">${kieu === 'hoc' && b.mau ? `<b class="nhan">Làm lại Mẫu ${b.mau}</b> ` : kieu === 'hoc' && b.moi ? '<b class="nhan moi">Số mới</b> ' : ''}${b.moi ? 'không có lời giải trong tập' : b.nguon}${b.diem ? `, ${so(b.diem, 1).replace(',0', '')} điểm` : ''}, mức phòng thi ${b.phut} phút</span></header>
   <p>${M(b.de)}</p>${hinh(b.hinh)}${b.hoi.map((q, i) => veHoi(id, q, i, kieu)).join('')}
   ${kieu === 'thi' ? '' : t.xem || kieu === 'cham' ? `<div class="giai">${M(b.giai)}</div>` : ''}
   ${kieu === 'hoc' ? `<div class="dong"><button type="button" class="nut nho" data-xem="${id}">${t.xem ? 'Ẩn lời giải' : 'Xem lời giải'}</button>${S.tl[id] ? `<button type="button" class="nut nho" data-lai="${id}">Làm lại từ đầu</button>` : ''}</div>` : ''}</article>`;
@@ -187,16 +218,16 @@ function veBai(id, kieu = 'hoc') {
 const veLaiBai = id => { const e = $(`#bai-${id}`); if (e) e.outerHTML = veBai(id); };
 
 /* ---- trang bước học ---- */
-let dh = null;
+let dh = null; const moThem = new Set();
 function veHoc(id) {
-  const ds = BUOC.filter(b => !b.thi), b = TATCA.find(x => x.id === id) || ds[0], che = cheDo(), p = b.phut[che] || b.phut.du;
-  const i = BUOC.indexOf(b), ke = BUOC.slice(i + 1).find(x => x.phut[che]);
-  khung.innerHTML = `<nav class="dieuhuong" aria-label="Các bước">${BUOC.map(x => `<a href="${lienKet(x)}" class="nh-${x.nhom} ${x === b ? 'dang' : ''} ${S.xong[x.id] ? 'xong' : ''}">${x.ten.split(':')[0]}</a>`).join('')}</nav>
+  const goc0 = BUOC.find(x => x.id === id && !x.thi) || BUOC[0], cheN = cheDo(), che = cheCua(goc0), p = goc0.phut[che], b = noi(goc0, che), ds = dsBuoc(cheN);
+  const ke = buocKe(b.id), menu = ds.includes(goc0) ? ds : [...ds, goc0], them = goc0.bai.filter(x => !b.bai.includes(x)), hienThem = them.length && moThem.has(b.id);
+  khung.innerHTML = `<nav class="dieuhuong" aria-label="Các bước">${menu.map(x => `<a href="${lienKet(x)}" class="nh-${x.nhom} ${x === goc0 ? 'dang' : ''} ${S.xong[x.id] ? 'xong' : ''}">${x.ten.split(':')[0]}</a>`).join('')}</nav>
   <section class="dau-buoc nh-${b.nhom}"><h2><small>${NHOM[b.nhom] || 'Dự phòng'}${b.dang.length ? `, khoảng ${Math.round(b.dang.reduce((s, x) => s + DANG.find(d => d.id === x).pt, 0) * 100)}% điểm đề cũ` : ''}</small>${b.ten}</h2><p>${b.muc}</p>
-  <div class="dong"><span class="mo-tap">Mở tập ${tenTrang(b)}</span><span class="dongho" id="dong-ho">${p}:00</span><button type="button" class="nut nho" id="bam-gio">Bấm giờ ${p} phút</button><span class="mo nho-chu">Đạt khi: ${b.dat}</span></div></section>
+  <div class="dong"><span class="mo-tap">Mở tập ${tenTrang(b)}</span><span class="dongho" id="dong-ho">${p}:00</span><button type="button" class="nut nho" id="bam-gio">Bấm giờ ${p} phút</button><button type="button" class="nut nho chinh" data-hoan="${b.id}" id="qua-gio" hidden>Quá giờ: sang bước kế</button>${b.bai.length ? `<button type="button" class="nut nho nhay" data-nhay="${b.bai[0]}">Tới bài tập</button>` : ''}</div><p class="mo nho-chu">Đạt khi: ${b.dat}${cheN !== che ? ` (bước này không nằm trong chế độ ${CHEDO[cheN].ten}, chỉ làm khi dư giờ)` : ''}</p></section>
   <div class="lam"><aside class="cot ctr"><div class="the"><h3 style="margin-bottom:10px">Học bước này thế nào</h3><ol class="cach">${b.lam.map(x => `<li>${x}</li>`).join('')}</ol></div>${b.cach.length ? `<div class="the"><h3 style="margin-bottom:10px">Các bước giải, đúng như trang ${b.tr.length === 2 ? b.tr[0] : b.tr[b.tr.length - 1]}</h3><ol class="cach">${b.cach.map(x => `<li>${M(x)}</li>`).join('')}</ol></div>` : ''}</aside>
-  <div class="cot">${veTap(b)}${b.bai.length ? b.bai.map(x => veBai(x)).join('') : b.id === 'b10' ? canChua() : ''}
-  <div class="dong"><button type="button" class="nut chinh" data-hoanthanh="${b.id}">${S.xong[b.id] ? 'Đã xong, sang bước kế' : 'Xong bước này'}</button>${ke ? `<span class="mo">Kế tiếp: ${ke.ten}</span>` : ''}</div></div></div>`;
+  <div class="cot">${veTap(b)}${b.bai.length ? b.bai.map(x => veBai(x)).join('') : b.id === 'b10' ? canChua() : ''}${hienThem ? them.map(x => veBai(x)).join('') : them.length ? `<button type="button" class="nut" data-them="${b.id}">Còn dư giờ: hiện thêm ${them.length} bài</button>` : ''}
+  <div class="dong"><button type="button" class="nut chinh" data-hoanthanh="${b.id}">${S.xong[b.id] ? 'Đã xong, sang bước kế' : 'Xong bước này'}</button>${!S.xong[b.id] && duocHoan(b) && ke ? `<button type="button" class="nut" data-hoan="${b.id}">Để sau</button>` : ''}${ke ? `<span class="mo">Kế tiếp: ${noi(ke, cheN).ten}</span>` : ''}</div></div></div>`;
   veDongHo(b.id, p);
   const d = $('.dieuhuong .dang'); if (d) d.parentNode.scrollLeft = d.offsetLeft - 60;
 }
@@ -205,9 +236,11 @@ function canChua() {
   const ds = Object.keys(BAI).filter(x => ['s', 'x'].includes(trangBai(x))).map(x => [buocCuaBai(x), x]);
   return `<div class="the"><h3>Bài cần làm lại</h3>${ds.length ? `<ul class="ds">${ds.map(([b, x]) => `<li><a href="#hoc-${b.id}" data-toi="${x}">${BAI[x].ten}</a>, tập ${tenTrang(b)}</li>`).join('')}</ul>` : '<p class="mo" style="margin-top:8px">Chưa có bài nào sai hoặc phải xem lời giải.</p>'}</div>`;
 }
+const buocMo = () => { const e = $('[data-hoanthanh]'); return (e && bBuoc(e.dataset.hoanthanh)) || BUOC[0]; };
+const cheCua = b => { const c = cheDo(); return b.phut[c] ? c : Object.keys(CHEDO).find(x => b.phut[x]); }; // bước ngoài chế độ đang dùng thì lấy chế độ đầu tiên có nó
 function veDongHo(id, p) {
   clearInterval(dh); const chay = () => { const e = $('#dong-ho'), n = $('#bam-gio'); if (!e) return clearInterval(dh); const t0 = S.dongHo[id]; if (!t0) return;
-    const c = Math.round(p * 60 - (Date.now() - t0) / 1000), a = Math.abs(c); e.textContent = `${c < 0 ? '+' : ''}${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')}`; e.style.color = c < 0 ? 'var(--eng-danger-ink)' : ''; if (n) n.textContent = c < 0 ? 'Quá giờ, nên sang bước kế' : 'Đặt lại'; };
+    const c = Math.round(p * 60 - (Date.now() - t0) / 1000), a = Math.abs(c); e.textContent = `${c < 0 ? '+' : ''}${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')}`; e.style.color = c < 0 ? 'var(--eng-danger-ink)' : ''; if (n) n.textContent = 'Đặt lại đồng hồ'; const q = $('#qua-gio'); if (q) q.hidden = c >= 0; };
   chay(); dh = setInterval(chay, 1000);
 }
 
@@ -221,14 +254,14 @@ function veThi(d) {
   if (!l) { khung.innerHTML = `<section class="the"><h2>${x.ten}</h2><p style="margin:10px 0">${x.ghi} Thời gian ${x.phut} phút. Chỉ dùng tập giấy, máy tính, giấy nháp. Ghi số trang cạnh từng câu trước khi tính.</p><div class="dong"><button type="button" class="nut chinh" id="vao-thi">Bắt đầu tính giờ</button><a class="nut" href="#thi">Quay lại</a></div></section>`; return; }
   const d2 = l.nop ? x.bai.reduce((s, b) => s + diemBai(b, l.tl[b] || {}), 0) : 0;
   khung.innerHTML = `<div class="dinh"><b>${x.ten}</b>${l.nop ? `<span>Kết quả <b class="dongho">${so(d2, 1)} / ${tong}</b></span><button type="button" class="nut nho" id="thi-lai">Làm lại đề</button>` : `<span class="dongho" id="gio-lam"></span><button type="button" class="nut chinh nho" id="nop">Nộp bài</button>`}</div>
-  ${l.nop ? `<section class="the"><p>${d2 / tong >= .7 ? 'Đạt mục tiêu. Đọc lời giải các ô đỏ rồi sang bước kế.' : 'Chưa tới 70%. Mở lại đúng trang của các ô đỏ trước khi làm đề tiếp theo.'} Điểm máy chấm theo đáp số; bài thật còn chấm công thức và trình bày.</p><table class="so-lieu" style="margin-top:10px"><thead><tr><th>Ý</th><th>Điểm</th><th>Mở lại trang</th></tr></thead><tbody>${x.bai.map(b => { const s = buocCuaBai(b); return `<tr><td>${BAI[b].ten}</td><td>${so(diemBai(b, l.tl[b] || {}), 1)} / ${BAI[b].diem}</td><td><a href="${lienKet(s)}">${s.ten.split(':')[0]}, ${tenTrang(s)}</a></td></tr>`; }).join('')}</tbody></table></section>` : ''}
+  ${l.nop ? `<section class="the">${l.duLam === false ? '<p class="sai"><b>Bạn mới trả lời dưới một nửa số ô</b> nên web chưa đánh dấu xong bước thi thử. Bấm “Làm lại đề” khi có đủ giờ.</p>' : ''}<p>${d2 / tong >= .7 ? 'Đạt mục tiêu. Đọc lời giải các ô đỏ rồi sang bước kế.' : 'Chưa tới 70%. Mở lại đúng trang của các ô đỏ trước khi làm đề tiếp theo.'} Điểm máy chấm theo đáp số; bài thật còn chấm công thức và trình bày.</p><table class="so-lieu" style="margin-top:10px"><thead><tr><th>Ý</th><th>Điểm</th><th>Mở lại trang</th></tr></thead><tbody>${x.bai.map(b => { const s = buocCuaBai(b); return `<tr><td>${BAI[b].ten}</td><td>${so(diemBai(b, l.tl[b] || {}), 1)} / ${BAI[b].diem}</td><td><a href="${lienKet(s)}">${s.ten.split(':')[0]}, ${tenTrang(s)}</a></td></tr>`; }).join('')}</tbody></table></section>` : ''}
   ${x.bai.map(b => veBai(b, l.nop ? 'cham' : 'thi')).join('')}${l.nop ? '' : '<div class="dong"><button type="button" class="nut chinh" id="nop2">Nộp bài</button></div>'}`;
   if (!l.nop) { clearInterval(dh); const chay = () => { const e = $('#gio-lam'); if (!e) return clearInterval(dh); const c = Math.round(x.phut * 60 - (Date.now() - l.t0) / 1000); if (c <= 0) return nop(); e.textContent = `${Math.floor(c / 60)}:${String(c % 60).padStart(2, '0')}`; e.style.color = c < 300 ? 'var(--eng-danger-ink)' : ''; }; dh = setInterval(chay, 1000); chay(); }
 }
 function nop() {
-  clearInterval(dh); const l = S.lamThi[deDang]; if (!l || l.nop) return; l.nop = Date.now();
-  THI[deDang].bai.forEach(b => { const tl = l.tl[b] = l.tl[b] || {}; BAI[b].hoi.forEach((q, i) => { const v = tl[i] ? tl[i].v : undefined, n = q.chon ? v : doc(v); tl[i] = v === undefined || v === '' ? { ok: false, loi: 'Bỏ trống.' } : { v, ...(Number.isFinite(n) ? cham1(q, n) : { ok: false, loi: 'Không đọc được số.' }) }; }); S.tl[b] = JSON.parse(JSON.stringify(tl)); });
-  const bt = BUOC.find(b => b.thi === deDang); if (bt) S.xong[bt.id] = true; luu(); veThi(deDang); scrollTo(0, 0);
+  clearInterval(dh); const l = S.lamThi[deDang]; if (!l || l.nop) return; l.nop = Date.now(); let lam = 0; const oTong = THI[deDang].bai.reduce((s, b) => s + BAI[b].hoi.length, 0);
+  THI[deDang].bai.forEach(b => { const tl = l.tl[b] = l.tl[b] || {}; BAI[b].hoi.forEach((q, i) => { const v = tl[i] ? tl[i].v : undefined; if (v === undefined || String(v).trim() === '') tl[i] = { ok: false, loi: 'Bỏ trống.' }; else { lam++; tl[i] = { v, ...(q.chon ? cham1(q, v) : chamChu(q, v)) }; } }); if (coLam(tl)) S.tl[b] = JSON.parse(JSON.stringify(tl)); });
+  const bt = BUOC.find(b => b.thi === deDang); l.duLam = lam * 2 >= oTong; if (bt && l.duLam) S.xong[bt.id] = true; luu(); veThi(deDang); scrollTo(0, 0);
 }
 
 /* ---- tra cứu và máy tính ---- */
@@ -239,7 +272,7 @@ const MAY = {
   td: ['Tiết diện', () => CK('loai', 'Loại', [['I', 'Chữ I'], ['I2', 'Hai bụng'], ['H', 'Hộp'], ['O', 'Ống']], 'I') + TK('h', 'h hoặc D (cm)', '57') + TK('b', 'b (cm)', '25') + TK('tw', 'tw hoặc t (cm)', '0,6') + TK('tf', 'tf (cm)', '1'),
     v => { const s = v.loai === 'I' ? T.chuI(v.h, v.b, v.tw, v.tf) : v.loai === 'I2' ? T.chuI(v.h, v.b, v.tw, v.tf, 2) : v.loai === 'H' ? T.hop(v.h, v.b, v.tw) : T.ong(v.h, v.tw); const r = [['A', s.A], ['Ix', s.Ix], ['Wx', s.Wx], ['Sx', s.Sx], ['ix', s.ix]]; if (s.Sf) r.push(['Sf', s.Sf]); if (v.loai !== 'I2') r.push(['Iy', s.Iy], ['Wy', s.Wy], ['Sy', s.Sy], ['iy', s.iy]); return r; }],
   l: ['Hai thép góc', () => TK('A1', 'A₁ (cm²)', '24,33') + TK('I1', 'I₁ (cm⁴)', '359,8') + TK('z', 'z₀ (cm)', '3,45') + TK('bm', 'Bản mã (cm)', '1,2'), v => { const s = T.haiL(v.A1, v.I1, v.z, v.bm); return [['A', s.A], ['ix', s.ix], ['iy', s.iy]]; }],
-  g: ['Giằng dầm', () => CK('vt', 'Tải đặt ở', [['tren', 'Cánh trên'], ['duoi', 'Cánh dưới'], ['giua', 'Uốn thuần túy']], 'tren') + TK('b', 'bf (cm)', '25') + TK('tf', 'tf (cm)', '1') + TK('h', 'h (cm)', '57') + TK('f', 'f (kN/cm²)', '20,95'), v => { const k = T.l0bf(v.b, v.tf, v.h - v.tf, v.f, 21000, v.vt); return [['[l₀/bf]', k], ['l₀ tối đa', k * v.b / 100, 2, 'm']]; }],
+  g: ['Giằng dầm', () => CK('vt', 'Tải đặt ở', [['tren', 'Cánh trên'], ['duoi', 'Cánh dưới'], ['giua', 'Đoạn giữa các điểm giằng, hoặc uốn thuần túy']], 'tren') + TK('b', 'bf (cm)', '25') + TK('tf', 'tf (cm)', '1') + TK('h', 'h (cm)', '57') + TK('f', 'f (kN/cm²)', '20,95'), v => { const k = T.l0bf(v.b, v.tf, v.h - v.tf, v.f, 21000, v.vt); return [['[l₀/bf]', k], ['l₀ tối đa', k * v.b / 100, 2, 'm']]; }],
   bl: ['Bu lông', () => CK('d', 'd (mm)', [16, 18, 20, 22, 24, 27, 30, 36], 20) + CK('cap', 'Cấp bền', Object.keys(T.BL.fvb), '8.8') + CK('th', 'Thép bản', Object.keys(T.BL.fcb), 'CCT34') + CK('nv', 'Số mặt cắt', [1, 2], 1) + TK('t', 'Σt nhỏ nhất (cm)', '1') + TK('gb', 'γb', '0,9'), v => { const b = T.buLong(v.d, v.cap, v.th, +v.nv, v.t, v.gb); return [['Cắt', b.vb, 1, 'kN'], ['Ép mặt', b.cb, 1, 'kN'], ['Kéo', b.tb, 1, 'kN']]; }],
   mb: ['Mặt bích', () => TK('M', 'M (kN·m)', '30') + `<label for="hg">Các hàng h:n, từ trên xuống<input id="hg" name="hg" value="43:2; 21,5:2"></label>`, v => { const h = v.hg.split(';').map(x => x.split(':').map(doc)).filter(x => x.length === 2 && x.every(y => y > 0)); if (!h.length) return []; const m = T.matBich(v.M * 100, h); return [['Σh²', m.S], ...m.N.map((n, i) => [`Hàng ${i + 1}`, n, 1, 'kN'])]; }]
 };
@@ -257,7 +290,7 @@ function locThe() {
 function tinh() { const v = {}; $$('#mt input,#mt select').forEach(e => { v[e.name] = e.name === 'hg' || ['loai', 'vt', 'cap', 'th'].includes(e.name) ? e.value : doc(e.value); }); let r = []; try { r = MAY[may][2](v); } catch (e) {} const ok = r.length && r.every(x => Number.isFinite(x[1])); $('#ra').innerHTML = ok ? r.map(([n, x, k, u]) => `<span>${n} = <b>${so(x, k ?? 2)}</b>${u ? ' ' + u : ''}</span>`).join('') : '<span class="mo">Nhập đủ số để tính.</span>'; }
 
 /* ---- tài liệu ---- */
-const IN = [['Tai-lieu-phong-thi-KCT.pdf', 'Tài liệu mang vào phòng thi', '32 trang, 16 tờ. Mỗi dạng một cặp trang: trái là các bước, phải là bài mẫu. Web này chạy theo đúng số trang của tập.'], ['De-thi-va-bai-tap-KCT.pdf', 'Đề thi và bài tập', '5 đề cũ, đề mô phỏng, 11 bài, lời giải gọn. Dùng khi muốn làm trên giấy.']];
+const IN = [['To-kep-va-lo-trinh.pdf', 'Tờ kẹp và lộ trình', '1 tờ in hai mặt. Mặt trước kẹp vào trang 1 của tập: tra nhanh, chỗ dễ sai, câu chữ chép vào bài. Mặt sau: lịch tối nay và sáng mai, làn thường và làn chậm.'], ['Tai-lieu-phong-thi-KCT.pdf', 'Tài liệu mang vào phòng thi', '32 trang, 16 tờ. Mỗi dạng một cặp trang: trái là các bước, phải là bài mẫu. Web này chạy theo đúng số trang của tập. Bìa có dòng “Bản 2 · tối 22/12” là bản mới; ai đã in bản cũ thì sửa bút theo mục 1 của tờ kẹp, khỏi in lại.'], ['De-thi-va-bai-tap-KCT.pdf', 'Đề thi và bài tập', '5 đề cũ, đề mô phỏng, 11 bài, lời giải gọn. Dùng khi muốn làm trên giấy.']];
 function veTaiLieu() {
   khung.innerHTML = `<section><h2>In &amp; tài liệu</h2><p class="mo" style="margin-top:8px">In hai mặt, lật cạnh dài, tỉ lệ 100%, ưu tiên in màu. Đóng gáy trái để hai trang của một dạng nằm cạnh nhau khi mở ra.</p></section>
   <div class="tl">${IN.map(([f, t, m]) => `<div class="the"><h3>${t}</h3><p>${m}</p><a class="nut chinh" href="${goc}in/${f}" target="_blank" rel="noopener">Mở PDF để in</a></div>`).join('')}</div>
@@ -285,29 +318,34 @@ function giaoDien() {
 
 /* ---- sự kiện ---- */
 const tach = s => { const [id, i, j] = s.split('|'); return [id, +i, +j]; };
-function kiem(id, i, v) { const q = BAI[id].hoi[i], t = S.tl[id] = S.tl[id] || {}, n = q.chon ? v : doc(v); if (!q.chon && !Number.isFinite(n)) { t[i] = { ...t[i], v, ok: undefined, loi: 'Nhập một số, dùng dấu phẩy hoặc chấm đều được.' }; } else t[i] = { ...t[i], v, ...cham1(q, n) }; luu(); veLaiBai(id); return t[i].ok; }
+function kiem(id, i, v) { const q = BAI[id].hoi[i], t = S.tl[id] = S.tl[id] || {}, k = q.chon ? cham1(q, v) : chamChu(q, v); t[i] = { ...t[i], v, ...k, ok: k.loi === LOISO ? undefined : k.ok }; luu(); veLaiBai(id); return t[i].ok; }
 document.addEventListener('click', e => {
+  if (e.target.dataset && e.target.dataset.phongto !== undefined) { const x = e.target, h = x.parentNode, o = x.getBoundingClientRect(), tx = (e.clientX - o.left) / o.width, ty = (e.clientY - o.top) / o.height; x.classList.toggle('lon'); h.scrollTo(tx * x.offsetWidth - h.clientWidth / 2, ty * x.offsetHeight - h.clientHeight / 2); return; }
   const b = e.target.closest('button,a,input[type=checkbox]'); if (!b) return; const d = b.dataset;
   if (d.trang) moTrangTap(+d.trang);
   else if (d.phong) { const p = $('#phong'); p.innerHTML = `<img src="${anh(d.phong)}" alt="Hình phóng to"><button type="button" class="nut nho" data-dong>Đóng</button>`; p.showModal(); }
   else if (d.dong !== undefined) $('#phong').close();
-  else if (d.lat) { trangMo = +d.lat; const x = BUOC.find(z => z.id === location.hash.split('-')[1]) || buocKe(); $('#tap').outerHTML = veTap(x); }
-  else if (d.che) { S.che = d.che; luu(); ve(true); }
+  else if (d.lat) { trangMo = +d.lat; const x = buocMo(); $('#tap').outerHTML = veTap(noi(x, cheCua(x))); }
+  else if (d.che) { S.che = d.che === 'auto' ? null : d.che; luu(); ve(true); }
+  else if (d.hoan) { const k = buocKe(d.hoan); if (!S.xong[d.hoan] && duocHoan(bBuoc(d.hoan))) S.sau[d.hoan] = 1; delete S.dongHo[d.hoan]; luu(); const den = k ? lienKet(k) : '#lo-trinh'; if (!location.hash.startsWith('#hoc') || location.hash === den) ve(true); else location.hash = den; }
+  else if (d.bohoan) { delete S.sau[d.bohoan]; luu(); ve(true); }
+  else if (d.them) { moThem.add(d.them); ve(true); }
+  else if (d.nhay) $(`#bai-${d.nhay}`)?.scrollIntoView();
   else if (d.xong) { S.xong[d.xong] = b.checked; luu(); ve(true); }
   else if (d.kiem) { const [id, i] = tach(d.kiem); const o = `#o-${id}-${i}`; const ok = kiem(id, i, $(o).value); if (ok) { const n = $(`#o-${id}-${i + 1}`); if (n) n.focus({ preventScroll: true }); } else $(o).focus({ preventScroll: true }); }
   else if (d.chon) { const [id, i, j] = tach(d.chon); if (deDang && location.hash.startsWith('#thi-')) { const l = S.lamThi[deDang]; (l.tl[id] = l.tl[id] || {})[i] = { v: j }; luu(); $$('button', b.parentNode).forEach(x => { x.classList.toggle('g', x === b); x.setAttribute('aria-pressed', x === b); }); } else kiem(id, i, j); }
   else if (d.goi) { const [id, i] = tach(d.goi); const t = S.tl[id] = S.tl[id] || {}; const o = $(`#o-${id}-${i}`); t[i] = { ...t[i], v: o ? o.value : undefined, goi: !(t[i] || {}).goi }; if (t[i].v === '') delete t[i].v; luu(); veLaiBai(id); }
   else if (d.xem) { const t = S.tl[d.xem] = S.tl[d.xem] || {}; t.xem = !t.xem; if (!t.xem && !BAI[d.xem].hoi.some((_, i) => t[i])) t.xem = false; luu(); veLaiBai(d.xem); }
   else if (d.lai) { delete S.tl[d.lai]; luu(); veLaiBai(d.lai); }
-  else if (d.hoanthanh) { S.xong[d.hoanthanh] = true; luu(); const k = buocKe(); location.hash = k && d.hoanthanh !== 'bc' ? lienKet(k) : '#lo-trinh'; }
-  else if (d.toi) setTimeout(() => $(`#bai-${d.toi}`)?.scrollIntoView(), 50);
+  else if (d.hoanthanh) { S.xong[d.hoanthanh] = true; delete S.sau[d.hoanthanh]; luu(); const k = buocKe(); location.hash = k && d.hoanthanh !== 'bc' ? lienKet(k) : '#lo-trinh'; }
+  else if (d.toi) { moThem.add(buocCuaBai(d.toi).id); setTimeout(() => $(`#bai-${d.toi}`)?.scrollIntoView(), 50); }
   else if (d.may) { may = d.may; veTra(); }
   else if (d.loc !== undefined) { loc = d.loc; $$('[data-loc]').forEach(x => x.setAttribute('aria-pressed', x.dataset.loc === loc)); locThe(); }
-  else if (b.id === 'bam-gio') { const id = location.hash.split('-')[1] || (buocKe() || {}).id; const x = TATCA.find(z => z.id === id) || BUOC[1]; S.dongHo[x.id] = Date.now(); luu(); $('#dong-ho').style.color = ''; veDongHo(x.id, x.phut[cheDo()] || x.phut.du); }
+  else if (b.id === 'bam-gio') { const x = buocMo(); S.dongHo[x.id] = Date.now(); luu(); $('#dong-ho').style.color = ''; veDongHo(x.id, x.phut[cheCua(x)]); }
   else if (b.id === 'vao-thi') { S.lamThi[deDang] = { t0: Date.now(), tl: {} }; luu(); veThi(deDang); scrollTo(0, 0); }
   else if (b.id === 'nop' || b.id === 'nop2') { if (b.dataset.chac) nop(); else { b.dataset.chac = 1; b.textContent = 'Bấm lần nữa để nộp'; setTimeout(() => { if (b.isConnected) { delete b.dataset.chac; b.textContent = 'Nộp bài'; } }, 4000); } }
   else if (b.id === 'thi-lai') { delete S.lamThi[deDang]; luu(); veThi(deDang); }
-  else if (b.id === 'xoa') { if (b.dataset.chac) { S.xong = {}; S.tl = {}; S.lamThi = {}; S.dongHo = {}; S.che = null; S.batDau = null; luu(); location.hash = '#lo-trinh'; } else { b.dataset.chac = 1; b.textContent = 'Bấm lần nữa để xóa hết'; } }
+  else if (b.id === 'xoa') { if (b.dataset.chac) { S.xong = {}; S.tl = {}; S.lamThi = {}; S.dongHo = {}; S.sau = {}; S.che = null; S.batDau = null; luu(); location.hash = '#lo-trinh'; } else { b.dataset.chac = 1; b.textContent = 'Bấm lần nữa để xóa hết'; } }
   else if (b.id === 'sang-toi') { S.sang = !S.sang; luu(); giaoDien(); }
   else if (b.id === 'linh-vat') { S.linhVat = !S.linhVat; luu(); giaoDien(); }
 });
@@ -321,6 +359,8 @@ document.addEventListener('change', e => { const x = e.target;
   else if (x.id === 'bat-dau' && x.value) { const d = new Date(), [h, m] = x.value.split(':'); d.setHours(+h, +m, 0, 0); S.batDau = d.toISOString(); luu(); ve(true); }
   else if (x.id === 'giao-dien') { S.mau = x.value; luu(); giaoDien(); } });
 addEventListener('hashchange', () => ve());
+const veLaiLich = () => { const a = document.activeElement; if (document.visibilityState === 'visible' && $('.lich') && !$('#phong').open && !(a && a.matches('.doi input'))) ve(true); };
+document.addEventListener('visibilitychange', veLaiLich); addEventListener('pageshow', e => { if (e.persisted) veLaiLich(); });
 setInterval(() => { const e = $('#con-lai'); if (e) { const c = gioThi() - Date.now(); e.textContent = c > 0 ? gp(c / 6e4) : 'đã tới giờ'; } }, 20000);
 
 function moTrang() { giaoDien(); ve(); }
