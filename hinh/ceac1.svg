@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="127.72" height="109.86" viewBox="0 0 127.72 109.86">
+<defs>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 3 0.0507812 L 74 0.0507812 L 74 109.671875 L 3 109.671875 Z M 3 0.0507812 "/>
+</clipPath>
+<clipPath id="clip-1">
+<path clip-rule="nonzero" d="M 53 0.0507812 L 125 0.0507812 L 125 109.671875 L 53 109.671875 Z M 53 0.0507812 "/>
+</clipPath>
+</defs>
+<path fill="none" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00135515 50.597746 L -59.527301 50.597746 L -59.527301 -50.600187 L 0.00135515 -50.600187 " transform="matrix(0.997812, 0, 0, -0.997812, 63.721304, 54.858158)"/>
+<g clip-path="url(#clip-0)">
+<path fill="none" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00135515 50.597746 C -0.421445 45.790355 -2.61374 40.775479 -7.440706 40.775479 L -48.217405 40.775479 C -49.536697 40.775479 -50.597611 39.714564 -50.597611 38.395272 L -50.597611 -38.393798 C -50.597611 -39.71309 -49.536697 -40.777919 -48.217405 -40.777919 L -7.440706 -40.777919 C -2.61374 -40.777919 -0.421445 -45.792795 0.00135515 -50.600187 " transform="matrix(0.997812, 0, 0, -0.997812, 63.721304, 54.858158)"/>
+</g>
+<path fill="none" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00135515 50.597746 L 59.530012 50.597746 L 59.530012 -50.600187 L 0.00135515 -50.600187 " transform="matrix(0.997812, 0, 0, -0.997812, 63.721304, 54.858158)"/>
+<g clip-path="url(#clip-1)">
+<path fill="none" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00135515 50.597746 C 0.42024 45.790355 2.616451 40.775479 7.439501 40.775479 L 48.2162 40.775479 C 49.535492 40.775479 50.600322 39.714564 50.600322 38.395272 L 50.600322 -38.393798 C 50.600322 -39.71309 49.535492 -40.777919 48.2162 -40.777919 L 7.439501 -40.777919 C 2.616451 -40.777919 0.42024 -45.792795 0.00135515 -50.600187 " transform="matrix(0.997812, 0, 0, -0.997812, 63.721304, 54.858158)"/>
+</g>
+</svg>
