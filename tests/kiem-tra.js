@@ -78,11 +78,48 @@ for (const b of D.BUOC) { b.bai.forEach(x => D.BAI[x] || (loi++, console.log('th
 for (const t of Object.values(D.THI)) t.bai.forEach(x => D.BAI[x] || (loi++, console.log('thiếu bài thi', x)));
 D.TRANG.forEach(t => co(`trang/t${String(t.so).padStart(2, '0')}.webp`) || (loi++, console.log('thiếu ảnh trang', t.so)));
 Object.values(D.BAI).flatMap(x => x.hinh).forEach(x => co('hinh/' + x) || (loi++, console.log('thiếu hình', x)));
-// số trang và mã mẫu trên web phải có thật trong PDF
+// số trang và mã mẫu trên web phải có thật trong PDF (đặt biến môi trường TAP để thử một tập khác)
+const TAP = process.env.TAP || path.join(__dirname, '../in/Tai-lieu-phong-thi-KCT.pdf');
 try {
-  const pdf = require('child_process').execSync('pdftotext -enc UTF-8 -layout "' + path.join(__dirname, '../in/Tai-lieu-phong-thi-KCT.pdf') + '" -').toString().normalize('NFC').split('\f');
+  const pdf = require('child_process').execSync('pdftotext -enc UTF-8 -layout "' + TAP + '" -').toString().normalize('NFC').split('\f');
   if (pdf.length - 1 !== 32) { loi++; console.log('PDF không phải 32 trang', pdf.length - 1); }
   for (const d of D.DANG) if (!pdf[d.tr - 1].includes('Dạng ' + d.so)) { loi++; console.log('Dạng', d.so, 'không ở trang', d.tr); }
   for (const [id, b] of Object.entries(D.BAI)) if (b.mau) for (const m of b.mau.match(/\d*[A-C]?\d+[A-D]?/g).filter(x => /[A-D]/.test(x))) { const tr = pdf.findIndex(t => t.includes('Mẫu ' + m + ' ·')) + 1; const st = D.BUOC.find(x => x.bai.includes(id)); if (!tr) { loi++; console.log('không thấy Mẫu', m); } else if (!st.tr.includes(tr) && !['2A', '9C', '6B', '1A'].includes(m)) { loi++; console.log('Mẫu', m, 'ở trang', tr, 'nhưng bước', st.id, 'mở', st.tr); } }
 } catch (e) { loi++; console.log('không đọc được PDF', e.message); }
+// THAM CHIẾU trang: mỗi "tr. N" trong tập phải trỏ tới trang có đúng chủ đề
+// TIEUDE[i]: chữ phải có ở đầu trang i+1. TOI: 'trang nguồn>trang đích': chữ phải có ở trang đích. Thêm chỗ "xem tr. N" mới vào tập thì khai thêm ở đây.
+const TIEUDE = ['Đề hỏi gì|Bản 2', 'Thép và đơn vị', 'Hàn và bu lông', 'Chữ I', 'Hộp, ống', 'Dạng 1 ·', 'Bài mẫu · Dạng 1', 'Dạng 2 ·', 'Bài mẫu · Dạng 2 và 3', 'Dạng 4 ·', 'Bài mẫu · Dạng 4', 'Dạng 5 ·', 'Bài mẫu · Dạng 5', 'Dạng 6 ·', 'Bài mẫu · Dạng 6', 'Dạng 7 ·', 'Bài mẫu · Dạng 7 và 8', 'Dạng 9 ·', 'Bài mẫu · Dạng 9', 'Dạng 10 ·', 'Bài mẫu · Dạng 10 và 11', 'Tra hệ số φ', 'Tra thép góc', 'Tra thép chữ I', 'Cột chịu nén', 'Các câu dầm', 'Dầm \\(tiếp\\)', 'Đề 23/12/2021', 'Đề 23/12/2021', 'Bu lông xoay', 'Lý thuyết ngắn', 'Rà bài'];
+const TOI = { '1>2': 'Thép bản', '1>3': 'Bu lông thường', '1>4': 'Chữ I', '1>5': 'Hộp', '1>22': 'Hệ số uốn dọc', '1>23': 'Thép góc đều cạnh', '1>24': 'Thép chữ I', '1>25': 'Cột', '1>26': 'cục bộ', '1>27': 'sườn gối', '1>28': 'giải trọn', '1>30': 'Gom tải', '1>31': 'lý thuyết',
+  '5>23': 'Hộp|ống', '6>5': 'Hộp', '6>22': 'Hệ số uốn dọc', '6>23': 'ống', '7>22': 'bấm', '8>9': 'Câu chữ chép vào bài làm · Dạng 2', '8>30': 'Gom tải', '9>29': 'NAC = −3P', '10>4': 'Chữ I', '11>4': '47523', '11>17': 'Biểu đồ', '11>28': 'giữa nhịp', '12>3': 'Abn', '13>28': 'câu 1\\.3', '14>3': '8\\.8', '14>10': 'Tại vị trí x', '14>30': 'bản bụng', '15>19': 'Mẫu 9D', '16>2': '√E/f', '30>3': '8\\.8', '16>27': 'φb', '18>3': '12,6', '18>19': 'Câu chữ chép vào bài làm', '21>5': 'Số thử', '25>22': 'Hệ số uốn dọc', '25>29': 'σ = 800', '27>3': 'hf,min' };
+const docPdf = f => require('child_process').execSync('pdftotext -enc UTF-8 -layout "' + f + '" -').toString().normalize('NFKC').split('\f').slice(0, -1).map(t => t.replace(/[ \t\u200b]+/g, ' '));
+const bao = (...x) => { loi++; console.log(...x); };
+try {
+  const tap = docPdf(TAP), tim = tap.map(t => t.replace(/\s+/g, ' ')); let n = 0;
+  if (tap.length !== 32 || D.TRANG.length !== 32) bao('tập phải đủ 32 trang: PDF', tap.length, 'web', D.TRANG.length);
+  TIEUDE.forEach((k, i) => new RegExp(k).test((tim[i] || '').slice(0, i ? 160 : 9999)) || bao('trang', i + 1, 'không còn tiêu đề', k));
+  tap.forEach((t, i) => {
+    for (const m of t.matchAll(/(.{0,40})\b(?:tr\.|trang) (\d+)(?:[–-](\d+))?/gi)) {
+      if (/C\d[+\d]* $/.test(m[1])) continue; // số trang của slide
+      n++; const k = i + 1 + '>' + m[2], dang = i === 0 && m[1].match(/(?<!tr\. ?)\b(\d{1,2}) · [^·]*$/);
+      if (dang) { const x = D.DANG.find(d => d.so === +dang[1]); if (!x || x.tr !== +m[2]) bao('mục lục trang 1: Dạng', dang[1], 'ghi tr.', m[2], 'mà bài ở', x && x.tr); }
+      else if (!TOI[k]) bao('tập tr.', i + 1, 'trỏ tới tr.', m[2], 'chưa khai chủ đề:', m[0].trim());
+      else if (!new RegExp(TOI[k]).test(tim[m[2] - 1] || '')) bao('tập tr.', i + 1, 'trỏ tới tr.', m[2], 'nhưng trang đó không có', TOI[k]);
+    }
+    if (/\b(tr\.|trang) *$/m.test(t.replace(/(slide|C\d).*$/gim, ''))) bao('tập tr.', i + 1, 'có "tr." ở cuối dòng, không đọc được số');
+  });
+  if (n < 40) bao('chỉ đọc được', n, 'tham chiếu, bộ đọc PDF có vấn đề');
+  // tên trang trên web: quá nửa số chữ phải có trên đúng trang đó
+  const chu = s => s.toLowerCase().normalize('NFKC');
+  D.TRANG.forEach((t, i) => { const w = chu(t.ten).match(/\p{L}{2,}/gu).filter(x => !['dạng', 'các', 'bước', 'và', 'bài', 'mẫu'].includes(x)); if (w.filter(x => chu(tim[i]).includes(x)).length < w.length * .6) bao('tên trang', t.so, 'trên web không khớp tập:', t.ten); });
+  // "trang N" trong lời hướng dẫn: thuộc cặp trang của bước, hoặc câu đó nói đúng chủ đề của trang N
+  const CHU = { 2: /đơn vị|ký hiệu/, 3: /bu lông|hàn|\[N\]|f_w/i, 4: /chữ I|h_w|I_x/, 5: /hộp|ống/i, 22: /φ|varphi/, 23: /thép góc|ống|hộp/i, 24: /chữ/, 28: /lời giải|giải trọn/, 29: /lời giải|giải trọn/, 32: /lỗi|bìa sau|rà/i };
+  const soat = (noi, tr, ds) => ds.forEach(c => { for (const m of c.replace(/<[^>]*>/g, '').matchAll(/\b(?:tr\.|trang) ?(\d+)/gi)) if (!tr.includes(+m[1]) && !(CHU[m[1]] && CHU[m[1]].test(c))) bao(noi, 'nhắc trang', m[1], 'không hợp chủ đề:', c.slice(0, 90)); });
+  const chuoi = x => typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(chuoi) : [];
+  D.BUOC.forEach(b => soat('bước ' + b.id, b.tr, chuoi([b.muc, b.lam, b.cach, b.dat])));
+  // tập đề: "Dạng a, b; tập tr. x, y" và "Dạng a, b · trang x–y"
+  const de = docPdf(path.join(__dirname, '../in/De-thi-va-bai-tap-KCT.pdf')).join('\n'), so = s => s.split(',').flatMap(x => { const [a, b] = x.split('–').map(Number); return Array.from({ length: (b || a) - a + 1 }, (_, i) => a + i); }).filter(Boolean); let nd = 0;
+  for (const m of de.matchAll(/Dạng ([\d, –]+)(?:; tập tr\. ([\d, ]+)| · trang (\d+–\d+))/g)) { nd++; const co = so(m[2] || m[3]); so(m[1]).forEach(k => { const x = D.DANG.find(d => d.so === k); if (!x || !co.includes(x.tr)) bao('tập đề ghi sai trang:', m[0]); }); }
+  if (nd < 8) bao('chỉ đọc được', nd, 'chỗ dẫn trang trong tập đề');
+  console.log('tham chiếu trang đã soát:', n, 'trong tập,', nd, 'trong tập đề');
+} catch (e) { bao('không soát được tham chiếu', e.message); }
 console.log(`${dem} ô đáp số, ${loi} lỗi`); process.exit(loi ? 1 : 0);
