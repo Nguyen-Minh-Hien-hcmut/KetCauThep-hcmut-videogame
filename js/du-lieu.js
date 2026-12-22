@@ -65,9 +65,9 @@ const BUOC = [
     lam: HOC4('7 phút', '7 phút', 'Mẫu 6A, 8 phút', '8 phút'),
     cach: ['$M$, $V$ tại mối nối.', '$N_f=\\dfrac M{h-t_f}$, có lực dọc thì cộng $N/2$.', '$N_1=N_f/n$, $n$ đếm <b>một bên</b>.', '$[N]_{vb}$, $[N]_{cb}$ (có sẵn ở trang 3).', 'So với số nhỏ hơn; hỏi $d$ thì giải ngược rồi làm tròn lên.'],
     bai: ['d1c14', 'x6'], dat: 'Ra đúng M20 ở bài số mới.' },
-  { id: 'bT', ca: 'toi', nhom: 'nen', ten: 'Chốt tối: viết lại từ trí nhớ', phut: { du: 10, gon: 10, cuu: 5 }, dang: [], tr: [29],
+  { id: 'bT', ca: 'toi', nhom: 'nen', ten: 'Chốt tối: viết lại từ trí nhớ', phut: { du: 10, gon: 10, cuu: 5 }, dang: [], tr: [32],
     muc: 'Nhớ lại không nhìn tập giúp nhớ lâu hơn đọc thêm một lượt.',
-    lam: ['Lấy tờ giấy trắng, viết các bước của Dạng 1, 4, 5 mà không mở tập. Chỗ nào quên thì đánh dấu trang đó.', 'Chép lỗi của tối nay vào ô ghi chú ở <b>trang 29</b>.', 'Bỏ vào cặp: tập in, máy tính đã thử pin, thẻ sinh viên, bút, thước.', 'Đặt báo thức rồi ngủ. Ngủ là lúc não ghi lại phần vừa học.'],
+    lam: ['Lấy tờ giấy trắng, viết các bước của Dạng 1, 4, 5 mà không mở tập. Chỗ nào quên thì đánh dấu trang đó.', 'Chép lỗi của tối nay vào khoảng trống cuối <b>trang 32</b> (bìa sau). Chưa mở trang 28–29: đó là lời giải của đề thi thử sáng mai.', 'Bỏ vào cặp: tập in, máy tính đã thử pin, thẻ sinh viên, bút, thước.', 'Đặt báo thức rồi ngủ. Ngủ là lúc não ghi lại phần vừa học.'],
     cach: [], bai: [], dat: 'Cặp đã soạn xong, đèn đã tắt.' },
 
   { id: 's0', ca: 'sang', nhom: 'nen', ten: 'Khởi động sáng: đề hỏi gì, mở trang nào', phut: { du: 20, gon: 15, cuu: 10 }, dang: [], tr: [1],
@@ -99,13 +99,13 @@ const BUOC = [
     lam: ['<b>Đọc nửa trên trang 25</b> (4 phút): bốn hình liên kết và μ.', '<b>Dò Mẫu C1</b> (4 phút).', '<b>Gấp tập, làm lại.</b>'],
     cach: ['$l_{ox}=\\mu_xl_x$; $l_{oy}=\\mu_yl_y$.', '$A$, $i_x$, $i_y$.', '$\\lambda_{max}\\to\\bar\\lambda\\to\\varphi$', '$\\sigma=\\dfrac N{\\varphi A}\\le\\gamma_cf$'],
     bai: ['d5c1'], dat: 'Ra 2083 kN.' },
-  { id: 'b9', ca: 'sang', nhom: 'thi', ten: 'Thi thử 1: đề 23/12/2021', phut: { du: 65, gon: 65, cuu: null }, dang: [], tr: [28, 29], thi: 'de2',
+  { id: 'b9', ca: 'sang', nhom: 'thi', ten: 'Thi thử 1: đề 23/12/2021', phut: { du: 65, gon: 65, cuu: null }, dang: [], tr: [1], thi: 'de2',
     muc: 'Trọn 10 điểm, chỉ dùng tập giấy.', lam: [], cach: [], bai: [], dat: 'Được từ 7 trên 10 điểm.' },
   { id: 'b11', ca: 'sang', nhom: 'thi', ten: 'Thi thử 2: đề mô phỏng, số hoàn toàn mới', phut: { du: 65, gon: null, cuu: null }, dang: [], tr: [1], thi: 'mp',
     muc: 'Lần kiểm tra cuối.', lam: [], cach: [], bai: [], dat: 'Được từ 7,5 trên 10 điểm.' },
   { id: 'b10', ca: 'sang', nhom: 'nen', ten: 'Chốt: chữa lỗi, đọc trang bìa sau', phut: { du: 20, gon: 15, cuu: 10 }, dang: [], tr: [32],
     muc: 'Làm lại đúng những ô sai. Không mở dạng mới nữa.',
-    lam: ['Mở lại các bài trong danh sách bên cạnh, làm lại phần sai.', 'Ghi hai hoặc ba lỗi hay mắc nhất vào <b>trang 29</b>.', 'Đọc trang bìa sau của tập một lượt. Đó cũng là trang bạn rà trước khi nộp.'],
+    lam: ['Mở lại các bài trong danh sách bên cạnh, làm lại phần sai.', 'Ghi hai hoặc ba lỗi hay mắc nhất vào khoảng trống cuối <b>trang 32</b>.', 'Đọc trang bìa sau của tập một lượt. Đó cũng là trang bạn rà trước khi nộp.'],
     cach: [], bai: [], dat: 'Đọc xong trang 32, cất tập vào cặp.' }
 ];
 
