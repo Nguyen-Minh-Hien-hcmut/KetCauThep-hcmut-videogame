@@ -233,4 +233,4 @@ dialog button{margin-top:10px;color:#111;background:#eee;border-color:#999}
 .hoi label .goi,.hoi>span .goi{margin-left:10px}.goi-y{grid-column:1/-1;font-size:16px;color:var(--text-secondary);padding-left:12px;border-left:3px solid var(--border-strong)}
 @media(max-width:640px){.chedo{grid-template-columns:minmax(0,1fr)}.thanh .it{display:none}.ctr{order:0}}
 
-.ctg{display:flex;flex-wrap:wrap;gap:6px 30px;align-items:center;justify-content:center;margin:8px 0}.ctg .katex-display{margin:0!important}
+.ctg{display:flex;flex-wrap:wrap;gap:6px 30px;align-items:center;justify-content:center;margin:8px 0}.ctg .katex-display{margin:0!important;max-width:100%;padding:3px 4px;scrollbar-width:none}.ctg .katex-display::-webkit-scrollbar{display:none}
