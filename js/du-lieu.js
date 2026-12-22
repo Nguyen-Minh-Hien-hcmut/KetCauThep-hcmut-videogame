@@ -34,10 +34,10 @@ const CHEDO = {
   cuu: { ten: 'Cứu hộ', mo: '10 dạng, mỗi dạng chỉ làm lại mẫu' }
 };
 /* ca: 'toi' | 'sang'. tr: các trang của tập phải mở. cach: chép đúng số bước ở trang trái. lam: cách học bước này.
-   Trường có đuôi Cham (chế độ Chậm chắc, theo Làn B của in/To-kep-va-lo-trinh.pdf) hoặc Cuu (Cứu hộ, chỉ làm lại mẫu) thay cho trường gốc: lam, bai, tr, dat.
-   Số phút trong lamCham, lamCuu cộng lại đúng bằng phut. thuTu: thứ tự học riêng; các bước trước 'bT' là buổi tối. */
+   Trường có đuôi Cham (chế độ Chậm chắc, theo Làn B của in/To-kep-va-lo-trinh.pdf) Cuu (Cứu hộ, chỉ làm lại mẫu), Gon (Gọn) thay cho trường gốc: lam, bai, tr, dat.
+   Số phút trong lamCham, lamCuu, lamGon cộng lại đúng bằng phut. thuTu: thứ tự học riêng; các bước trước 'bT' là buổi tối. */
 const HOC4 = (doc, mau, lai, moi) => [`<b>Đọc trang trái</b> (${doc}). Dừng ở mục “Hiểu nhanh” tới khi tự nói lại được.`, `<b>Dò mẫu</b> (${mau}). Mỗi dòng ở trang phải, chỉ ra nó là bước số mấy của trang trái.`, `<b>Gấp tập, làm lại</b> (${lai}). Kẹt thì mở trang trái, không mở trang phải.`, `<b>Làm bài số mới</b> (${moi}). Chỉ mở trang trái, như trong phòng thi.`];
-const HOC3 = (doc, mau, lai) => [`<b>Đọc trang trái</b> (${doc}): mục “Hiểu nhanh” và các bước đánh số.`, `<b>Dò mẫu</b> (${mau}). Mỗi dòng ở trang phải là bước số mấy của trang trái?`, `<b>Gấp tập, làm lại mẫu</b> (${lai}). Kẹt quá 3 phút thì mở trang phải, chép dòng kế tiếp rồi làm tiếp.`];
+const HOC3 = (doc, mau, lai) => [`<b>Đọc trang trái</b> (${doc}): mục “Hiểu nhanh” và các bước đánh số.`, `<b>Dò mẫu</b> (${mau}). Mỗi dòng ở trang phải là bước số mấy của trang trái?`, `<b>Gấp tập, làm lại mẫu</b> (${lai}). Kẹt thì mở trang phải, chép dòng kế tiếp rồi làm tiếp.`];
 const BUOC = [
   { id: 'b0', ca: 'toi', nhom: 'nen', ten: 'Làm quen tập, bấm thử chữ I', phut: { du: 25, gon: 20, cham: 40, cuu: 15 }, dang: [], tr: [1, 2, 3, 4, 5],
     muc: 'Biết trong tập có gì và nằm ở đâu, rồi tính trơn tru một tiết diện chữ I. Mọi câu dầm đều bắt đầu từ đây.',
@@ -56,6 +56,7 @@ const BUOC = [
     baiCham: ['d3c3'], datCham: 'Tự làm lại Mẫu 1B ra φ = 0,558.',
     lamCham: ['<b>Đọc trang 6</b> (20 phút). Dừng ở “Hiểu nhanh” và bảng l<sub>ox</sub>, l<sub>oy</sub> tới khi tự nói lại được.', '<b>Dò Mẫu 1A</b> ở trang 7 (20 phút). Mẫu này mọi nút đều được giằng nên l<sub>oy</sub> bằng đúng chiều dài thanh.', '<b>Dò Mẫu 1B</b> (15 phút). Chỉ giằng vài nút: tìm l<sub>1</sub> trước. Bỏ qua dòng EF.', '<b>Gấp tập, làm lại Mẫu 1B</b> (25 phút) vào các ô bên cạnh. Kẹt thì mở trang 6.'],
     baiCuu: ['d3c3'], datCuu: 'Tự làm lại Mẫu 1B ra φ = 0,558.',
+    lamGon: HOC4('8 phút', '8 phút', 'Mẫu 1B, 12 phút', '12 phút'),
     lamCuu: HOC3('8 phút', 'Mẫu 1A và 1B, 11 phút', 'Mẫu 1B, 16 phút') },
   { id: 'b1k', ca: 'toi', nhom: 'dan', ten: 'Dạng 2: thanh dàn chịu kéo', phut: { du: 25, gon: 20, cham: 20, cuu: 15 }, dang: ['keo', 'nen'], tr: [8, 9],
     muc: 'Dễ lấy điểm nhất. Làm chung với thanh nén vì đề hay hỏi một nén, một kéo.',
@@ -74,6 +75,8 @@ const BUOC = [
     baiCham: ['d1c11'], datCham: 'Ra σ = 12,59, dừng ở bước 3.',
     lamCham: ['<b>Đọc trang 10</b> (13 phút). Dừng ở “Hiểu nhanh” tới khi tự nói lại được.', '<b>Dò Mẫu 4A</b> ở trang 11 (12 phút).', '<b>Gấp tập, làm lại Mẫu 4A</b> (30 phút), <b>dừng sau bước 3 (σ)</b>: chỉ điền ba ô đầu. Các ô τ, σ<sub>td</sub> để sáng mai.'],
     baiCuu: ['d1c11'], datCuu: 'Tự làm lại Mẫu 4A ra σtd = 12,17.',
+    baiGon: ['d1c11', 'x4'], datGon: 'Làm bài số mới ra σ = 18,25 trong 12 phút.',
+    lamGon: HOC4('7 phút', '7 phút', 'Mẫu 4A, 14 phút', '12 phút'),
     lamCuu: HOC3('9 phút', 'Mẫu 4A, 9 phút', 'Mẫu 4A, 17 phút') },
   { id: 'b3', ca: 'toi', nhom: 'lk', ten: 'Dạng 5: mặt bích', phut: { du: 30, gon: 25, cham: null, cuu: 25 }, dang: ['bich'], tr: [12, 13],
     muc: 'Ba đề đã ra. Bẫy nằm ở hàng bu lông thứ hai.',
@@ -81,6 +84,8 @@ const BUOC = [
     cach: ['Lực tại mặt bích: $M$, $V$.', 'Tâm quay ở hàng ngoài cùng <b>phía nén</b>.', '$\\sum h_i^2$, mỗi hàng cộng một lần.', '$N_i=\\dfrac{Mh_i}{n_i\\sum h_i^2}$ cho <b>hai hàng xa nhất</b>.', 'Kéo: $N_{max}\\le A_{bn}f_{tb}$', 'Cắt, ép mặt: $\\dfrac Vn\\le\\min([N]_{vb};[N]_{cb})$. Đề không cho bề dày bản: ghi rõ, chỉ so với $[N]_{vb}$.'],
     bai: ['d4c3b', 'd3c23', 'x5'], dat: 'Giải thích được vì sao hàng 2 có thể nguy hiểm hơn hàng 1.',
     baiCuu: ['d3c23'],
+    baiGon: ['d3c23', 'x5'],
+    lamGon: HOC4('5 phút', '5 phút', 'Mẫu 5B, 9 phút', '6 phút'),
     lamCuu: HOC3('7 phút', 'Mẫu 5A và 5B, 8 phút', 'Mẫu 5B, 10 phút') },
   { id: 'b4', ca: 'toi', nhom: 'lk', ten: 'Dạng 6: bu lông bản cánh, tìm d', phut: { du: 30, gon: 25, cham: 40, cuu: 20 }, dang: ['blcanh'], tr: [14, 15],
     muc: 'Dạng thầy dặn. Đổi mômen thành một cặp lực rồi chia cho số bu lông.',
@@ -90,6 +95,7 @@ const BUOC = [
     baiCham: ['d1c14'], datCham: 'Tự ra 46,9 kN, nhỏ hơn 71,1 kN.',
     lamCham: ['<b>Đọc trang 14</b> (12 phút). Dừng ở “Hiểu nhanh” tới khi tự nói lại được.', '<b>Dò Mẫu 6A</b> ở trang 15 (10 phút).', '<b>Gấp tập, làm lại Mẫu 6A</b> (18 phút).'],
     baiCuu: ['d1c14'], datCuu: 'Tự ra 46,9 kN, nhỏ hơn 71,1 kN.',
+    lamGon: HOC4('5 phút', '5 phút', 'Mẫu 6A, 8 phút', '7 phút'),
     lamCuu: HOC3('5 phút', 'Mẫu 6A, 5 phút', 'Mẫu 6A, 10 phút') },
   { id: 'bT', ca: 'toi', nhom: 'nen', ten: 'Chốt tối: viết lại từ trí nhớ', phut: { du: 10, gon: 10, cham: 10, cuu: 5 }, dang: [], tr: [32],
     muc: 'Nhớ lại không nhìn tập giúp nhớ lâu hơn đọc thêm một lượt.',
@@ -112,6 +118,7 @@ const BUOC = [
     baiCham: ['d1c13', 'd1c12'],
     lamCham: ['<b>Dạng 8 trước</b>: đọc nửa dưới trang 16, dò Mẫu 8A ở trang 17 (10 phút).', '<b>Làm lại Mẫu 8A</b> (10 phút): chép câu chữ, vẽ hình chia đoạn có kích thước.', '<b>Dạng 7</b>: đọc nửa trên trang 16 (10 phút).', '<b>Dò Mẫu 7A</b> ở trang 17 (10 phút).', '<b>Gấp tập, làm lại Mẫu 7A</b> (20 phút), vẽ sơ đồ giằng ghi khoảng cách.'],
     baiCuu: ['d1c12', 'd1c13'],
+    lamGon: HOC4('4 phút', '4 phút', 'Mẫu 7A và 8A, 7 phút', '5 phút'),
     lamCuu: HOC3('3 phút', 'Mẫu 7A và 8A, 3 phút', 'Mẫu 7A và 8A, 9 phút') },
   { id: 'b6', ca: 'sang', nhom: 'lk', ten: 'Dạng 9: đường hàn góc', phut: { du: 40, gon: 30, cham: null, cuu: 25 }, dang: ['hangoc', 'blcanh'], tr: [18, 19],
     muc: 'Ba đề có. Chỉ hai trường hợp: có lực dọc thì tính chiều dài, có mômen thì kiểm tra.',
@@ -119,6 +126,8 @@ const BUOC = [
     cach: ['$(\\beta f_w)_{min}$: tra trang 3 (CCT34 với N42 là 12,6). Dòng cuối bảng đã nhân sẵn $\\gamma_c=0,9$, đừng nhân lần nữa.', '$l_w=L-1$ cm mỗi đường.', 'Chỉ có $N$: $\\sum l_w\\ge\\dfrac N{h_f\\gamma_c(\\beta f_w)_{min}}$. Có $M,V$: $\\tau=\\sqrt{(M/W_w)^2+(V/A_w)^2}$.'],
     bai: ['d4c3a', 'vd01', 'd5c2', 'x9'], dat: 'Mẫu 9A ra 11,66 trong 8 phút.',
     baiCuu: ['d4c3a', 'vd01'],
+    baiGon: ['d4c3a', 'vd01', 'x9'],
+    lamGon: HOC4('5 phút', '6 phút', 'Mẫu 9A và 9B, 13 phút', '6 phút'),
     lamCuu: HOC3('5 phút', 'Mẫu 9A và 9B, 6 phút', 'Mẫu 9A và 9B, 14 phút') },
   { id: 'b7', ca: 'sang', nhom: 'lk', ten: 'Dạng 10, 11: hàn đối đầu và độ võng', phut: { du: 30, gon: 25, cham: null, cuu: 15 }, dang: ['handd', 'vong', 'ben', 'hangoc'], tr: [20, 21],
     muc: 'Hai dạng ngắn. Nhớ hai chữ: kéo, uốn có 0,85; võng dùng tải tiêu chuẩn.',
@@ -126,6 +135,8 @@ const BUOC = [
     cach: ['Hàn đối đầu: tính như thép, so với $0,85\\gamma_cf$ khi kéo, uốn.', 'Võng: $q^c$ chia 100, <b>không nhân</b> $\\gamma$. Đề cho tải tính toán thì chia $\\gamma$.', 'Bài ngược: tính $q$ theo bền (chia $\\gamma$) và theo võng, lấy số nhỏ hơn.'],
     bai: ['d3c2', 'd3c1', 'x11'], dat: 'Nói được điều kiện nào khống chế và vì sao.',
     baiCuu: ['d3c1'],
+    baiGon: ['d3c1', 'x11'],
+    lamGon: HOC4('5 phút', '5 phút', 'Mẫu 11B, 10 phút', '5 phút'),
     lamCuu: ['<b>Đọc trang 20</b> (4 phút): hàn đối đầu chịu kéo, uốn có 0,85; võng dùng tải tiêu chuẩn.', '<b>Dò Mẫu 10A và 11B</b> ở trang 21 (4 phút).', '<b>Gấp tập, làm lại Mẫu 11B</b> (7 phút): bấm thẳng hai ô tải cho phép, không chép lại đề.'] },
   { id: 'b8', ca: 'sang', nhom: 'dan', ten: 'Dạng 3: tìm nội lực dàn', phut: { du: 20, gon: 15, cham: null, cuu: null }, dang: ['nldan'], tr: [8, 9],
     muc: 'Mới ra một lần, nhưng nếu đề không cho sẵn nội lực thì đây là cửa vào của cả câu 3 điểm.',
