@@ -39,6 +39,28 @@ m = T.matBich(43200, [[75, 3], [62.5, 2], [50, 2], [37.5, 2], [25, 2], [12.5, 2]
 r.d2c22 = [800 / o.A, .9 * 24.5, 0]; r.d2c31 = [3 * Math.SQRT2, 3];
 L = T.haiL(19.2, 177, 2.82, 1.2); lm = Math.max(282.8 / L.ix, 282.8 / L.iy); p = T.phi(lm, 24.5);
 r.d2c32 = [lm, p.p * L.A * 23.275, 1, 2 * 8.73 * 23.275, 1];
+// bài số mới và đề mô phỏng
+f = 22 / 1.05; gf = .9 * f;
+s = T.chuI(50, 20, .8, 1.2); r.hh1 = [s.hw, s.Ix, s.Wx, s.Sf, s.Sx];
+L = T.haiL(15.6, 147.2, 2.75, 1); lo = (.75 + .25 * 200 / 260) * 500; lm = Math.max(250 / L.ix, lo / L.iy); p = T.phi(lm, 21); r.x1 = [lo, L.iy, lm, p.p, 260 / p.p / L.A, +(260 / p.p / L.A > .95 * 21)];
+o = T.ong(11.4, .5); An = o.A - 2 * .5 * .8; r.x2 = [o.A, An, 320 / An, +(320 / An > gf)];
+s = T.chuI(45, 20, .8, 1); s1 = 20000 / s.Ix * s.hw / 2; t1 = 80 * s.Sf / s.Ix / .8; r.x4 = [80 * 250, s.Wx, 20000 / s.Wx, 80 * s.Sx / s.Ix / .8, T.tuongDuong(s1, t1), +(20000 / s.Wx > 18.9)];
+const chon = Abn => [16, 18, 20, 24].findIndex(d => T.BL.Abn[d] >= Abn), chonD = d => [16, 18, 20, 24].findIndex(x => x / 10 >= d);
+m = T.matBich(6000, [[36, 4], [24, 2], [12, 2]]); r.x5 = [m.S, m.N[0], m.N[1], Math.max(...m.N) / 17, chon(Math.max(...m.N) / 17)];
+Nf = 18000 / 48.8; n1 = Nf / 8; let dc = sq(4 * n1 / Math.PI / 19 / .9), de = n1 / .9 / 39.5; r.x6 = [Nf, n1, dc, de, chonD(Math.max(dc, de))];
+lim = T.l0bf(22, 1.2, 58.8, 21); r.x7 = [lim, lim * .22, Math.ceil(9 / (lim * .22)) - 1, 1];
+let W2 = 2 * 24 ** 2 / 6, tw = Math.hypot(2500 / W2, 150 / 48); r.x9 = [.9 * T.bfw('N46', 'CCT34'), W2, tw, +(tw > 12.6), 0];
+r.x11 = [384 * E * 19062 / (5 * .18 * 800 ** 3), 8 * 953 * 18.9 / 800 ** 2 / 1.2 * 100, 384 * E * 19062 / 5 / 800 ** 3 / 250 * 100, 0];
+// 12 câu lật trang: trang đúng theo mục lục TRANG, so bằng từ khóa
+const tim = ['l0x', 'công xôn', 'abn', 'bản ghép', 'l0/bf', 'uốn dọc', 'võng bài ngược', 'rãnh', 'chịu kéo tâm quay', 'sống mép', 'khớp ngàm', 'soát lỗi'];
+r.tra = D.BAI.tra.hoi.map((q, i) => q.chon.findIndex(c => D.TRANG[+c.match(/\d+/)[0] - 1].tk.includes(tim[i])));
+s = T.chuI(70, 28, .8, 1.2); let Mx = .42 * 250 * 750 / 2, Vx = .42 * 250; s1 = Mx / s.Ix * s.hw / 2; t1 = Vx * s.Sf / s.Ix / .8;
+r.m11 = [s.Wx, 52500 / s.Wx, 210 * s.Sx / s.Ix / .8, T.tuongDuong(s1, t1), +(52500 / s.Wx > gf)];
+lim = T.l0bf(28, 1.2, 68.8, f); r.m12 = [lim * .28, Math.ceil(10 / (lim * .28)) - 1]; r.m13 = [384 * E * s.Ix / (5 * .35 * 1e9), 0];
+Nf = .42 * 200 * 800 / 2 / 68.8; b = T.buLong(20, '8.8', 'CCT34', 1, 1); r.m14 = [.42 * 200 * 800 / 200, Nf, 2 * Math.ceil(Nf / Math.min(b.vb, b.cb) / 2)];
+o = T.ong(12.7, .5); lo = (.75 + .25 * 3 / 4) * 500; p = T.phi(lo / o.ix, f); r.m2 = [lo, p.p, 180 / p.p / o.A, +(180 / p.p / o.A > gf), 180 / (o.A - .8)];
+m = T.matBich(6000, [[40, 2], [30, 2], [20, 2], [10, 2]]); r.m3a = [m.N[0], [16, 20, 24, 27].findIndex(d => T.BL.Abn[d] >= m.N[0] / 17), 12];
+W2 = 2 * .8 * 39 ** 2 / 6; tw = Math.hypot(6000 / W2, 120 / (1.6 * 39)); r.m3b = [tw, +(tw > 12.6)];
 let loi = 0, dem = 0;
 for (const [id, bai] of Object.entries(D.BAI)) {
   if (!r[id] || r[id].length !== bai.hoi.length) { console.log('THIẾU lời giải kiểm chứng', id); loi++; continue; }
@@ -51,7 +73,16 @@ for (const [id, bai] of Object.entries(D.BAI)) {
 }
 // đối chiếu bảng φ trong tập in
 for (const [lam, f1, v] of [[60, 21, .824], [100, 21, .590], [120, 23, .439], [140, 24.5, .314], [200, 21, .186]]) if (Math.abs(T.phi(lam, f1).p - v) > .0006) { loi++; console.log('φ lệch', lam, f1, T.phi(lam, f1).p); }
-for (const st of [...D.BUOC, D.PHU]) { st.the.forEach(x => D.THE[x] || (loi++, console.log('thiếu thẻ', x))); st.bai.forEach(x => D.BAI[x] || (loi++, console.log('thiếu bài', x))); }
-const fs = require('fs'), path = require('path');
-[...Object.values(D.THE), ...Object.values(D.BAI)].flatMap(x => x.hinh).forEach(x => fs.existsSync(path.join(__dirname, '../hinh', x)) || (loi++, console.log('thiếu hình', x)));
+const fs = require('fs'), path = require('path'), co = x => fs.existsSync(path.join(__dirname, '..', x));
+for (const b of D.BUOC) { b.bai.forEach(x => D.BAI[x] || (loi++, console.log('thiếu bài', x))); b.tr.forEach(n => D.TRANG[n - 1] || (loi++, console.log('trang sai', b.id, n))); b.dang.forEach(x => D.DANG.find(d => d.id === x) || (loi++, console.log('thiếu dạng', x))); }
+for (const t of Object.values(D.THI)) t.bai.forEach(x => D.BAI[x] || (loi++, console.log('thiếu bài thi', x)));
+D.TRANG.forEach(t => co(`trang/t${String(t.so).padStart(2, '0')}.webp`) || (loi++, console.log('thiếu ảnh trang', t.so)));
+Object.values(D.BAI).flatMap(x => x.hinh).forEach(x => co('hinh/' + x) || (loi++, console.log('thiếu hình', x)));
+// số trang và mã mẫu trên web phải có thật trong PDF
+try {
+  const pdf = require('child_process').execSync('pdftotext -layout "' + path.join(__dirname, '../in/Tai-lieu-phong-thi-KCT.pdf') + '" -').toString().normalize('NFC').split('\f');
+  if (pdf.length - 1 !== 32) { loi++; console.log('PDF không phải 32 trang', pdf.length - 1); }
+  for (const d of D.DANG) if (!pdf[d.tr - 1].includes('Dạng ' + d.so)) { loi++; console.log('Dạng', d.so, 'không ở trang', d.tr); }
+  for (const [id, b] of Object.entries(D.BAI)) if (b.mau) for (const m of b.mau.match(/\d*[A-C]?\d+[A-D]?/g).filter(x => /[A-D]/.test(x))) { const tr = pdf.findIndex(t => t.includes('Mẫu ' + m + ' ·')) + 1; const st = D.BUOC.find(x => x.bai.includes(id)); if (!tr) { loi++; console.log('không thấy Mẫu', m); } else if (!st.tr.includes(tr) && !['2A', '9C', '6B', '1A'].includes(m)) { loi++; console.log('Mẫu', m, 'ở trang', tr, 'nhưng bước', st.id, 'mở', st.tr); } }
+} catch (e) { loi++; console.log('không đọc được PDF', e.message); }
 console.log(`${dem} ô đáp số, ${loi} lỗi`); process.exit(loi ? 1 : 0);

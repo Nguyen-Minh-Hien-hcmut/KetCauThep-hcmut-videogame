@@ -1,21 +1,22 @@
 # Kết cấu thép CI2133: chốt cuối
 
-Web ôn thi cuối kỳ trong vài tiếng cho ba phần **dầm, dàn, liên kết**, theo TCVN 5575:2012.
+Web ôn thi cuối kỳ **chạy theo tập phòng thi 32 trang**: số dạng, số bước, số trang trên web trùng với tập giấy. TCVN 5575:2012.
 Mở: https://nguyen-minh-hien-hcmut.github.io/KetCauThep-hcmut-videogame/
 
 ## Trên web có gì
-- **Lộ trình**: ba chế độ (4 giờ 45, 2 giờ 45, 1 giờ 40), tự xếp giờ từ lúc bắt đầu tới hạn nên dừng.
-- **Học**: mỗi bước gồm cách làm, công thức, bài tự chấm từng ô. Nhập sai thì báo đúng lỗi (đơn vị, dùng Sf thay Sx, quên giằng…).
-- **Thi thử**: 3 đề, bấm giờ, nộp rồi mới hiện lời giải.
-- **Tra cứu**: 23 thẻ công thức và 6 máy tính kiểm tra (φ, tiết diện, 2L, giằng, bu lông, mặt bích).
-- **In & tài liệu**: tập mang vào phòng thi (28 trang), đề và bài tập (14 trang), tài liệu gốc.
+- **Lộ trình**: tối nay học hiểu, ngủ, sáng mai luyện. Ba chế độ (8 giờ 35, 6 giờ 15, 3 giờ 45), tự xếp theo giờ thi, giờ dậy và lúc bắt đầu.
+- **Học**: mỗi bước mở đúng cặp trang của tập, làm lại mẫu rồi làm bài số mới. Nhập sai thì báo đúng lỗi.
+- **Thi thử**: đề 23/12/2021 trọn 10 điểm, đề mô phỏng tự soạn, và hai đề cũ khác.
+- **Tra cứu**: tìm theo chữ trong đề ra số trang; 6 máy tính kiểm tra.
+- **In & tài liệu**: tập phòng thi (32 trang), đề và bài tập (16 trang), tài liệu gốc.
 
 ## Cấu trúc
 | Tệp | Việc |
 |---|---|
-| `js/du-lieu.js` | Nội dung: lộ trình, thẻ công thức, bài tập, đáp số, bẫy |
+| `js/du-lieu.js` | Nội dung: lộ trình, mục lục trang, bài tập, đáp số, bẫy |
 | `js/tinh.js` | Công thức tính, dùng chung cho Tra cứu và kiểm thử |
 | `js/app.js`, `css/app.css` | Giao diện |
+| `trang/` | Ảnh 32 trang của tập, xuất từ `in/Tai-lieu-phong-thi-KCT.pdf` |
 | `hinh/`, `in/`, `docs/` | Hình, PDF để in, tài liệu gốc |
 | `vendor/katex/` | KaTeX 0.16.11, chạy không cần mạng |
 
@@ -23,8 +24,8 @@ Không có bước dựng: mở `index.html` là chạy.
 
 ## Kiểm thử
 ```
-node tests/kiem-tra.js        # máy tự giải lại 109 ô đáp số
-node tests/doi-chieu-bang.js  # so bảng tra trên web và PDF với slide (cần pdftotext)
+node tests/kiem-tra.js        # tự giải lại 187 ô đáp số, đối chiếu số trang và mã mẫu với PDF
+node tests/doi-chieu-bang.js  # so bảng tra trong PDF với slide (cần pdftotext)
 ```
 
 ## Lưu ý

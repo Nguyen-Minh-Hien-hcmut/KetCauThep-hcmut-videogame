@@ -234,3 +234,14 @@ dialog button{margin-top:10px;color:#111;background:#eee;border-color:#999}
 @media(max-width:640px){.chedo{grid-template-columns:minmax(0,1fr)}.thanh .it{display:none}.ctr{order:0}}
 
 .ctg{display:flex;flex-wrap:wrap;gap:6px 30px;align-items:center;justify-content:center;margin:8px 0}.ctg .katex-display{margin:0!important;max-width:100%;padding:3px 4px;scrollbar-width:none}.ctg .katex-display::-webkit-scrollbar{display:none}
+
+/* tập phòng thi trong trang */
+.tap{display:grid;gap:10px}.tap .to{border:1px solid var(--border-subtle);border-radius:10px;overflow:hidden;padding:0;background:#fff;cursor:zoom-in;display:block;width:100%}.tap img{width:100%;height:auto;display:block}.tap .gap{border:1px dashed var(--border-strong);border-radius:10px;padding:16px}
+.mo-tap{background:var(--accent-soft);border:1px solid var(--accent-primary);border-radius:8px;padding:6px 14px;font-weight:700;font-size:18px}.tt{color:var(--text-primary)}
+.nhan{border:1px solid var(--border-strong);border-radius:6px;padding:2px 8px;color:var(--text-primary);margin-right:4px;white-space:nowrap}.nhan.moi{border-color:var(--accent-primary);color:var(--accent-primary)}
+.lk{border:0;background:none;padding:0;color:var(--accent-primary);text-decoration:underline;font:inherit;cursor:pointer}
+.trangs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.trangs .tr{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border:1px solid var(--border-subtle);border-left:5px solid var(--c,var(--border-strong));border-radius:10px;background:var(--bg-surface-solid);cursor:pointer;min-height:56px}.trangs .tr:hover{border-color:var(--accent-primary)}.trangs b{font-size:22px;min-width:1.4em;font-variant-numeric:tabular-nums}
+.lat{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:#111;margin-bottom:8px}.lat b{margin-inline:6px}.lat button{margin:0!important}.lat [data-dong]{margin-left:auto!important}.lat button:disabled{opacity:.4}
+.xem{overflow:auto;max-height:calc(96vh - 110px)}dialog img.trang{max-height:none;max-width:none;width:min(1035px,92vw);min-width:0}
+.lich li.pha,.lich li.ngu{grid-template-columns:112px 34px 1fr}.lich li.pha{display:block;border-top:0;padding:22px 0 8px}.lich li.pha h3{font-size:21px}.lich li.ngu{background:var(--bg-elevated);border-radius:8px;margin:10px -12px 0;padding:14px 12px;border-top:0}.lich li.ngu .gio{padding:0}
+@media(max-width:640px){.lich li.ngu{grid-template-columns:auto 1fr}.lich li.ngu i{display:none}dialog img.trang{width:210vw}.trangs{grid-template-columns:minmax(0,1fr)}.mo-tap{font-size:16px}}
