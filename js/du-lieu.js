@@ -119,7 +119,7 @@ $$S_f=b_ft_f\frac{h_{fk}}2\qquad S_x=S_f+\frac{t_wh_w^2}8\qquad I_y=\frac{2t_fb_
 N3: { nhom: 'nen', ten: 'Hệ số φ và diện tích thực Aₙ', tr: 8, nguon: 'Slide C3 tr.2–4, 19–20', hinh: ['hKeo.svg'], html: R`
 $$\bar\lambda=\lambda_{max}\sqrt{\frac fE}$$
 <p>$0<\bar\lambda\le2,5$:</p>$$\varphi=1-\left(0,073-5,53\frac fE\right)\bar\lambda\sqrt{\bar\lambda}$$
-<p>$2,5<\bar\lambda\le4,5$:</p>$$\varphi=1,47-13\frac fE-\left(0,371-27,3\frac fE\right)\bar\lambda+\left(0,0275-5,53\frac fE\right)\bar\lambda^2$$
+<p>$2,5<\bar\lambda\le4,5$:</p>$$\begin{aligned}\varphi={}&1,47-13\frac fE-\left(0,371-27,3\frac fE\right)\bar\lambda\\&+\left(0,0275-5,53\frac fE\right)\bar\lambda^2\end{aligned}$$
 <p>$\bar\lambda>4,5$:</p>$$\varphi=\frac{332}{\bar\lambda^2(51-\bar\lambda)}$$
 <p><b>Thanh kéo:</b> lỗ thẳng $A_n=A-nd_0t$; lỗ so le cộng thêm $\sum\frac{s^2t}{4u}$, lấy đường nhỏ nhất; ống xẻ rãnh $A_n=A-2t\,t_{bm}$.</p>`,
   sai: 'Ổn định dùng A nguyên, bền kéo dùng Aₙ. φ lấy theo λ lớn nhất của hai phương.' },
@@ -144,7 +144,7 @@ D53: { nhom: 'dam', ten: 'D5.3 Độ võng, bài ngược', tr: 11, nguon: 'Bả
 <p>Lấy số nhỏ hơn.</p>`, sai: 'Nhân γ vào tải khi tính võng. Quên đổi q sang kN/cm.' },
 D54: { nhom: 'dam', ten: 'D5.4 Ổn định tổng thể, giằng', tr: 12, nguon: 'Bảng 13; slide C4 tr.45–48', hinh: ['hGiang.svg'], html: R`
 <p>Khỏi kiểm tra khi có sàn cứng liên kết chắc với cánh nén, hoặc $\dfrac{l_0}{b_f}\le\left[\dfrac{l_0}{b_f}\right]$. Tải ở <b>cánh trên</b>:</p>
-$$\left[\frac{l_0}{b_f}\right]=\left[0,35+0,0032\frac{b_f}{t_f}+\left(0,76-0,02\frac{b_f}{t_f}\right)\frac{b_f}{h_{fk}}\right]\sqrt{\frac Ef}$$
+$$\begin{aligned}\left[\frac{l_0}{b_f}\right]=\Big[&0,35+0,0032\frac{b_f}{t_f}\\&+\Big(0,76-0,02\frac{b_f}{t_f}\Big)\frac{b_f}{h_{fk}}\Big]\sqrt{\frac Ef}\end{aligned}$$
 <p>Cánh dưới: thay $0,35\to0,57$; $0,76\to0,92$. Uốn thuần túy giữa hai điểm giằng: $0,41$; $0,73-0,016\frac{b_f}{t_f}$. $b_f/t_f<15$ thì lấy 15.</p>
 <p>$l_0$ là khoảng cách hai điểm giằng cánh nén; chưa giằng thì bằng nhịp.</p>`,
   sai: 'Giằng không trùng điểm A, B, C, D, E mà không vẽ hình ghi khoảng cách.' },

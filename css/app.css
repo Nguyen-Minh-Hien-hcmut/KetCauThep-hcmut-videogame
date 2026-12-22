@@ -203,10 +203,6 @@ dialog button{margin-top:10px;color:#111;background:#eee;border-color:#999}
   }
 }
 
-@media (max-width: 767px) {
-  .co-study-pill {
-    display: none;
-  }
 /* ===== Pixel mobs: drag & drop (js/pixel-mobs.js) ===== */
 .pixel-mob {
   touch-action: none;          /* touch drag must not scroll the page */
@@ -233,15 +229,8 @@ dialog button{margin-top:10px;color:#111;background:#eee;border-color:#999}
   top: calc(100% + 8px);
 }
 
-/* ===== Simulated co-study chat (js/co-study-chat.js) ===== */
-.co-study-pill {
-  cursor: pointer;
-  transition: border-color 0.15s ease, transform 0.15s ease;
-}
-.co-study-pill:hover,
-.co-study-pill:focus-visible {
-  border-color: var(--accent-primary);
-
 [data-mode=dark]{color-scheme:dark}[data-mode=light]{color-scheme:light}
 .hoi label .goi,.hoi>span .goi{margin-left:10px}.goi-y{grid-column:1/-1;font-size:16px;color:var(--text-secondary);padding-left:12px;border-left:3px solid var(--border-strong)}
 @media(max-width:640px){.chedo{grid-template-columns:minmax(0,1fr)}.thanh .it{display:none}.ctr{order:0}}
+
+.ctg{display:flex;flex-wrap:wrap;gap:6px 30px;align-items:center;justify-content:center;margin:8px 0}.ctg .katex-display{margin:0!important}

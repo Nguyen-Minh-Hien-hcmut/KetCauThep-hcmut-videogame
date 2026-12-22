@@ -19,6 +19,8 @@ const so = (x, n = 2) => (Math.abs(x) >= 1000 ? x.toFixed(0) : Math.abs(x) >= 10
 function M(t) {
   return String(t).replace(/\$\$([^$]+)\$\$|\$([^$]+)\$/g, (_, a, b) => {
     const tex = (a || b).replace(/(\d),(?=\d)/g, '$1{,}');
+    const manh = a ? tex.split(/\\qquad|\\quad/).map(x => x.trim()).filter(Boolean) : [];
+    if (manh.length > 1 && !/\\begin/.test(tex)) try { return `<div class="ctg">${manh.map(x => window.katex.renderToString(x, { displayMode: true, throwOnError: true, strict: false })).join('')}</div>`; } catch (e) {}
     try { return window.katex.renderToString(tex, { displayMode: !!a, throwOnError: false, strict: false }); } catch (e) { return `<code>${a || b}</code>`; }
   });
 }
