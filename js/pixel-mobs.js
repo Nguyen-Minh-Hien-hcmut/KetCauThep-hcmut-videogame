@@ -1,6 +1,6 @@
 /* ==========================================================================
    BK-STEEL SPRINT — ENGINEERING MOBS (BOTTOM PATROL MASCOTS)
-   Drawn in real 3D by js/linh-vat-3d.js (76px, 54px on phones). The 12×12 pixel SVGs below are
+   Drawn in real 3D by js/linh-vat-3d.js (46px, 42px on phones). The 12×12 pixel SVGs below are
    only the fallback for browsers without WebGL.
    1. Mini BK Engineer  2. Weld-Bot N42  3. Walking M20 Bolt
    4. Site Hardhat Cat  5. Mini I-Beam Crane Cart
@@ -166,7 +166,7 @@
   ];
   const GRAVITY = 2400;     // px/s²
   const HOP_MS = 720;
-  const mobSize = () => (window.innerWidth < 768 ? 54 : 76);
+  const mobSize = () => (window.innerWidth < 768 ? 42 : 46);
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
   const DRAG_THRESHOLD = 5; // px before a press becomes a drag (a plain click still pokes)
 
@@ -274,11 +274,11 @@
     draw3d(now) {
       if (!this.r3d) return;
       const gap = now - (this.last3d || 0);
-      if (gap < (this.size < 60 ? 30 : 15)) return; // about 30 fps on phones, 60 on desktop
+      if (gap < (window.innerWidth < 768 ? 30 : 15)) return; // about 30 fps on phones, 60 on desktop
       this.last3d = now;
       const dt = Math.min(0.04, gap / 1000);
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const px = Math.round(this.size * 1.475 * Math.max(1.5, dpr));
+      const px = Math.round(this.size * 1.475 * Math.max(2, dpr));
       this.r3d.ve(this.mobs.map((m) => this.pose(m, now, dt)), px, document.documentElement.dataset.mode === 'light');
     }
 
@@ -401,7 +401,7 @@
     render(mob, now) {
       let hopY = 0;
       if (now < mob.hopUntil) {
-        const p = (mob.hopUntil - now) / HOP_MS;
+        const p = clamp01((mob.hopUntil - now) / HOP_MS); // a frame can be stamped before the click
         hopY = -Math.sin(p * Math.PI) * this.size * 0.42;
       }
       const walking = !mob.dragging && !mob.falling && now >= mob.pauseUntil;
