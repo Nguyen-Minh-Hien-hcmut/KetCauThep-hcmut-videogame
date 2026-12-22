@@ -80,7 +80,7 @@ D.TRANG.forEach(t => co(`trang/t${String(t.so).padStart(2, '0')}.webp`) || (loi+
 Object.values(D.BAI).flatMap(x => x.hinh).forEach(x => co('hinh/' + x) || (loi++, console.log('thiếu hình', x)));
 // số trang và mã mẫu trên web phải có thật trong PDF
 try {
-  const pdf = require('child_process').execSync('pdftotext -layout "' + path.join(__dirname, '../in/Tai-lieu-phong-thi-KCT.pdf') + '" -').toString().normalize('NFC').split('\f');
+  const pdf = require('child_process').execSync('pdftotext -enc UTF-8 -layout "' + path.join(__dirname, '../in/Tai-lieu-phong-thi-KCT.pdf') + '" -').toString().normalize('NFC').split('\f');
   if (pdf.length - 1 !== 32) { loi++; console.log('PDF không phải 32 trang', pdf.length - 1); }
   for (const d of D.DANG) if (!pdf[d.tr - 1].includes('Dạng ' + d.so)) { loi++; console.log('Dạng', d.so, 'không ở trang', d.tr); }
   for (const [id, b] of Object.entries(D.BAI)) if (b.mau) for (const m of b.mau.match(/\d*[A-C]?\d+[A-D]?/g).filter(x => /[A-D]/.test(x))) { const tr = pdf.findIndex(t => t.includes('Mẫu ' + m + ' ·')) + 1; const st = D.BUOC.find(x => x.bai.includes(id)); if (!tr) { loi++; console.log('không thấy Mẫu', m); } else if (!st.tr.includes(tr) && !['2A', '9C', '6B', '1A'].includes(m)) { loi++; console.log('Mẫu', m, 'ở trang', tr, 'nhưng bước', st.id, 'mở', st.tr); } }
