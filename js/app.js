@@ -147,7 +147,7 @@ const diemBuoc = (b, ds) => b.nhom === 'thi' ? 0 : b.dang.reduce((s, d) => s + (
 function lichKip(che, tu) { // quá hạn thì tạm bỏ bước ít điểm trước, luôn giữ Dạng 1 và Dạng 4
   const L = lich(che, tu); if (kipHan(L)) return L;
   const het = hanSang() - tu < 20 * 6e4, giu = b => !het && b.nhom !== 'thi' && ['nen', 'ben'].includes(b.dang[0]), bo = new Set(), tat = dsBuoc(che); let m = L;
-  const ds = tat.filter(b => !S.xong[b.id] && duocHoan(b) && !giu(b)).sort((a, b) => diemBuoc(a, tat) - diemBuoc(b, tat) || phutB(a, che) - phutB(b, che));
+  const ds = tat.filter(b => !S.xong[b.id] && duocHoan(b) && !giu(b)).sort((a, b) => diemBuoc(a, tat) - diemBuoc(b, tat) || phutB(a, che) - phutB(b, che) || tat.indexOf(b) - tat.indexOf(a)); // bằng nhau thì bỏ bước sau trước, để giữ Thi thử 1
   for (const b of ds) { bo.add(b.id); m = lich(che, tu, { bo }); if (kipHan(m)) break; }
   if (kipHan(m)) for (const b of ds.reverse()) if (bo.delete(b.id)) { const x = lich(che, tu, { bo }); if (kipHan(x)) m = x; else bo.add(b.id); }
   return { ...m, tron: L.het, bo };
@@ -231,7 +231,7 @@ function doc(v) { v = String(v).trim().replace(/\s/g, '').replace(',', '.'); con
 const NGHIN = /^[+-]?\d{1,3}([.,]\d{3})+$/; // gõ 15.750 thường là muốn viết 15750
 const loiGo = (q, v) => { // lỗi cách gõ, không cho biết đúng hay sai
   if (q.chon || v === undefined || String(v).trim() === '') return ''; const o = T.docO(v, q); if (o.loi) return o.loi;
-  return NGHIN.test(o.so) ? `Web đọc là ${o.so.replace('.', ',')} (dấu chấm, phẩy đều là dấu thập phân). Nếu bạn muốn viết số nghìn thì gõ liền: ${o.so.replace(/[.,]/g, '')}.` : ''; };
+  return Math.abs(q.a) >= 1000 && NGHIN.test(o.so) ? `Web đọc là ${o.so.replace('.', ',')} (dấu chấm, phẩy đều là dấu thập phân). Nếu bạn muốn viết số nghìn thì gõ liền: ${o.so.replace(/[.,]/g, '')}.` : ''; };
 function chamO(id, i, tl) { // chấm ô i của bài theo chuỗi đã gõ
   const b = BAI[id], q = b.hoi[i], v = tl[i].v; if (q.chon) return cham1(q, v);
   const o = T.docO(v, q); if (o.loi) return { ok: false, loi: o.loi, go: 1 };
