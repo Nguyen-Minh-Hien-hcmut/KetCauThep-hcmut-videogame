@@ -37,7 +37,7 @@
       const ix = Math.sqrt(I1 / A1);
       return { A: 2 * A1, ix, iy: Math.sqrt(I1 / A1 + (z0 + tbm / 2) ** 2) };
     },
-    // Bảng 13: giới hạn l0/bf
+    // Bảng 13: giới hạn l0/bf. viTri: tải ở cánh 'tren', cánh 'duoi', hoặc 'giua' = đoạn dầm giữa các điểm giằng hoặc uốn thuần túy
     l0bf(bf, tf, hfk, f, E = 21000, viTri = 'tren') {
       const a = Math.max(15, bf / tf), r = bf / hfk;
       const k = viTri === 'tren' ? 0.35 + 0.0032 * a + (0.76 - 0.02 * a) * r
