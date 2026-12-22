@@ -63,7 +63,8 @@ const duBao = () => 10 * PHUBQ * DANG.reduce((s, d) => s + d.pt * nam(d.id), 0);
 const rieng = (b, che, k) => b[k + che[0].toUpperCase() + che.slice(1)] || b[k];
 const bBuoc = id => BUOC.find(b => b.id === id);
 /* Dạng 4 học ở Chậm chắc mới tới σ: phần còn lại (c4) theo người học sang mọi chế độ cho tới khi xong. */
-const phutB = (b, che) => b.phut[che] || (b.id === 'c4' && S.xong.b2 && S.xongKieu.b2 === 'cham' ? b.phut.cham : 0);
+const phutTron = (b, che) => b.phut[che] || (b.id === 'c4' && S.xong.b2 && S.xongKieu.b2 === 'cham' ? b.phut.cham : 0);
+const phutB = (b, che) => { const p = phutTron(b, che); return S.khoi[b.id] ? phutKhoi(p) : p; }; // đã xong khối 1 thì chỉ còn khối 2
 /* S.sau[bước] = mã bước đứng ngay trước nó. Để sau là đổi chỗ với đúng một bước kế, không dồn xuống cuối. */
 const caGoc = (b, che) => { const tt = CHEDO[che].thuTu; return tt ? (tt.indexOf(b.id) <= tt.indexOf('bT') ? 'toi' : 'sang') : b.ca; };
 const caCua = (b, che) => Object.entries(S.sau).some(([d, a]) => a === b.id && !S.xong[d] && caGoc(bBuoc(d), che) === 'toi') ? 'toi' : caGoc(b, che);
@@ -194,7 +195,7 @@ function veLoTrinh() {
 
   <section class="the"><h2>Lịch học</h2>
   <div class="chedo">${Object.entries(CHEDO).map(([c, x]) => `<button type="button" data-che="${c}" aria-pressed="${c === che}"><b>${x.ten}, ${gp(phutCua(c))}</b><span>${x.mo}</span><span>Phủ ${Math.round(phu(c) * 100)}% điểm đề cũ${c === gy ? '. Gợi ý cho giờ này' : ''}</span></button>`).join('')}</div>
-  <p class="dong nho-chu mo ghim">${CHEDO[S.che] ? `<span>Bạn đang ghim chế độ ${CHEDO[S.che].ten}.</span><button type="button" class="nut nho" data-che="auto">Tự động chọn theo giờ</button>` : '<span>Đang tự động: web chọn chế độ theo giờ còn lại. Bấm một chế độ ở trên để ghim.</span>'}</p>
+  <p class="dong nho-chu mo ghim">${CHEDO[S.che] ? `<span>Bạn đang ghim chế độ ${CHEDO[S.che].ten}.</span><button type="button" class="nut nho" data-che="auto">Tự động chọn theo giờ</button>` : '<span>Đang tự động: web chọn chế độ theo giờ còn lại. Bấm một chế độ ở trên để ghim.</span>'}<span>Lịch này và lịch ở tờ kẹp là hai lịch riêng: chọn một rồi theo tới cùng.</span></p>
   <p class="${kip ? 'mo' : 'sai'}">${k ? (con <= 0 ? 'Đã qua giờ thi. Sửa lại giờ thi ở trên nếu bạn thi buổi khác.' : kip ? `Theo nhịp này bạn học xong lúc <b>${hh(L.het)}</b>${dem ? ' sáng mai' : ''}, còn ${gp((gioThi() - L.het) / 6e4)} để ăn trưa và đi thi.${che !== 'du' && han - L.het > 80 * 6e4 ? ` Dư giờ thì làm thêm ${S.xong.b9 || bBuoc('b9').phut[che] ? '<a href="#thi-mp">Thi thử 2</a>.' : '<a href="#thi-de2">Thi thử 1</a>, đề thật năm 2021.'}` : ''}` : `<b>Trọn chế độ này sẽ xong lúc ${hh(L.tron || L.het)}, quá hạn ${hh(han)}.</b> ${gy !== che ? `<button type="button" class="nut nho chinh" data-che="${gy}">Chuyển sang ${CHEDO[gy].ten}</button> ` : ''}${som ? `Dậy sớm hơn ${som} phút (lúc ${hh(new Date(day - som * 6e4))}) là kịp trọn. ` : ''}${han - moc() < 20 * 6e4 ? `Không còn thời gian cho bài mới. Chỉ đọc ${lkTrang(32)} rồi lên đường.` : kipHan(L) ? `Lịch dưới đây đã tạm bỏ phần ít điểm nhất (${tenBo}) và xong lúc ${hh(L.het)}.` : `Không đủ giờ cho mọi dạng: làm Dạng 1 rồi Dạng 4 theo lịch dưới đây, tới ${hh(han)} thì dừng và đi thi.`}`) : ''}</p>
   <ol class="lich">${L.ra.map(dong).join('')}${cuoi}</ol>
   </section>
@@ -275,7 +276,7 @@ function veHoc(id) {
   const ke = buocKe(b.id), menu = ds.includes(goc0) ? ds : [...ds, goc0], them = goc0.bai.filter(x => !b.bai.includes(x)), hienThem = them.length && moThem.has(b.id);
   khung.innerHTML = `<nav class="dieuhuong" aria-label="Các bước">${menu.map(x => `<a href="${lienKet(x)}" class="nh-${x.nhom} ${x === goc0 ? 'dang' : ''} ${S.xong[x.id] ? 'xong' : ''}">${x.ten.split(':')[0]}</a>`).join('')}</nav>
   <section class="dau-buoc nh-${b.nhom}"><h2><small>${NHOM[b.nhom] || 'Dự phòng'}${b.dang.length ? `, khoảng ${Math.round(b.dang.reduce((s, x) => s + DANG.find(d => d.id === x).pt, 0) * 100)}% điểm đề cũ` : ''}</small>${b.ten}</h2><p>${b.muc}</p>
-  <div class="dong"><span class="mo-tap">Mở tập ${tenTrang(b)}</span><span class="dongho" id="dong-ho">${phutKhoi(p)}:00</span><button type="button" class="nut nho" id="bam-gio">Bấm giờ ${haiKhoi(p) ? 'khối 1, ' : ''}${phutKhoi(p)} phút</button><button type="button" class="nut nho chinh" id="khoi-2" hidden>Hết khối 1: nghỉ 5 phút rồi bấm khối 2</button><button type="button" class="nut nho chinh" data-hoan="${b.id}" id="qua-gio" hidden>Quá giờ: sang bước kế</button>${b.bai.length ? `<button type="button" class="nut nho nhay" data-nhay="${b.bai[0]}">Tới bài tập</button>` : ''}</div><p class="mo nho-chu">Đạt khi: ${b.dat}${cheN !== che ? ` (bước này không nằm trong chế độ ${CHEDO[cheN].ten}, chỉ làm khi dư giờ)` : ''}</p></section>
+  <div class="dong"><span class="mo-tap">Mở tập ${tenTrang(b)}</span><span class="dongho" id="dong-ho">${phutKhoi(p)}:00</span><button type="button" class="nut nho" id="bam-gio">Bấm giờ ${haiKhoi(p) ? `khối ${S.khoi[b.id] ? 2 : 1}, ` : ''}${phutKhoi(p)} phút</button><button type="button" class="nut nho chinh" id="khoi-2" hidden>Hết khối 1: nghỉ 5 phút rồi bấm khối 2</button><button type="button" class="nut nho chinh" data-hoan="${b.id}" id="qua-gio" hidden>Quá giờ: sang bước kế</button>${b.bai.length ? `<button type="button" class="nut nho nhay" data-nhay="${b.bai[0]}">Tới bài tập</button>` : ''}</div><p class="mo nho-chu">Đạt khi: ${b.dat}${cheN !== che ? ` (bước này không nằm trong chế độ ${CHEDO[cheN].ten}, chỉ làm khi dư giờ)` : ''}</p></section>
   <div class="lam"><aside class="cot ctr"><div class="the"><h3 style="margin-bottom:10px">Học bước này thế nào</h3><ol class="cach">${b.lam.map(x => `<li>${x}</li>`).join('')}</ol></div>${b.cach.length ? `<div class="the"><h3 style="margin-bottom:10px">Các bước giải, đúng như trang ${b.id === 'b0' ? '2 và 4' : b.tr.length === 2 ? b.tr[0] : b.tr[b.tr.length - 1]}</h3><ol class="cach">${b.cach.map(x => `<li>${M(x)}</li>`).join('')}</ol></div>` : ''}</aside>
   <div class="cot">${veTap(b)}${b.bai.length ? b.bai.map(x => veBai(x)).join('') : b.id === 'b10' ? canChua() : ''}${hienThem ? them.map(x => veBai(x)).join('') : them.length ? `<button type="button" class="nut" data-them="${b.id}">Còn dư giờ: hiện thêm ${them.length} bài</button>` : ''}
   <div class="dong"><button type="button" class="nut chinh" data-hoanthanh="${b.id}">${S.xong[b.id] ? 'Đã xong, sang bước kế' : 'Xong bước này'}</button>${buocNeo(b.id, cheN) ? `<button type="button" class="nut" data-hoan="${b.id}">Để sau</button>` : ''}${ke ? `<span class="mo">Kế tiếp: ${noi(ke, cheN).ten}</span>` : ''}</div></div></div>`;
@@ -296,6 +297,7 @@ function canChua() {
 const buocMo = () => { const e = $('[data-hoanthanh]'); return (e && bBuoc(e.dataset.hoanthanh)) || BUOC[0]; };
 const cheCua = b => { const c = cheDo(); return b.phut[c] ? c : Object.keys(CHEDO).find(x => b.phut[x]); }; // bước ngoài chế độ đang dùng thì lấy chế độ đầu tiên có nó
 const haiKhoi = p => p >= 70, phutKhoi = p => haiKhoi(p) ? p / 2 : p; // bước dài chia hai khối cho đỡ ngợp
+const hetKhoi1 = id => { const b = bBuoc(id), p = b.phut[cheCua(b)], t0 = S.dongHo[id]; if (haiKhoi(p) && t0 && Date.now() - t0 >= phutKhoi(p) * 6e4) S.khoi[id] = 1; };
 function veDongHo(id, p) {
   clearInterval(dh); const chay = () => { const e = $('#dong-ho'), n = $('#bam-gio'); if (!e) return clearInterval(dh); const t0 = S.dongHo[id]; if (!t0) return;
     const c = Math.round(phutKhoi(p) * 60 - (Date.now() - t0) / 1000), a = Math.abs(c); e.textContent = `${c < 0 ? '+' : ''}${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')}`; e.style.color = c < 0 ? 'var(--eng-danger-ink)' : ''; if (n) n.textContent = 'Đặt lại đồng hồ'; const q = $('#qua-gio'), q2 = $('#khoi-2'), k1 = haiKhoi(p) && !S.khoi[id]; if (q) q.hidden = c >= 0; if (q2) q2.hidden = c >= 0 || !k1; };
@@ -391,7 +393,7 @@ document.addEventListener('click', e => {
   else if (d.dong !== undefined) $('#phong').close();
   else if (d.lat) { trangMo = +d.lat; const x = buocMo(); $('#tap').outerHTML = veTap(noi(x, cheCua(x))); }
   else if (d.che) { S.che = d.che === 'auto' ? null : d.che; luu(); ve(true); }
-  else if (d.hoan) { hoanBuoc(d.hoan); delete S.dongHo[d.hoan]; delete S.khoi[d.hoan]; const k0 = buocKe(), k = k0 && k0.id === d.hoan ? buocKe(d.hoan) : k0; luu(); const den = k ? lienKet(k) : '#lo-trinh'; if (!location.hash.startsWith('#hoc') || location.hash === den) ve(true); else location.hash = den; }
+  else if (d.hoan) { hetKhoi1(d.hoan); hoanBuoc(d.hoan); delete S.dongHo[d.hoan]; const k0 = buocKe(), k = k0 && k0.id === d.hoan ? buocKe(d.hoan) : k0; luu(); const den = k ? lienKet(k) : '#lo-trinh'; if (!location.hash.startsWith('#hoc') || location.hash === den) ve(true); else location.hash = den; }
   else if (d.bohoan) { delete S.sau[d.bohoan]; luu(); ve(true); }
   else if (d.them) { moThem.add(d.them); ve(true); }
   else if (d.nhay) $(`#bai-${d.nhay}`)?.scrollIntoView();
